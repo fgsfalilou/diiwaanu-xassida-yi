@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio55')) {
+    if (!html.contains('?v=biblio56')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }

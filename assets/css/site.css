@@ -121,6 +121,15 @@ h1, h2, h3, h4, .serif {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
+/* Nouvelle photo fournie pour l'accueil ; les autres pages gardent Touba. */
+.page-accueil .site-header {
+  background-image:
+    radial-gradient(circle at 88% 0%, rgba(201,154,46,.20), transparent 42%),
+    linear-gradient(180deg, rgba(6, 30, 19, .62), rgba(6, 30, 19, .88)),
+    url("../home_background.jpg"),
+    linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
+}
+
 .site-nav {
   position: relative;
   z-index: 2;
