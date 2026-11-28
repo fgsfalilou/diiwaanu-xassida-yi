@@ -55,10 +55,10 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 
 ## En attente
 
-- **Conférences _23 à _29** : l’utilisateur va déposer les 7 MP3 manquants dans `C:\Users\akman\Downloads` :
-  `s._moustapha_saliou_-_23.mp3` … `_29.mp3`. Une fois présents, les uploader dans `CONFERENCES/` avec
-  `tools/r2/upload_conferences_to_r2.ps1`, puis régénérer la playlist de `conferences.html`, le sitemap,
-  `assets/js/search-data.js` et l’audit (le contrôle attend actuellement 22 pistes).
+- **Conférences _23 à _29 abandonnées** : les 7 MP3 `s._moustapha_saliou_-_23.mp3` … `_29.mp3`
+  ne seront pas récupérés (décision du 28 novembre 2026). La série de Serigne Moustapha Saliou reste
+  définitivement à **22 pistes** dans `conferences.html`, `assets/conferences.json`, le sitemap,
+  `assets/js/search-data.js` et l’audit. Aucun emplacement réservé ni lien mort n’est à prévoir.
 - **Deux chaînes YouTube supplémentaires** : noms et URLs exacts encore à fournir. Les ajouter comme les 7 aperçus
   existants : miniature locale dans `assets/youtube-previews/`, lien `rel="noopener noreferrer"`, aucun iframe ni appel Google.
 - Search Console : soumettre `sitemap.xml` dans **Sitemaps** si ce n’est pas encore fait.
