@@ -23,7 +23,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio54`. Toute modification CSS/JS doit passer à `biblio54` puis mettre à jour
+- Cache des assets : `?v=biblio55`. Toute modification CSS/JS doit passer à `biblio54` puis mettre à jour
   `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.
@@ -31,7 +31,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 ## Contenu ajouté en novembre 2026
 
 - `index.html` : bloc « À la une » (3 actualités) et « Agenda à venir » (3 repères).
-- `agenda.html` : dates 2027 et 2026 du calendrier de l’application, réglage Touba (+1 jour).
+- `agenda.html` reprend la fiche mouride complète `Calendrier mouride .png` fournie dans la galerie du téléphone : dix Magal, leur lieu, leur histoire et « Comment vivre un Magal ? ». Les dates hijri indiquées donnent des repères calculés (2027) avec le réglage Touba (+1 jour) ; les autres restent « Date annoncée localement ». L’application affiche la même fiche dans l’onglet « Événements ».
 - `voie-mouride.html#sous-rubriques` : Khalifes, famille, disciples, exils, Sanoussi, témoignages
   (liens vers les chapitres réels de `xam-yoonwi.html`).
 - `audio.html` : playlist unique de 23 MP3, lecture en ligne via R2, aucun `download`.
