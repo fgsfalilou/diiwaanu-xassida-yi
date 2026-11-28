@@ -8,8 +8,8 @@ import 'dart:io';
 const siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 const newPage = 'fatwa.html';
-const oldVersion = 'biblio52';
-const newVersion = 'biblio53';
+const oldVersion = 'biblio53';
+const newVersion = 'biblio54';
 const r2Prefix = 'FATWA/';
 
 String read(String path) => File('$siteDir\\$path').readAsStringSync(encoding: utf8);
@@ -155,6 +155,27 @@ void buildPage(Map<String, Object> data) {
     'Filtrez par auteur et écoutez en ligne, sans inscription.</p>',
     'lead',
   );
+
+  const portraits = '''
+      <div class="fatwa-authors" aria-label="Les deux auteurs des fatwas">
+        <figure>
+          <img src="assets/fatwa/serigne-mbacke-a-rahmane.png"
+               alt="Portrait de Serigne Mbacke A. Rahmane" width="64" height="64">
+          <figcaption>Serigne Mbacke A. Rahmane<span>30 questions-réponses</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png"
+               alt="Portrait de Serigne Cheikhouna Mbacke Abdoul Wadoud" width="64" height="64">
+          <figcaption>Serigne Cheikhouna Mbacke Abdoul Wadoud<span>31 questions-réponses</span></figcaption>
+        </figure>
+      </div>
+''';
+  h = replaceOne(
+    h,
+    '      <p class="ornament" aria-hidden="true">◆ ◆ ◆</p>',
+    '$portraits      <p class="ornament" aria-hidden="true">◆ ◆ ◆</p>',
+    'portraits',
+  );
   h = replaceOne(
     h,
     '<span class="kicker">À écouter</span>',
@@ -291,6 +312,55 @@ void patchCss() {
 ''';
   write('assets\\css\\site.css', css);
   stdout.writeln('CSS : filtres FATWA ajoutés');
+}
+
+/// Les portraits fournis dans les dossiers source sont affichés tels quels :
+/// `object-fit: contain` évite de couper le visage, malgré les deux formats.
+void patchPhotosCss() {
+  var css = read('assets\\css\\site.css');
+  if (css.contains('.fatwa-authors')) return;
+  css += '''
+
+/* Portraits des deux auteurs sur la page FATWA. */
+.fatwa-authors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 18px 0 4px;
+}
+.fatwa-authors figure {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  min-width: 260px;
+}
+.fatwa-authors img {
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  border: 1px solid rgba(201, 154, 46, 0.65);
+  border-radius: 14px;
+  background: rgba(6, 30, 19, 0.55);
+  object-fit: contain;
+}
+.fatwa-authors figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #FFF7E2;
+  font-size: 16px;
+  font-weight: 700;
+}
+.fatwa-authors figcaption span {
+  color: #E7F0E6;
+  font-size: 16px;
+  font-weight: 400;
+}
+''';
+  write('assets\\css\\site.css', css);
+  stdout.writeln('CSS : portraits FATWA ajoutés');
 }
 
 const fatwaJs = r'''
@@ -523,6 +593,26 @@ void patchAudit() {
   stdout.writeln('Audit : attentes 30 pages, 61 pistes FATWA et ordre du bouton');
 }
 
+void patchAuditPhotos() {
+  final path = 'tools\\audit_site.dart';
+  var dart = read(path);
+  if (dart.contains('FATWA : portraits absents')) return;
+  const anchor = "  if (!voieInfos.contains('href=\"conferences.html\"')) {";
+  const addition = r'''  if (!fatwaPage.contains('assets/fatwa/serigne-mbacke-a-rahmane.png') ||
+      !fatwaPage.contains('assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png') ||
+      !fatwaPage.contains('alt="Portrait de Serigne Mbacke A. Rahmane"') ||
+      !fatwaPage.contains('alt="Portrait de Serigne Cheikhouna Mbacke Abdoul Wadoud"') ||
+      !File('$dir/assets/fatwa/serigne-mbacke-a-rahmane.png').existsSync() ||
+      !File('$dir/assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png').existsSync()) {
+    stdout.writeln('FATWA : portraits absents');
+    problems++;
+  }
+''';
+  dart = replaceOne(dart, anchor, '$addition$anchor', 'ancre audit portraits');
+  write(path, dart);
+  stdout.writeln('Audit : portraits FATWA contrôlés');
+}
+
 void patchMemo(Map<String, Object> data) {
   final tracks = (data['tracks'] as List<dynamic>).length;
   var md = read('DEMARRAGE.md');
@@ -557,6 +647,24 @@ void patchMemo(Map<String, Object> data) {
       .replaceAll('préfixe `AUDIO/`.', 'préfixes `AUDIO/` et `FATWA/`.');
   write('DEMARRAGE.md', md);
   stdout.writeln('Mémo : page FATWA documentée');
+}
+
+void patchMemoPhotos() {
+  var md = read('DEMARRAGE.md');
+  if (md.contains('assets/fatwa/serigne-mbacke-a-rahmane.png')) return;
+  md = replaceOne(
+    md,
+    '- `index.html` : huit boutons mourides dans l’ordre',
+    '- Portraits FATWA : `assets/fatwa/serigne-mbacke-a-rahmane.png` (245×305) et '
+    '`assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png` (330×245), '
+    'fournis dans les dossiers source et affichés sur `fatwa.html` sans '
+    'recadrage (`object-fit: contain`). L’application reste inchangée : son AAB '
+    'est en attente de vérification chez Google.\n'
+    '- `index.html` : huit boutons mourides dans l’ordre',
+    'mémo portraits',
+  );
+  write('DEMARRAGE.md', md);
+  stdout.writeln('Mémo : portraits FATWA documentés');
 }
 
 void patchGenerator() {
@@ -594,24 +702,9 @@ void bumpCache() {
     );
     changed++;
   }
-  for (final relative in <String>[
-    'tools\\generate_site_pages.dart',
-    'store\\site\\nafila-du-jour.html',
-    'store\\site\\99-noms.html',
-    'DEMARRAGE.md',
-  ]) {
-    final file = File('$appDir\\$relative');
-    if (!file.existsSync()) continue;
-    final content = file.readAsStringSync(encoding: utf8);
-    if (!content.contains('?v=$oldVersion')) continue;
-    file.writeAsStringSync(
-      content.replaceAll('?v=$oldVersion', '?v=$newVersion'),
-      encoding: utf8,
-      flush: true,
-    );
-    changed++;
-  }
-  stdout.writeln('Cache : $oldVersion → $newVersion sur $changed fichiers');
+  // Site seulement : l'application et son AAB sont en attente chez Google,
+  // leurs fichiers ne doivent pas être touchés par ce bump.
+  stdout.writeln('Cache site : $oldVersion → $newVersion sur $changed fichiers');
 }
 
 void main() {
@@ -623,12 +716,15 @@ void main() {
   buildPage(data);
   patchHomeButton();
   patchCss();
+  patchPhotosCss();
   patchJs();
   patchSitemap();
   patchSearch(data);
   patchAudit();
+  patchAuditPhotos();
   patchMemo(data);
+  patchMemoPhotos();
   patchGenerator();
   bumpCache();
-  stdout.writeln('Terminé : page FATWA et cache $newVersion');
+  stdout.writeln('Terminé : page FATWA avec portraits et cache $newVersion');
 }

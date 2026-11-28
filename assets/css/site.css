@@ -2623,3 +2623,41 @@ footer a { color: var(--gold-light); }
   font-size: 14px;
   color: #E7F0E6;
 }
+
+/* Portraits des deux auteurs sur la page FATWA. */
+.fatwa-authors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 18px 0 4px;
+}
+.fatwa-authors figure {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  min-width: 260px;
+}
+.fatwa-authors img {
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  border: 1px solid rgba(201, 154, 46, 0.65);
+  border-radius: 14px;
+  background: rgba(6, 30, 19, 0.55);
+  object-fit: contain;
+}
+.fatwa-authors figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #FFF7E2;
+  font-size: 16px;
+  font-weight: 700;
+}
+.fatwa-authors figcaption span {
+  color: #E7F0E6;
+  font-size: 16px;
+  font-weight: 400;
+}
