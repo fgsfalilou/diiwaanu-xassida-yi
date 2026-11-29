@@ -2914,10 +2914,10 @@ footer a { color: var(--gold-light); }
 }
 
 /* ---------- Xassida Lyrics : un seul lecteur, vingt vidéos en ligne ---------- */
+/* Le lecteur reste dans le flux : sur PC, un panneau collant de cette hauteur
+   recouvrait la playlist et empêchait de cliquer les boutons « Lire ». */
 .lyrics-player {
-  position: sticky;
-  top: 10px;
-  z-index: 2;
+  position: static;
   padding: clamp(16px, 2.4vw, 22px);
   border: 1px solid rgba(201, 154, 46, .62);
   border-radius: 18px;
