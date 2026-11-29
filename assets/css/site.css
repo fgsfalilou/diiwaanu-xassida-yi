@@ -3029,22 +3029,16 @@ footer a { color: var(--gold-light); }
   .lyrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Accueil : fond des cinq blocs nommés uniquement (33343.jpg) ---------- */
-/* Seuls les cinq blocs cités par l'utilisateur reçoivent cette photo locale :
-   « Bibliothèque / Les khassaïdes d'abord », « Trois pas pour entrer dans la
-   voie mouride », « Khassida du jour », « Agenda / Prochains repères mourides »
-   et « Ce que contient l'application / L'essentiel fonctionne sans connexion ».
-   Les cartes, étapes et lignes intérieures gardent leur fond d'origine. */
+/* ---------- Accueil : image seulement dans les zones sans texte ---------- */
+/* Les cinq blocs cités par l'utilisateur gardent leur fond bleu nuit d'origine
+   derrière les textes (`.section-head` / `.feature-head` et toutes les cartes).
+   La photo `33343.jpg` n'apparaît que dans les marges et espaces vides de ces
+   sections : aucun texte n'est posé directement dessus. */
 .accueil-rubriques,
-.accueil-rubriques .section-head,
 .commencer-ici,
-.commencer-ici .section-head,
 .khassida-jour,
-.khassida-jour .section-head,
 #agenda-accueil,
-#agenda-accueil .section-head,
-#fonctionnalites,
-#fonctionnalites .feature-head {
+#fonctionnalites {
   background-color: var(--ink);
   background-image:
     linear-gradient(180deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .92)),
