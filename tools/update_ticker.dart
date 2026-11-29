@@ -19,7 +19,7 @@ const siteInfo = '<a class="ticker-link" href="intervenants.html">Intervenants</
     'en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ';
 
 // BEGIN AUTO METEO
-const meteoInfo = 'Météo Touba (29/11/2026, 16 h GMT) : 26,8 °C, couvert, vent 12,3 km/h, humidité 50 % (Open-Meteo)';
+const meteoInfo = 'Météo Touba (29/11/2026, 16 h GMT) : 26,7 °C, couvert, vent 11,7 km/h, humidité 51 % (Open-Meteo)';
 // END AUTO METEO
 
 // BEGIN AUTO CHANGE
