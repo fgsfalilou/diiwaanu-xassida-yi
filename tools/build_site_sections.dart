@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio77';
+const String version = 'biblio78';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -598,7 +598,7 @@ void main() {
     content = content.replaceAll(noscript, noscriptBlock());
     content = content.replaceAll(aside, menuBlock(name));
     content = content.replaceAll(footLinks, footerBlock());
-    content = content.replaceAll('?v=biblio77', '?v=$version');
+    content = content.replaceAll('?v=biblio78', '?v=$version');
 
     if (name == 'index.html') {
       const startText = '        <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Bibliothèque</h3>';
