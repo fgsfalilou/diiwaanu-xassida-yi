@@ -187,7 +187,7 @@ ${headBlock(slug, title, description)}
       <div class="ticker-group">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 17 h GMT) : 26,0 °C, couvert, vent 8,6 km/h, humidité 56 % (Open-Meteo)</span>
+        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 18 h GMT) : 25,5 °C, couvert, vent 8,4 km/h, humidité 58 % (Open-Meteo)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -199,7 +199,7 @@ ${headBlock(slug, title, description)}
       </div>      <div class="ticker-group" aria-hidden="true">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 17 h GMT) : 26,0 °C, couvert, vent 8,6 km/h, humidité 56 % (Open-Meteo)</span>
+        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 18 h GMT) : 25,5 °C, couvert, vent 8,4 km/h, humidité 58 % (Open-Meteo)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
