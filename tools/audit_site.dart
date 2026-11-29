@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio71')) {
+    if (!html.contains('?v=biblio73')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -152,29 +152,27 @@ void main() {
     stdout.writeln('ACCUEIL raccourcis du menu : $nbRaccourcis (attendu 8)');
     problems++;
   }
-  final featureShots = {
-    'feature-menu': 'assets/screenshots/v2/05_a_propos.png',
-    'feature-library': 'assets/screenshots/v2/01_bibliotheque.png',
-    'feature-pdf': 'assets/screenshots/v2/08_mes_pdf.png',
-    'feature-agenda': 'assets/screenshots/v2/04_evenements.png',
-    'feature-nafila-jour': 'assets/screenshots/v2/11_nafila_du_jour.png',
-    'feature-nafilas': 'assets/screenshots/v2/06_99_noms.png',
-    'feature-xam': 'assets/screenshots/v2/09_xam_yoonwi.png',
-    'feature-themes': 'assets/screenshots/v2/05_a_propos.png',
-  };
+  final featureBlock = RegExp(r'id="fonctionnalites"[\s\S]*?(?=<section id="rubriques-site")')
+      .firstMatch(home)?.group(0) ?? '';
   final featureCss = read('assets/css/site.css');
-  for (final entry in featureShots.entries) {
-    if (!home.contains('class="card ${entry.key}"') ||
-        !featureCss.contains('--card-shot: url("../${entry.value.substring(7)}")') ||
-        !File('$dir/${entry.value}').existsSync()) {
-      stdout.writeln('ACCUEIL fond de présentation : ${entry.key} incomplet');
-      problems++;
-    }
+  const cardShot = 'url("../Fondecrandespallettes.jpg")';
+  RegExp rule(String selector) => RegExp('${RegExp.escape(selector)}\\s*\\{([\\s\\S]*?)\\}');
+  final prayerRule = rule('.card.prayer-card').firstMatch(featureCss)?.group(1) ?? '';
+  final commonRule = rule('#fonctionnalites .features .card:not(.prayer-card)')
+      .firstMatch(featureCss)?.group(1) ?? '';
+  final nbCartes = '<article class="card'.allMatches(featureBlock).length;
+  if (nbCartes != 9 ||
+      'class="card prayer-card"'.allMatches(featureBlock).length != 1 ||
+      featureBlock.contains('class="card feature-')) {
+    stdout.writeln('ACCUEIL cartes de présentation : $nbCartes cartes (attendu 9)');
+    problems++;
   }
-  if (!home.contains('class="card prayer-card"') ||
-      !featureCss.contains('.card.prayer-card') ||
-      !featureCss.contains('url("../prayer_background.jpg")')) {
-    stdout.writeln('ACCUEIL carte 4 : fond de la Grande Mosquée absent');
+  if (!prayerRule.contains(cardShot) ||
+      !commonRule.contains(cardShot) ||
+      prayerRule.contains('prayer_background.jpg') ||
+      featureCss.contains('--card-shot') ||
+      !File('$dir/assets/Fondecrandespallettes.jpg').existsSync()) {
+    stdout.writeln('ACCUEIL fonds de présentation : photo unique manquante');
     problems++;
   }
   if (home.contains('<iframe') || home.contains('<video') || home.contains('VIDEOS/promo-')) {
