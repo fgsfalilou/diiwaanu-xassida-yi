@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio67')) {
+    if (!html.contains('?v=biblio68')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -224,6 +224,8 @@ void main() {
     '--ticker-green: #0B6E4F;',
     '.ticker-link {',
     '.ticker-part-khassida { color: var(--ticker-green); }',
+    'scroll-padding-top: 60px;',
+    'z-index: 35;',
   ]) {
     if (!css.contains(marker)) {
       stdout.writeln('CSS BANDE $marker : absent');
@@ -235,6 +237,12 @@ void main() {
       stdout.writeln('CSS BANDE $obsolete : à retirer');
       problems++;
     }
+  }
+  if (!RegExp(r'\.ticker \{[^}]*position: sticky;[^}]*top: 0;',
+          dotAll: true)
+      .hasMatch(css.replaceAll('\r', ''))) {
+    stdout.writeln('CSS BANDE : bande non fixe au défilement');
+    problems++;
   }
   final siteJs = read('assets/js/site.js');
   for (final marker in [

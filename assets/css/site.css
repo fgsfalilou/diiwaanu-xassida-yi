@@ -33,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 60px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -2734,8 +2735,9 @@ footer a { color: var(--gold-light); }
   --ticker-blue: #1565C0;
   --ticker-purple: #6A1B9A;
   --ticker-green: #0B6E4F;
-  --ticker-orange: #E65100;
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 35;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2813,7 +2815,6 @@ footer a { color: var(--gold-light); }
 .ticker-part-agenda { color: var(--ticker-purple); }
 .ticker-part-chiffres { color: #374151; }
 .ticker-part-khassida { color: var(--ticker-green); }
-.ticker-part-source { color: var(--ticker-orange); }
 .ticker-dot { color: var(--gold); font-size: .75rem; }
 .ticker-link {
   color: inherit;
