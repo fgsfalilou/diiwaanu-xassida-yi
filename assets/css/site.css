@@ -3028,3 +3028,32 @@ footer a { color: var(--gold-light); }
 @media (min-width: 680px) {
   .lyrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Accueil : fond commun fourni par l'utilisateur (33343.jpg) ---------- */
+/* Cinq panneaux de la page d'accueil partagent la même photo locale, tirée de
+   la galerie du téléphone. Le voile bleu nuit garde les textes lisibles et la
+   palette or intacte ; aucune image distante n'est appelée. */
+.accueil-rubriques .section-head,
+.commencer-ici .section-head,
+.khassida-jour .section-head,
+#agenda-accueil .section-head,
+#fonctionnalites .feature-head,
+.commencer-etapes li,
+.khassida-jour-panel,
+#agenda-accueil .agenda-row,
+#fonctionnalites .features,
+#fonctionnalites .features .card:not(.prayer-card) {
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .92)),
+    url("../sections_background.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  color: #F7F4E9;
+}
+.commencer-etapes h3,
+.khassida-jour h3 { color: #FFF7E2; }
+.commencer-etapes p,
+.khassida-jour-note { color: #E7F0E6; }
+.commencer-num,
+.khassida-jour-date { color: var(--gold-light); }
