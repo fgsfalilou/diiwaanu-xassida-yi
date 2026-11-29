@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio62';
+const String version = 'biblio63';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -171,6 +171,21 @@ $scripts
 </head>
 <body id="haut">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="ticker" role="region" aria-label="Informations du site">
+  <input class="ticker-toggle" type="checkbox" id="ticker-pause" aria-label="Mettre le défilement des informations en pause">
+  <label class="ticker-button" for="ticker-pause" title="Mettre le défilement en pause">
+    <span class="ticker-icon-pause" aria-hidden="true">❚❚</span>
+    <span class="ticker-icon-play" aria-hidden="true">▶</span>
+  </label>
+  <div class="ticker-window">
+    <div class="ticker-track">
+      <span class="ticker-group">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
+      <span class="ticker-group" aria-hidden="true">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
+    </div>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="wrap">
     <nav class="site-nav" aria-label="Navigation principale">
@@ -195,19 +210,6 @@ ${noscriptBlock()}
   </div>
 </header>
 
-<div class="ticker" role="region" aria-label="Informations du site">
-  <input class="ticker-toggle" type="checkbox" id="ticker-pause" aria-label="Mettre le défilement des informations en pause">
-  <label class="ticker-button" for="ticker-pause" title="Mettre le défilement en pause">
-    <span class="ticker-icon-pause" aria-hidden="true">❚❚</span>
-    <span class="ticker-icon-play" aria-hidden="true">▶</span>
-  </label>
-  <div class="ticker-window">
-    <div class="ticker-track">
-      <span class="ticker-group">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
-      <span class="ticker-group" aria-hidden="true">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
-    </div>
-  </div>
-</div>
 <div class="menu-backdrop" data-menu-backdrop aria-hidden="true"></div>
 ${asideBlock(slug)}
 

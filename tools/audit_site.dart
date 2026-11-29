@@ -30,14 +30,16 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio62')) {
+    if (!html.contains('?v=biblio63')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
-    if (!html.contains('class="ticker"') ||
+    final bande = html.indexOf('class="ticker"');
+    if (bande < 0 ||
         !html.contains('id="ticker-pause"') ||
-        !html.contains('class="ticker-track"')) {
-      stdout.writeln('BANDE $name : absente');
+        !html.contains('class="ticker-track"') ||
+        bande > html.indexOf('<header')) {
+      stdout.writeln('BANDE $name : absente ou trop basse');
       problems++;
     }
     if (html.contains('biblio28')) {
