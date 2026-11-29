@@ -19,7 +19,7 @@ const siteInfo = '<a class="ticker-link" href="intervenants.html">Intervenants</
     'en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ';
 
 // BEGIN AUTO METEO
-const meteoInfo = 'Météo Touba (29/11/2026, 14 h GMT) : 26,9 °C, couvert, vent 10,9 km/h, humidité 52 % (Open-Meteo)';
+const meteoInfo = 'Météo Touba (29/11/2026, 14 h GMT) : 27,0 °C, couvert, vent 11,3 km/h, humidité 52 % (Open-Meteo)';
 // END AUTO METEO
 
 // BEGIN AUTO CHANGE
@@ -36,12 +36,8 @@ const chiffresInfo = '212 conférences en ligne · '
 
 const khassidaInfo = 'Khassida du jour : voir l’accueil';
 
-// BEGIN AUTO SOURCE
-const sourceInfo = '<a class="ticker-link" href="https://lesoleil.sn/actualites/tambacounda-le-president-bassirou-diomaye-faye-inaugure-un-centre-horticole-de-plus-de-2-milliards-de-fcfa-a-neteboulou/">Le Soleil</a> : Tambacounda : Le président Bassirou Diomaye Faye inaugure un centre horticole de plus de 2 milliards de FCfa…';
-// END AUTO SOURCE
-
 final part = RegExp(
-  r'(<span class="ticker-part ticker-part-(?:site|meteo|change|agenda|chiffres|khassida|source)">)'
+  r'(<span class="ticker-part ticker-part-(?:site|meteo|change|agenda|chiffres|khassida)">)'
   r'[\s\S]*?(</span>)',
 );
 
@@ -51,7 +47,6 @@ String textFor(String className) {
   if (className.contains('ticker-part-agenda')) return agendaInfo;
   if (className.contains('ticker-part-chiffres')) return chiffresInfo;
   if (className.contains('ticker-part-khassida')) return khassidaInfo;
-  if (className.contains('ticker-part-source')) return sourceInfo;
   return siteInfo;
 }
 

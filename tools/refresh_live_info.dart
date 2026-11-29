@@ -1,16 +1,13 @@
-// Actualise la bande d’informations : météo de Touba, taux USD → XOF et
-// dernier titre du flux RSS public du Soleil.
+// Actualise la météo de Touba et le taux USD → XOF affichés dans la bande.
 //
 // Cette tâche s’exécute côté serveur (automatisation toutes les 15 minutes).
-// Elle récupère les sources hors visite, remplace les constantes de
+// Elle récupère deux sources ouvertes sans clé, remplace les constantes de
 // `tools/update_ticker.dart`, synchronise les pages et le miroir, puis publie
 // les dépôts. Les visiteurs du site ne contactent aucun service externe.
 //
 //   dart run tools/refresh_live_info.dart
 //
 // Si les valeurs affichées sont identiques, le script ne fait aucun commit.
-// Une panne du flux RSS ne bloque pas la météo ni le change : l’ancien titre
-// est alors conservé tel quel.
 
 import 'dart:convert';
 import 'dart:io';
@@ -24,7 +21,6 @@ const weatherUrl =
     '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m'
     '&timezone=Africa%2FDakar';
 const rateUrl = 'https://open.er-api.com/v6/latest/USD';
-const rssUrl = 'https://lesoleil.sn/feed/';
 
 void log(String message) {
   final line = '${DateTime.now().toIso8601String()} — $message\n';
@@ -83,89 +79,11 @@ String weatherLabel(int code) {
   return 'nuageux';
 }
 
-String decodeXmlEntities(String text) => text.replaceAllMapped(
-      RegExp(
-        r'&#(x[0-9a-fA-F]+|[0-9]+);|&(amp|lt|gt|quot|apos|nbsp|hellip|rsquo|lsquo|rdquo|ldquo|ndash|mdash|eacute|egrave|agrave|ecirc|acirc|ugrave|ocirc|icirc|ccedilla);',
-      ),
-      (match) {
-        final numeric = match.group(1);
-        if (numeric != null) {
-          final code = numeric.toLowerCase().startsWith('x')
-              ? int.parse(numeric.substring(1), radix: 16)
-              : int.parse(numeric);
-          return String.fromCharCode(code);
-        }
-        const names = <String, String>{
-          'amp': '&',
-          'lt': '<',
-          'gt': '>',
-          'quot': '"',
-          'apos': "'",
-          'nbsp': ' ',
-          'hellip': '…',
-          'rsquo': '’',
-          'lsquo': '‘',
-          'rdquo': '”',
-          'ldquo': '“',
-          'ndash': '–',
-          'mdash': '—',
-          'eacute': 'é',
-          'egrave': 'è',
-          'agrave': 'à',
-          'ecirc': 'ê',
-          'acirc': 'â',
-          'ugrave': 'ù',
-          'ocirc': 'ô',
-          'icirc': 'î',
-          'ccedilla': 'ç',
-        };
-        return names[match.group(2)!] ?? match.group(0)!;
-      },
-    );
-
-String escapeHtml(String text) => text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-
 String dartLiteral(String text) => text
     .replaceAll('\\', r'\\')
     .replaceAll("'", r"\'")
     .replaceAll('\r', ' ')
     .replaceAll('\n', ' ');
-
-String shorten(String text, int max) {
-  final clean = text.replaceAll(RegExp(r'\s+'), ' ').trim();
-  if (clean.length <= max) return clean;
-  final cut = clean.substring(0, max);
-  final space = cut.lastIndexOf(' ');
-  return '${space > 40 ? cut.substring(0, space) : cut}…';
-}
-
-Map<String, String> latestFromRss(String xml) {
-  final item = RegExp(r'<item>[\s\S]*?</item>').firstMatch(xml);
-  if (item == null) throw StateError('Aucun article dans le flux RSS');
-  final body = item.group(0)!;
-  String tag(String name) {
-    final match = RegExp('<$name>[\\s\\S]*?</$name>').firstMatch(body);
-    if (match == null) throw StateError('Balise $name absente du flux RSS');
-    var value = match.group(0)!;
-    value = value.substring(name.length + 2, value.length - name.length - 3);
-    value = value.trim();
-    if (value.startsWith('<![CDATA[') && value.endsWith(']]>')) {
-      value = value.substring(9, value.length - 3).trim();
-    }
-    return decodeXmlEntities(value);
-  }
-
-  final link = tag('link');
-  if (!link.startsWith('https://lesoleil.sn/')) {
-    throw StateError('Lien du flux RSS inattendu : $link');
-  }
-  return {'title': tag('title'), 'link': link};
-}
 
 RegExp constPattern(String name) => RegExp(
       "const $name = '((?:\\\\.|[^'\\\\])*)';",
@@ -225,32 +143,14 @@ Future<void> main() async {
 
     final tool = File('$siteDir\\tools\\update_ticker.dart');
     final before = tool.readAsStringSync(encoding: utf8);
-    var sourceInfo = before.contains('const sourceInfo = ')
-        ? rawConst(before, 'sourceInfo').replaceAll(r"\'", "'")
-        : 'À la une : Le Soleil';
-    var sourceTitle = 'titre conservé';
-
-    try {
-      final article = latestFromRss(await fetchText(rssUrl));
-      final title = shorten(article['title']!, 110);
-      sourceTitle = title;
-      sourceInfo =
-          '<a class="ticker-link" href="${escapeHtml(article['link']!)}">'
-          'Le Soleil</a> : ${escapeHtml(title)}';
-    } catch (error) {
-      log('Flux Le Soleil indisponible, titre conservé : $error');
-    }
-
     if (rawConst(before, 'meteoInfo') == dartLiteral(meteoInfo) &&
-        rawConst(before, 'changeInfo') == dartLiteral(changeInfo) &&
-        rawConst(before, 'sourceInfo') == dartLiteral(sourceInfo)) {
+        rawConst(before, 'changeInfo') == dartLiteral(changeInfo)) {
       log('Valeurs inchangées, aucune publication.');
       return;
     }
 
     var after = replaceConst(before, 'meteoInfo', meteoInfo);
     after = replaceConst(after, 'changeInfo', changeInfo);
-    after = replaceConst(after, 'sourceInfo', sourceInfo);
     tool.writeAsStringSync(after, encoding: utf8, flush: true);
 
     await run(
@@ -266,7 +166,7 @@ Future<void> main() async {
         siteDir,
         'commit',
         '-m',
-        'Actualise bande infos météo change et à la une (auto)',
+        'Actualise météo et change dans la bande (auto)',
       ]);
       await run('git', [
         '-C',
@@ -284,11 +184,11 @@ Future<void> main() async {
         appDir,
         'commit',
         '-m',
-        'Miroir site - bande infos actualisées (auto)',
+        'Miroir site - infos bande actualisées (auto)',
       ]);
       await run('git', ['-C', appDir, 'push', 'origin', 'main']);
     }
-    log('Publié : $meteoInfo | $changeInfo | Le Soleil : $sourceTitle');
+    log('Publié : $meteoInfo | $changeInfo');
   } catch (error) {
     log('ERREUR : $error');
     exitCode = 1;

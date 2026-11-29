@@ -49,7 +49,6 @@ void main() {
       'agenda',
       'chiffres',
       'khassida',
-      'source',
     ];
     if (!html.contains('class="ticker-badge"') ||
         parts.any((part) =>
@@ -62,9 +61,12 @@ void main() {
         !html.contains('XOF') ||
         !html.contains('6 janvier 2027') ||
         !html.contains('212 conférences') ||
-        !html.contains('895 entrées') ||
-        !html.contains('lesoleil.sn')) {
+        !html.contains('895 entrées')) {
       stdout.writeln('BANDE $name : informations enrichies absentes');
+      problems++;
+    }
+    if (html.contains('ticker-part-source') || html.contains('lesoleil.sn')) {
+      stdout.writeln('BANDE $name : rubrique Le Soleil encore présente');
       problems++;
     }
     if (html.contains('biblio28')) {
@@ -217,16 +219,20 @@ void main() {
     'background: #FFFFFF;',
     'font-family: system-ui',
     '.ticker-part-meteo { color: var(--ticker-blue); }',
-    'animation: ticker-scroll 80s linear infinite;',
+    'animation: ticker-scroll 60s linear infinite;',
     '--ticker-purple: #6A1B9A;',
     '--ticker-green: #0B6E4F;',
-    '--ticker-orange: #E65100;',
     '.ticker-link {',
     '.ticker-part-khassida { color: var(--ticker-green); }',
-    '.ticker-part-source { color: var(--ticker-orange); }',
   ]) {
     if (!css.contains(marker)) {
       stdout.writeln('CSS BANDE $marker : absent');
+      problems++;
+    }
+  }
+  for (final obsolete in ['--ticker-orange:', '.ticker-part-source']) {
+    if (css.contains(obsolete)) {
+      stdout.writeln('CSS BANDE $obsolete : à retirer');
       problems++;
     }
   }
