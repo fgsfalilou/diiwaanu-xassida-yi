@@ -25,7 +25,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio64`. Toute modification CSS/JS doit passer à `biblio65` puis mettre à jour
+- Cache des assets : `?v=biblio65`. Toute modification CSS/JS doit passer à `biblio66` puis mettre à jour
   `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.
@@ -59,9 +59,9 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - `index.html` : bloc « Commencer ici » (trois étapes vers les pages déjà présentes) et bloc « Khassida du jour » (une des 23 pistes choisie par la date du jour, lecteur R2 unique, aucun autoplay ni téléchargement).
 - `faq.html` : huit questions courtes, rédigées pour ce projet, sur les PDF, l’audio en ligne, le fonctionnement hors ligne, le GPS, les prières dans l’application, la correction des textes et le contact.
 - `intervenants.html` : index statique des intervenants (40 entrées Rajaz dont « Sans interprète indiqué », 5 séries de conférences, 2 auteurs FATWA et 23 pistes audio), avec liens vers les filtres déjà présents. Aucun CSS, aucun JS et aucun lecteur supplémentaire.
-- Bande d’informations défilante sur les 31 pages, au tout début de la page avant l’en-tête : visible immédiatement sur mobile, sans défilement. CSS pur, boucle de 36 s, bouton pause de 48 px sans JavaScript, pause au survol/focus et arrêt complet si « réduire les animations » est demandé. Messages vérifiés à partir des catalogues déjà publiés, aucun appel réseau.
+- Bande d’informations défilante sur les 31 pages, au tout début de la page avant l’en-tête : visible immédiatement sur mobile, sans défilement. Style modernisé le 29 novembre 2026 : fond blanc, badge rouge « INFOS », liseré rouge, texte sombre en police sans-serif réservée à la bande ; les infos du site sont en bleu nuit, la météo en bleu et le change en rouge. CSS pur, boucle de 36 s, bouton pause de 48 px sans JavaScript, pause au survol/focus et arrêt complet si « réduire les animations » est demandé. Aucun appel réseau.
 - Depuis le 29 novembre 2026, la bande affiche aussi des informations fixes et datées : Touba 26,9 °C, couvert, vent 10 km/h (Open-Meteo, 13 h GMT) et 1 USD ≈ 599,31 XOF (exchangerate-api, 00 h UTC), présenté comme taux indicatif et non comme le cours du marché au Sénégal. Ces valeurs sont du texte : aucun appel externe au chargement de la page.
-- Pour actualiser ces informations, modifier la constante `message` dans `tools/update_ticker.dart` puis lancer `dart run tools/update_ticker.dart` depuis la racine du site. L’outil met à jour les 31 pages, les générateurs, le miroir `store/site/`, le mémo de l’application et incrémente le cache tout seul.
+- Pour actualiser ces informations, modifier les constantes `siteInfo`, `meteoInfo` et `changeInfo` dans `tools/update_ticker.dart` puis lancer `dart run tools/update_ticker.dart` depuis la racine du site. L’outil met à jour les 31 pages, les générateurs, le miroir `store/site/`, le mémo de l’application et incrémente le cache tout seul.
 - Navigation déployée sur les 31 pages, avec menu, `noscript` et pied de page synchronisés.
 
 ## En attente

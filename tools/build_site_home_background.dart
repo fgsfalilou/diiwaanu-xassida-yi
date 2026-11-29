@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 const oldVersion = 'biblio55';
-const newVersion = 'biblio64';
+const newVersion = 'biblio65';
 
 String read(String path) => File(path).readAsStringSync(encoding: utf8);
 

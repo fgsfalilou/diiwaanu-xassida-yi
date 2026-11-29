@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio64';
+const String version = 'biblio65';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -174,17 +174,30 @@ $scripts
 
 <div class="ticker" role="region" aria-label="Informations du site">
   <input class="ticker-toggle" type="checkbox" id="ticker-pause" aria-label="Mettre le défilement des informations en pause">
+  <span class="ticker-badge" aria-hidden="true">INFOS</span>
   <label class="ticker-button" for="ticker-pause" title="Mettre le défilement en pause">
     <span class="ticker-icon-pause" aria-hidden="true">❚❚</span>
     <span class="ticker-icon-play" aria-hidden="true">▶</span>
   </label>
   <div class="ticker-window">
     <div class="ticker-track">
-      <span class="ticker-group">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement · Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h (Open-Meteo, 13 h GMT) · 1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
-      <span class="ticker-group" aria-hidden="true">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement · Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h (Open-Meteo, 13 h GMT) · 1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
+      <div class="ticker-group">
+        <span class="ticker-part ticker-part-site">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-dot" aria-hidden="true">◆</span>
+        <span class="ticker-part ticker-part-meteo">Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h (Open-Meteo, 13 h GMT)</span>
+        <span class="ticker-dot" aria-hidden="true">◆</span>
+        <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
+      </div>      <div class="ticker-group" aria-hidden="true">
+        <span class="ticker-part ticker-part-site">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-dot" aria-hidden="true">◆</span>
+        <span class="ticker-part ticker-part-meteo">Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h (Open-Meteo, 13 h GMT)</span>
+        <span class="ticker-dot" aria-hidden="true">◆</span>
+        <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
+      </div>
     </div>
   </div>
 </div>
+
 
 <header class="site-header">
   <div class="wrap">

@@ -1,7 +1,8 @@
 // Met à jour le texte de la bande d’informations du site.
 //
-// Pour changer les informations affichées : modifier uniquement la constante
-// `message` ci-dessous, puis lancer depuis la racine du dépôt du site :
+// Pour changer les informations affichées : modifier les trois constantes
+// `siteInfo`, `meteoInfo` et `changeInfo` ci-dessous, puis lancer depuis la
+// racine du dépôt du site :
 //
 //   dart run tools/update_ticker.dart
 //
@@ -14,20 +15,32 @@ import 'dart:io';
 
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 
-// Informations relevées le 29/11/2026 auprès de sources ouvertes, écrites en
-// texte fixe. Touba : Open-Meteo, 13 h GMT. Change : exchangerate-api,
-// 00 h UTC. Taux indicatif, distinct du marché informel au Sénégal.
-const message = 'Nouveau : l’index des intervenants regroupe Rajaz, conférences, '
+const siteInfo = 'Nouveau : l’index des intervenants regroupe Rajaz, conférences, '
     'FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · '
     '61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · '
-    '23 enregistrements audio, lecture en ligne, aucun téléchargement · '
-    'Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h '
-    '(Open-Meteo, 13 h GMT) · 1 USD ≈ 599,31 XOF, taux indicatif et non le '
-    'cours du marché au Sénégal (exchangerate-api, 29/11/2026)';
+    '23 enregistrements audio, lecture en ligne, aucun téléchargement';
 
-final span = RegExp(
-  r'(<span class="ticker-group"(?: aria-hidden="true")?>)[^<]*(</span>)',
+const meteoInfo = 'Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h '
+    '(Open-Meteo, 13 h GMT)';
+
+const changeInfo = '1 USD ≈ 599,31 XOF, taux indicatif et non le cours du '
+    'marché au Sénégal (exchangerate-api, 29/11/2026)';
+
+final part = RegExp(
+  r'(<span class="ticker-part ticker-part-(?:site|meteo|change)">)[^<]*(</span>)',
 );
+
+String textFor(String className) {
+  if (className.contains('ticker-part-meteo')) return meteoInfo;
+  if (className.contains('ticker-part-change')) return changeInfo;
+  return siteInfo;
+}
+
+String updateParts(String source) => source.replaceAllMapped(
+      part,
+      (match) =>
+          '${match.group(1)}${textFor(match.group(1)!)}${match.group(2)}',
+    );
 
 String read(String path) => File(path).readAsStringSync(encoding: utf8);
 
@@ -41,11 +54,6 @@ List<File> textFiles(String root, List<String> extensions) => Directory(root)
     .where((f) => !f.path.contains(r'\.git\'))
     .where((f) => !f.path.contains(r'\pdfs\'))
     .toList();
-
-String updateSpans(String source) => source.replaceAllMapped(
-      span,
-      (match) => '${match.group(1)}$message${match.group(2)}',
-    );
 
 String bumpVersion(
   String source,
@@ -76,35 +84,24 @@ void main() {
   final nextNext = 'biblio${number + 2}';
 
   var texts = 0;
-  for (final file in textFiles(siteDir, const ['.html'])) {
-    final before = read(file.path);
-    final after = updateSpans(before);
-    if (after == before) continue;
-    write(file.path, after);
-    texts++;
-  }
-  for (final file in textFiles('$appDir\\store\\site', const ['.html'])) {
-    final before = read(file.path);
-    final after = updateSpans(before);
-    if (after == before) continue;
-    write(file.path, after);
-    texts++;
-  }
-  for (final path in [
-    '$siteDir\\tools\\build_site_updates.dart',
-    '$siteDir\\tools\\build_site_sections.dart',
-    '$appDir\\tools\\generate_site_pages.dart',
+  for (final root in [
+    siteDir,
+    '$appDir\\store\\site',
+    '$siteDir\\tools',
+    '$appDir\\tools',
   ]) {
-    final before = read(path);
-    final after = updateSpans(before);
-    if (after == before) continue;
-    write(path, after);
-    texts++;
+    if (!Directory(root).existsSync()) continue;
+    for (final file in textFiles(root, const ['.html', '.dart'])) {
+      final before = read(file.path);
+      final after = updateParts(before);
+      if (after == before) continue;
+      write(file.path, after);
+      texts++;
+    }
   }
   stdout.writeln('Texte de la bande mis à jour dans $texts fichiers.');
 
   var bumps = 0;
-  final appMemo = '$appDir\\DEMARRAGE.md';
   for (final entry in [
     [siteDir, const ['.html', '.js', '.dart', '.md']],
     ['$appDir\\store\\site', const ['.html', '.js', '.md']],
@@ -121,6 +118,7 @@ void main() {
       bumps++;
     }
   }
+  final appMemo = '$appDir\\DEMARRAGE.md';
   if (File(appMemo).existsSync()) {
     final before = read(appMemo);
     if (before.contains(current)) {

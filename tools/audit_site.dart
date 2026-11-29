@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio64')) {
+    if (!html.contains('?v=biblio65')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -40,6 +40,13 @@ void main() {
         !html.contains('class="ticker-track"') ||
         bande > html.indexOf('<header')) {
       stdout.writeln('BANDE $name : absente ou trop basse');
+      problems++;
+    }
+    if (!html.contains('class="ticker-badge"') ||
+        !html.contains('class="ticker-part ticker-part-site"') ||
+        !html.contains('class="ticker-part ticker-part-meteo"') ||
+        !html.contains('class="ticker-part ticker-part-change"')) {
+      stdout.writeln('BANDE $name : style moderne absent');
       problems++;
     }
     if (!html.contains('Infos du ') ||
@@ -194,6 +201,10 @@ void main() {
     '@keyframes ticker-scroll',
     'prefers-reduced-motion: reduce',
     'width: var(--tap);',
+    '--ticker-red: #C62828;',
+    'background: #FFFFFF;',
+    'font-family: system-ui',
+    '.ticker-part-meteo { color: var(--ticker-blue); }',
   ]) {
     if (!css.contains(marker)) {
       stdout.writeln('CSS BANDE $marker : absent');

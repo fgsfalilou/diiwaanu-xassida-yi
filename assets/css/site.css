@@ -2730,16 +2730,35 @@ footer a { color: var(--gold-light); }
 
 /* ---------- Bande d’informations défilante ---------- */
 .ticker {
+  --ticker-red: #C62828;
+  --ticker-blue: #1565C0;
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-height: var(--tap);
   padding: 4px 0;
-  border-bottom: 1px solid var(--gold-line);
-  background: var(--night-2);
-  color: var(--gold-light);
+  border-bottom: 3px solid var(--ticker-red);
+  background: #FFFFFF;
+  color: #0A1029;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 1rem;
+  line-height: 1.35;
+}
+.ticker-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ticker-red);
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 .ticker-toggle {
   position: absolute;
@@ -2755,16 +2774,16 @@ footer a { color: var(--gold-light); }
   justify-content: center;
   width: var(--tap);
   height: var(--tap);
-  border: 1px solid var(--gold-line);
+  border: 1px solid rgba(198, 40, 40, .55);
   border-radius: 999px;
-  background: rgba(201, 154, 46, .12);
-  color: var(--gold-light);
+  background: #FFFFFF;
+  color: var(--ticker-red);
   font-size: 1rem;
   cursor: pointer;
   user-select: none;
 }
-.ticker-toggle:focus-visible + .ticker-button {
-  outline: 3px solid var(--gold-light);
+.ticker-toggle:focus-visible ~ .ticker-button {
+  outline: 3px solid var(--ticker-red);
   outline-offset: 3px;
 }
 .ticker-icon-play { display: none; }
@@ -2778,9 +2797,17 @@ footer a { color: var(--gold-light); }
 }
 .ticker-group {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding-right: 3rem;
   white-space: nowrap;
 }
+.ticker-part { font-weight: 600; }
+.ticker-part-site { color: #0A1029; }
+.ticker-part-meteo { color: var(--ticker-blue); }
+.ticker-part-change { color: var(--ticker-red); }
+.ticker-dot { color: var(--gold); font-size: .75rem; }
 .ticker:hover .ticker-track,
 .ticker:focus-within .ticker-track,
 .ticker-toggle:checked ~ .ticker-window .ticker-track {
@@ -2791,9 +2818,9 @@ footer a { color: var(--gold-light); }
   to { transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-  .ticker-window { overflow: visible; }
-  .ticker-group { white-space: normal; padding-right: 0; }
+  .ticker-track { animation: none; display: block; width: auto; }
+  .ticker-group { display: block; white-space: normal; padding-right: 0; }
   .ticker-group[aria-hidden="true"] { display: none; }
+  .ticker-dot { padding: 0 6px; }
   .ticker-button { display: none; }
 }
