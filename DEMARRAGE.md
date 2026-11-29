@@ -25,7 +25,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio61`. Toute modification CSS/JS doit passer à `biblio62` puis mettre à jour
+- Cache des assets : `?v=biblio62`. Toute modification CSS/JS doit passer à `biblio63` puis mettre à jour
   `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.
@@ -59,6 +59,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - `index.html` : bloc « Commencer ici » (trois étapes vers les pages déjà présentes) et bloc « Khassida du jour » (une des 23 pistes choisie par la date du jour, lecteur R2 unique, aucun autoplay ni téléchargement).
 - `faq.html` : huit questions courtes, rédigées pour ce projet, sur les PDF, l’audio en ligne, le fonctionnement hors ligne, le GPS, les prières dans l’application, la correction des textes et le contact.
 - `intervenants.html` : index statique des intervenants (40 entrées Rajaz dont « Sans interprète indiqué », 5 séries de conférences, 2 auteurs FATWA et 23 pistes audio), avec liens vers les filtres déjà présents. Aucun CSS, aucun JS et aucun lecteur supplémentaire.
+- Bande d’informations défilante sur les 31 pages, juste sous l’en-tête : CSS pur, boucle de 36 s, bouton pause de 48 px sans JavaScript, pause au survol/focus et arrêt complet si « réduire les animations » est demandé. Messages vérifiés à partir des catalogues déjà publiés, aucun appel réseau.
 - Navigation déployée sur les 31 pages, avec menu, `noscript` et pied de page synchronisés.
 
 ## En attente

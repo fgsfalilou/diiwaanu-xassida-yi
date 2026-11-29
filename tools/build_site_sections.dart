@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio61';
+const String version = 'biblio62';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -198,6 +198,19 @@ ${noscriptBlock()}
   </div>
 </header>
 
+<div class="ticker" role="region" aria-label="Informations du site">
+  <input class="ticker-toggle" type="checkbox" id="ticker-pause" aria-label="Mettre le défilement des informations en pause">
+  <label class="ticker-button" for="ticker-pause" title="Mettre le défilement en pause">
+    <span class="ticker-icon-pause" aria-hidden="true">❚❚</span>
+    <span class="ticker-icon-play" aria-hidden="true">▶</span>
+  </label>
+  <div class="ticker-window">
+    <div class="ticker-track">
+      <span class="ticker-group">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
+      <span class="ticker-group" aria-hidden="true">Nouveau : l’index des intervenants regroupe Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · 23 enregistrements audio, lecture en ligne, aucun téléchargement</span>
+    </div>
+  </div>
+</div>
 ${menuBlock(slug)}
 
 <main id="contenu">
@@ -557,7 +570,7 @@ void main() {
     content = content.replaceAll(noscript, noscriptBlock());
     content = content.replaceAll(aside, menuBlock(name));
     content = content.replaceAll(footLinks, footerBlock());
-    content = content.replaceAll('?v=biblio61', '?v=$version');
+    content = content.replaceAll('?v=biblio62', '?v=$version');
 
     if (name == 'index.html') {
       const startText = '        <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Bibliothèque</h3>';

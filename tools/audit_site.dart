@@ -30,8 +30,14 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio61')) {
+    if (!html.contains('?v=biblio62')) {
       stdout.writeln('CACHE $name : absent');
+      problems++;
+    }
+    if (!html.contains('class="ticker"') ||
+        !html.contains('id="ticker-pause"') ||
+        !html.contains('class="ticker-track"')) {
+      stdout.writeln('BANDE $name : absente');
       problems++;
     }
     if (html.contains('biblio28')) {
@@ -173,6 +179,18 @@ void main() {
   if (RegExp(r'\}\s*\{').hasMatch(indexJs)) {
     stdout.writeln('RECHERCHE : deux entrées sans virgule');
     problems++;
+  }
+  final css = read('assets/css/site.css');
+  for (final marker in [
+    '/* ---------- Bande d’informations défilante ---------- */',
+    '@keyframes ticker-scroll',
+    'prefers-reduced-motion: reduce',
+    'width: var(--tap);',
+  ]) {
+    if (!css.contains(marker)) {
+      stdout.writeln('CSS BANDE $marker : absent');
+      problems++;
+    }
   }
   final siteJs = read('assets/js/site.js');
   for (final marker in [

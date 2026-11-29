@@ -22,6 +22,7 @@ La politique de confidentialité reste à son adresse officielle, inchangée :
 - `contact.html` : e-mails, WhatsApp, droits et politique de confidentialité.
 - `faq.html` : huit questions courtes sur le site, l’application, les PDF, l’audio et la confidentialité.
 - `intervenants.html` : index des interprètes Rajaz, conférenciers, auteurs FATWA et pistes audio, vers les filtres existants.
+- Bande d’informations défilante sur toutes les pages : CSS pur, bouton pause, respect de « réduire les animations ».
 - `nafilas.html` : texte des 30 nuits, généré depuis les modèles Dart.
 - `nafila-du-jour.html` : les 7 fiches de la semaine en français, wolof et anglais.
 - `99-noms.html` : les 99 Noms d’Allah (arabe, latin, sens, dhikr).
