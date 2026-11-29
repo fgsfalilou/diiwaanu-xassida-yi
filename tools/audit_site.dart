@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio68')) {
+    if (!html.contains('?v=biblio69')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -60,8 +60,8 @@ void main() {
     if (!html.contains('humidité ') ||
         !html.contains('XOF') ||
         !html.contains('6 janvier 2027') ||
-        !html.contains('212 conférences') ||
-        !html.contains('895 entrées')) {
+        !html.contains('220 conférences') ||
+        !html.contains('896 entrées')) {
       stdout.writeln('BANDE $name : informations enrichies absentes');
       problems++;
     }
@@ -119,12 +119,12 @@ void main() {
     }
   }
 
-  if (files.length != 31) {
-    stdout.writeln('PAGES ATTENDUES : 31, trouvé ${files.length}');
+  if (files.length != 32) {
+    stdout.writeln('PAGES ATTENDUES : 32, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 31) {
-    stdout.writeln('SITEMAP ATTENDU : 31 URL, trouvé ${locs.length}');
+  if (locs.length != 32) {
+    stdout.writeln('SITEMAP ATTENDU : 32 URL, trouvé ${locs.length}');
     problems++;
   }
 
@@ -561,6 +561,32 @@ void main() {
       !File('$dir/assets/fatwa/serigne-mbacke-a-rahmane.png').existsSync() ||
       !File('$dir/assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png').existsSync()) {
     stdout.writeln('FATWA : portraits absents');
+    problems++;
+  }
+  final fatmaPage = read('conferences-moustapha-fatma.html');
+  final fatmaCount = 'class="playlist-row"'.allMatches(fatmaPage).length;
+  if (fatmaCount != 8) {
+    stdout.writeln('MOUSTAPHA FATMA pistes : $fatmaCount (attendu 8)');
+    problems++;
+  }
+  final fatmaCss = read('assets/css/site.css');
+  if (!fatmaPage.contains('id="conferences"') ||
+      !fatmaPage.contains('id="playlist"') ||
+      !fatmaPage.contains('id="fatma-piste-01"') ||
+      !fatmaPage.contains('id="fatma-piste-08"') ||
+      !fatmaPage.contains('assets/conferences/serignemoustaphafatma.png') ||
+      !fatmaCss.contains('.conf-fatma .conf-header') ||
+      !fatmaCss.contains('serignemoustaphafatma.png')) {
+    stdout.writeln('MOUSTAPHA FATMA : page dédiée incomplète');
+    problems++;
+  }
+  if (!fatmaPage.contains('/CONFERENCES_MOUSTAPHA_FATMA/s._moustapha_fatma_-_01.mp3') ||
+      !fatmaPage.contains('/CONFERENCES_MOUSTAPHA_FATMA/s._moustapha_fatma_-_08.mp3')) {
+    stdout.writeln('MOUSTAPHA FATMA : URLs R2 manquantes');
+    problems++;
+  }
+  if (RegExp(r'<audio\b').allMatches(fatmaPage).length != 1) {
+    stdout.writeln('MOUSTAPHA FATMA : le lecteur unique est attendu');
     problems++;
   }
   if (!voieInfos.contains('href="conferences.html"')) {

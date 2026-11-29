@@ -2845,3 +2845,17 @@ footer a { color: var(--gold-light); }
   .ticker-dot { padding: 0 6px; }
   .ticker-button { display: none; }
 }
+/* ---------- Conférences de Serigne Moustapha Mbacke Gainde Fatma ---------- */
+.conf-fatma .conf-header {
+  background-image:
+    radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
+    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    url("../conferences/serignemoustaphafatma.png"),
+    linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
+  background-position: center, center, center 38%, center;
+}
+.conf-fatma .conf-stage {
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    url("../conferences/serignemoustaphafatma.png");
+}

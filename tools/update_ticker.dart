@@ -29,9 +29,9 @@ const changeInfo = '1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marc
 const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
     ': prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab';
 
-const chiffresInfo = '212 conférences en ligne · '
+const chiffresInfo = '220 conférences en ligne · '
     '<a class="ticker-link" href="audio.html">23 enregistrements audio</a> '
-    '· 40 intervenants · 895 entrées dans la recherche locale, '
+    '· 40 intervenants · 896 entrées dans la recherche locale, '
     'lecture en ligne, aucun téléchargement';
 
 const khassidaInfo = 'Khassida du jour : voir l’accueil';
