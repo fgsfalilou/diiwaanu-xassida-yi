@@ -25,7 +25,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio70`. Toute modification CSS/JS doit passer à `biblio71` puis mettre à jour
+- Cache des assets : `?v=biblio71`. Toute modification CSS/JS doit passer à `biblio72` puis mettre à jour
   `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.

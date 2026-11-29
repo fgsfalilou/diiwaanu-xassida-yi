@@ -9,7 +9,7 @@ const siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 const newPage = 'fatwa.html';
 const oldVersion = 'biblio53';
-const newVersion = 'biblio70';
+const newVersion = 'biblio71';
 const r2Prefix = 'FATWA/';
 
 String read(String path) => File('$siteDir\\$path').readAsStringSync(encoding: utf8);
