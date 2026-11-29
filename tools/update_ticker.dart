@@ -18,11 +18,13 @@ const siteInfo = '<a class="ticker-link" href="intervenants.html">Intervenants</
     ': index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter '
     'en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ';
 
-const meteoInfo = 'Météo Touba (29/11/2026, 13 h GMT) : 26,9 °C, couvert, '
-    'vent 10 km/h, humidité 53 % (Open-Meteo)';
+// BEGIN AUTO METEO
+const meteoInfo = 'Météo Touba (29/11/2026, 14 h GMT) : 26,9 °C, couvert, vent 10,9 km/h, humidité 52 % (Open-Meteo)';
+// END AUTO METEO
 
-const changeInfo = '1 USD ≈ 599,31 XOF, taux indicatif et non le cours du '
-    'marché au Sénégal (exchangerate-api, 29/11/2026)';
+// BEGIN AUTO CHANGE
+const changeInfo = '1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)';
+// END AUTO CHANGE
 
 const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
     ': prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab';
@@ -85,7 +87,8 @@ String bumpVersion(
   return text;
 }
 
-void main() {
+void main(List<String> args) {
+  final noBump = args.contains('--no-bump');
   final siteDir = Directory.current.path;
   final index = read('$siteDir\\index.html');
   final found = RegExp(r'biblio(\d+)').firstMatch(index);
@@ -112,6 +115,11 @@ void main() {
     }
   }
   stdout.writeln('Texte de la bande mis à jour dans $texts fichiers.');
+
+  if (noBump) {
+    stdout.writeln('Cache : inchangé (--no-bump).');
+    return;
+  }
 
   var bumps = 0;
   for (final entry in [

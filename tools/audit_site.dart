@@ -57,7 +57,7 @@ void main() {
       stdout.writeln('BANDE $name : rubriques modernes absentes');
       problems++;
     }
-    if (!html.contains('humidité 53 %') ||
+    if (!html.contains('humidité ') ||
         !html.contains('XOF') ||
         !html.contains('6 janvier 2027') ||
         !html.contains('212 conférences') ||
