@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio63')) {
+    if (!html.contains('?v=biblio64')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -40,6 +40,12 @@ void main() {
         !html.contains('class="ticker-track"') ||
         bande > html.indexOf('<header')) {
       stdout.writeln('BANDE $name : absente ou trop basse');
+      problems++;
+    }
+    if (!html.contains('Infos du ') ||
+        !html.contains('XOF') ||
+        !html.contains('Open-Meteo')) {
+      stdout.writeln('BANDE $name : informations météo/change absentes');
       problems++;
     }
     if (html.contains('biblio28')) {
