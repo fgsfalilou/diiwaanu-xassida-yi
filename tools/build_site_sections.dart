@@ -38,7 +38,7 @@ const List<Item> navItems = <Item>[
     Item('Audio', 'audio.html'),
   ]),
   Item('Guides', 'guides.html', <Item>[
-    Item('Prières', 'prieres.html'),
+    Item('Agenda mouride', 'agenda.html'),
   ]),
   Item('Actualités', 'actualites.html'),
   Item('Contact', 'contact.html'),
@@ -112,7 +112,6 @@ const List<String> footerLinks = <String>[
   '<a href="contact.html">Contact</a>',
   '<a href="bibliotheque.html">Bibliothèque</a>',
   '<a href="audio.html">Audio</a>',
-  '<a href="prieres.html">Prières</a>',
   '<a href="nafilas.html">Nafilas</a>',
   '<a href="99-noms.html">99 Noms</a>',
   '<a href="xam-yoonwi.html">XAM YOONWI</a>',
@@ -214,7 +213,7 @@ const String voieMouride = '''
       </div>
       <div class="card-grid">
         <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Serigne Touba</h3><p>La biographie, la famille et les enseignements sont présentés dans les trente chapitres de XAM YOONWI, en texte lisible hors ligne.</p><p><a class="btn btn-gold" href="xam-yoonwi.html">Lire XAM YOONWI →</a></p></article>
-        <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Touba et le Grand Magal</h3><p>Le calendrier mouride affiche les grands repères religieux, avec le réglage « Sénégal / Touba (+1 jour) » pour les événements.</p><p><a class="btn btn-gold" href="prieres.html#calendrier">Voir le calendrier →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Touba et le Grand Magal</h3><p>Le calendrier mouride affiche les grands repères religieux, avec le réglage « Sénégal / Touba (+1 jour) » pour les événements.</p><p><a class="btn btn-gold" href="agenda.html">Voir l’agenda →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">03</div><h3>Les Khalifes</h3><p>Les chapitres consacrés à la succession et aux Khalifes se lisent dans XAM YOONWI, sans compte ni publicité.</p><p><a class="btn btn-gold" href="xam-yoonwi.html">Ouvrir les chapitres →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">04</div><h3>Le service et l’adab</h3><p>Les khassaïdes, les nafilas et les invocations forment un parcours de lecture respectueux, à consulter à son rythme.</p><p><a class="btn btn-gold" href="enseignements.html">Voir les enseignements →</a></p></article>
       </div>
@@ -236,7 +235,7 @@ const String voieMouride = '''
           <li>Qibla calculée sans GPS, avec boussole vivante ou repère statique.</li>
           <li>Aucune donnée de position n’est demandée ni enregistrée.</li>
         </ul>
-        <div class="links"><a class="btn btn-gold" href="prieres.html">Ouvrir les fondements pratiques →</a></div>
+        
       </div>
     </section>
 
@@ -371,11 +370,11 @@ const String guides = '''
         <p>Ces guides reprennent le fonctionnement réel du site et de l’application Android. Aucune étape ne demande de compte, de paiement ou d’autorisation de position.</p>
       </div>
       <div class="card-grid">
-        <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Choisir une ville pour les prières</h3><p>Dans l’application, ouvrez « Prières » et choisissez la ville dans la liste. Les horaires sont calculés sur le téléphone, sans GPS et sans connexion.</p><p><a class="btn btn-gold" href="prieres.html">Voir la rubrique prières →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Choisir une ville pour les prières</h3><p>Dans l’application, ouvrez « Prières » et choisissez la ville dans la liste. Les horaires sont calculés sur le téléphone, sans GPS et sans connexion.</p></article>
         <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Lire un khassaïde</h3><p>Choisissez une langue dans « Livres », utilisez la recherche ou une lettre de l’index, puis ouvrez le PDF. Sur téléphone, les boutons de l’index défilent horizontalement.</p><p><a class="btn btn-gold" href="livres.html">Ouvrir les livres →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">03</div><h3>Écouter un enregistrement</h3><p>Ouvrez « Audio » sur le site et lancez un khassaïde. L’écoute se fait en ligne ; aucun MP3 n’est enregistré sur l’appareil.</p><p><a class="btn btn-gold" href="audio.html">Ouvrir l’audio →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">04</div><h3>Garder ses PDF hors ligne</h3><p>Dans l’application, « Mes PDF » regroupe les fichiers téléchargés volontairement. Leur lecture ne nécessite pas de réseau et aucun historique n’est envoyé.</p><p><a class="btn btn-gold" href="rubriques.html#mes-pdf">Lire l’aperçu →</a></p></article>
-        <article class="card"><div class="mark" aria-hidden="true">05</div><h3>Comprendre le widget</h3><p>Le widget affiche les cinq prières et la prochaine sur le fond de la Grande Mosquée de Touba. Lecture, pause, arrêt, précédent et suivant restent accessibles, y compris avec les touches du casque ou Bluetooth.</p><p><a class="btn btn-gold" href="prieres.html#widget">Voir le widget →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">05</div><h3>Comprendre le widget</h3><p>Le widget affiche les cinq prières et la prochaine sur le fond de la Grande Mosquée de Touba. Lecture, pause, arrêt, précédent et suivant restent accessibles, y compris avec les touches du casque ou Bluetooth.</p></article>
         <article class="card"><div class="mark" aria-hidden="true">06</div><h3>Confidentialité</h3><p>Site et application ne contiennent ni publicité, ni analytics, ni télémétrie. Les préférences restent sur l’appareil. La politique de confidentialité est publique.</p><p><a class="btn btn-gold" href="https://fgsfalilou.github.io/khassida-privacy/" target="_blank" rel="noopener">Lire la politique →</a></p></article>
       </div>
     </section>
@@ -576,7 +575,7 @@ void main() {
       }
       content = content.replaceAll(
         '<p class="note-links">Voir aussi <a href="rubriques.html">la page des rubriques et leurs aperçus</a>.</p>',
-        '<p class="note-links">Accès directs : <a href="bibliotheque.html">Bibliothèque</a> · <a href="audio.html">Audio</a> · <a href="prieres.html">Prières</a> · <a href="nafilas.html">Nafilas</a> · <a href="99-noms.html">99 Noms</a> · <a href="xam-yoonwi.html">XAM YOONWI</a> · <a href="rubriques.html">Plan du site et aperçus</a>.</p>',
+        '<p class="note-links">Accès directs : <a href="bibliotheque.html">Bibliothèque</a> · <a href="audio.html">Audio</a> · <a href="nafilas.html">Nafilas</a> · <a href="99-noms.html">99 Noms</a> · <a href="xam-yoonwi.html">XAM YOONWI</a> · <a href="rubriques.html">Plan du site et aperçus</a>.</p>',
       );
       content = content.replaceAll(
         '<a href="rubriques.html">toutes les rubriques</a>',

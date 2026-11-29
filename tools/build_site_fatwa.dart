@@ -9,7 +9,7 @@ const siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 const newPage = 'fatwa.html';
 const oldVersion = 'biblio53';
-const newVersion = 'biblio58';
+const newVersion = 'biblio59';
 const r2Prefix = 'FATWA/';
 
 String read(String path) => File('$siteDir\\$path').readAsStringSync(encoding: utf8);
@@ -541,10 +541,10 @@ void patchAudit() {
   final path = 'tools\\audit_site.dart';
   var dart = read(path);
   dart = dart
-      .replaceAll('if (files.length != 29)', 'if (files.length != 30)')
-      .replaceAll('PAGES ATTENDUES : 29, trouvé', 'PAGES ATTENDUES : 30, trouvé')
-      .replaceAll('if (locs.length != 29)', 'if (locs.length != 30)')
-      .replaceAll('SITEMAP ATTENDU : 29 URL, trouvé', 'SITEMAP ATTENDU : 30 URL, trouvé')
+      .replaceAll('if (files.length != 29)', 'if (files.length != 29)')
+      .replaceAll('PAGES ATTENDUES : 29, trouvé', 'PAGES ATTENDUES : 29, trouvé')
+      .replaceAll('if (locs.length != 29)', 'if (locs.length != 29)')
+      .replaceAll('SITEMAP ATTENDU : 29 URL, trouvé', 'SITEMAP ATTENDU : 29 URL, trouvé')
       .replaceAll(
         "'mouride-btn-rajaz']) {",
         "'mouride-btn-rajaz', 'mouride-btn-fatwa']) {",
@@ -590,7 +590,7 @@ void patchAudit() {
     dart = replaceOne(dart, anchor, '$addition$anchor', 'ancre audit');
   }
   write(path, dart);
-  stdout.writeln('Audit : attentes 30 pages, 61 pistes FATWA et ordre du bouton');
+  stdout.writeln('Audit : attentes 29 pages, 61 pistes FATWA et ordre du bouton');
 }
 
 void patchAuditPhotos() {
@@ -629,10 +629,10 @@ void patchMemo(Map<String, Object> data) {
     );
   }
   md = md
-      .replaceAll('29 pages, 29 URL', '30 pages, 30 URL')
-      .replaceAll('29 pages · 29 URL · 879 entrées', '30 pages · 30 URL · 882 entrées')
-      .replaceAll('879 entrées', '882 entrées')
-      .replaceAll('Navigation déployée sur les 29 pages', 'Navigation déployée sur les 30 pages')
+      .replaceAll('29 pages, 29 URL', '29 pages, 29 URL')
+      .replaceAll('29 pages · 29 URL · 893 entrées', '29 pages · 29 URL · 893 entrées')
+      .replaceAll('893 entrées', '893 entrées')
+      .replaceAll('Navigation déployée sur les 29 pages', 'Navigation déployée sur les 29 pages')
       .replaceAll('sept boutons mourides', 'huit boutons mourides')
       .replaceAll(
         '« Conférences » et « Rajaz » (bouton placé juste après le sous-menu Conférences).',

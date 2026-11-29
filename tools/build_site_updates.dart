@@ -43,7 +43,7 @@ const List<NavItem> navItems = <NavItem>[
     NavItem('Audio', 'audio.html'),
   ]),
   NavItem('Guides', 'guides.html', <NavItem>[
-    NavItem('Prières', 'prieres.html'),
+    NavItem('Agenda mouride', 'agenda.html'),
   ]),
   NavItem('Actualités', 'actualites.html', <NavItem>[
     NavItem('Journal du projet', 'actualites.html'),
@@ -123,7 +123,6 @@ const List<String> footerLinks = <String>[
   '<a href="contact.html">Contact</a>',
   '<a href="bibliotheque.html">Bibliothèque</a>',
   '<a href="audio.html">Audio</a>',
-  '<a href="prieres.html">Prières</a>',
   '<a href="nafilas.html">Nafilas</a>',
   '<a href="99-noms.html">99 Noms</a>',
   '<a href="xam-yoonwi.html">XAM YOONWI</a>',
@@ -315,7 +314,7 @@ const String agendaBody = '''
           <li class="agenda-row"><span class="agenda-date">26 août 2026</span><div><strong>Mawlid — Naissance du Prophète</strong><p>12 Rabi al-awwal</p></div></li>
         </ul>
       </details>
-      <p class="agenda-note">Mise à jour le 26 novembre 2026. Pour le Grand Magal, se tenir à la date annoncée par les autorités compétentes. Le même calendrier est consultable hors ligne dans l’application, avec compte à rebours et réglage Touba. <a href="prieres.html#calendrier">Voir le calendrier →</a></p>
+      <p class="agenda-note">Mise à jour le 26 novembre 2026. Pour le Grand Magal, se tenir à la date annoncée par les autorités compétentes. Le même calendrier est consultable hors ligne dans l’application, avec compte à rebours et réglage Touba.</p>
     </section>
 
     <section>
@@ -378,7 +377,7 @@ const String homeInsert = '''
         <li class="agenda-row"><span class="agenda-date">9 février 2027</span><div><strong>Début du Ramadan</strong><p>1 Ramadan</p></div></li>
         <li class="agenda-row"><span class="agenda-date">23 juillet 2027</span><div><strong>Grand Magal de Touba</strong><p>18 Safar · repère mouride</p></div></li>
       </ul>
-      <p class="note-links">Voir <a href="agenda.html">tout l’agenda</a> et <a href="prieres.html#calendrier">le calendrier de l’application</a>.</p>
+      <p class="note-links">Voir <a href="agenda.html">tout l’agenda</a> et le calendrier mouride dans l’application.</p>
     </div>
   </section>
 
@@ -1040,7 +1039,7 @@ const String generatorMenu = r'''const List<MenuItem> kMenuItems = [
     MenuItem('Audio', 'audio.html'),
   ]),
   MenuItem('Guides', 'guides.html', [
-    MenuItem('Prières', 'prieres.html'),
+    MenuItem('Agenda mouride', 'agenda.html'),
   ]),
   MenuItem('Actualités', 'actualites.html', [
     MenuItem('Journal du projet', 'actualites.html'),
@@ -1065,7 +1064,6 @@ const String generatorFooter = r'''      <div class="foot-links">
         <a href="contact.html">Contact</a>
         <a href="bibliotheque.html">Bibliothèque</a>
         <a href="audio.html">Audio</a>
-        <a href="prieres.html">Prières</a>
         <a href="nafilas.html">Nafilas</a>
         <a href="99-noms.html">99 Noms</a>
         <a href="xam-yoonwi.html">XAM YOONWI</a>

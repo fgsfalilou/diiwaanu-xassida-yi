@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio58')) {
+    if (!html.contains('?v=biblio59')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -84,12 +84,12 @@ void main() {
     }
   }
 
-  if (files.length != 30) {
-    stdout.writeln('PAGES ATTENDUES : 30, trouvé ${files.length}');
+  if (files.length != 29) {
+    stdout.writeln('PAGES ATTENDUES : 29, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 30) {
-    stdout.writeln('SITEMAP ATTENDU : 30 URL, trouvé ${locs.length}');
+  if (locs.length != 29) {
+    stdout.writeln('SITEMAP ATTENDU : 29 URL, trouvé ${locs.length}');
     problems++;
   }
 

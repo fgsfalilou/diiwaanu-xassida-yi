@@ -24,8 +24,8 @@ La politique de confidentialité reste à son adresse officielle, inchangée :
 - `nafila-du-jour.html` : les 7 fiches de la semaine en français, wolof et anglais.
 - `99-noms.html` : les 99 Noms d’Allah (arabe, latin, sens, dhikr).
 - `xam-yoonwi.html` : les 30 chapitres, sommaire en vraie liste, visuel calligraphique à la place du portrait recadré sur les yeux.
-- `prieres.html` : 47 villes, 9 événements hijri, Qibla et widget.
-- `assets/css/site.css` : feuille unique, vert profond/or, serif élégant, responsive mobile → tablette → ordinateur. Amiri limitée à l’arabe afin que le français utilise une police système qui gère les accents.
+- Les prières, la Qibla et le widget restent disponibles dans l’application uniquement.
+- `assets/css/site.css` : feuille unique, bleu nuit/or, serif élégant, responsive mobile → tablette → ordinateur. Amiri limitée à l’arabe afin que le français utilise une police système qui gère les accents.
 - `assets/js/site.js` : menu, formulaire et bibliothèque. Vanilla JS, aucune dépendance, aucun suivi.
 - `assets/fonts/AmiriQuran-Regular.ttf` : police locale, réservée aux caractères arabes.
 - `assets/screenshots/v2/` : 11 captures 720 × 1560 utilisées dans les cadres de téléphone et les aperçus.

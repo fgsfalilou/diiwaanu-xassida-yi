@@ -1,6 +1,6 @@
 # Démarrage — Site Diiwaanu Xassida Yi
 
-Site statique, sans backend, sans analytics ni publicité. 30 pages, 30 URL dans le sitemap.
+Site statique, sans backend, sans analytics ni publicité. 29 pages, 29 URL dans le sitemap.
 Dépôt public : `https://github.com/fgsfalilou/diiwaanu-xassida-yi` · branches `main` et `master`.
 Site en ligne : `https://www.diiwaanu-xassida-yi.com/`.
 
@@ -15,7 +15,9 @@ dart run tools/audit_site.dart
 Aucune compilation n’est nécessaire. Ouvrez simplement le dossier comme espace de travail dans OpenCode.
 Pour un aperçu local : `dart run tools/serve_site.dart`, puis `http://127.0.0.1:8765/`.
 
-Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 problème**.
+Dernier audit connu : **29 pages · 29 URL · 893 entrées de recherche · 0 problème**.
+
+La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de prière, la Qibla et le widget restent dans l’application uniquement. Les liens, l’entrée de recherche et l’URL du sitemap ont été supprimés.
 
 ## Règles à respecter
 
@@ -23,7 +25,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio58`. Toute modification CSS/JS doit passer à `biblio59` puis mettre à jour
+- Cache des assets : `?v=biblio59`. Toute modification CSS/JS doit passer à `biblio60` puis mettre à jour
   `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.
@@ -35,7 +37,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 - `voie-mouride.html#sous-rubriques` : Khalifes, famille, disciples, exils, Sanoussi, témoignages
   (liens vers les chapitres réels de `xam-yoonwi.html`).
 - `audio.html` : playlist unique de 23 MP3, lecture en ligne via R2, aucun `download`.
-- `recherche.html` + `assets/js/search-data.js` : 882 entrées générées (pages, livres, audio, conférences et chaînes), recherche 100 % locale.
+- `recherche.html` + `assets/js/search-data.js` : 893 entrées générées (pages, livres, audio, conférences et chaînes), recherche 100 % locale.
 - `conferences.html` : page dédiée aux conférences de Serigne Moustapha Saliou. Un seul lecteur, 22 pistes compactes, photo éclaircie `assets/conferences/serigne-moustapha-saliou-clair.jpg` en fond et portrait net en haut. `voie-mouride.html#conferences` renvoie désormais vers cette page.
 - `conferences-saliou-sow.html` : trente-six conférences de Serigne Saliou Sow, même structure que `conferences.html` (photo dédiée, un seul lecteur, playlist R2 `CONFERENCES_SALIOU_SOW/`, aucun téléchargement).
 - `conferences-bousso-seck.html` : quatorze conférences de Serigne Bousso Seck, même structure que `conferences.html` (photo fournie dans le dossier audio, un seul lecteur, playlist R2 `CONFERENCES_BOUSSO_SECK/`, aucun téléchargement).
@@ -54,7 +56,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 - `index.html` : huit boutons mourides juste au-dessus de la grille « À la une », le sixième ouvrant le sous-menu des conférences et le septième (« Rajaz », numéro 08) ouvrant `rajaz.html` et le huitième (« FATWA », numéro 09) ouvrant `fatwa.html`.
 - `voie-mouride.html#infos-mourides` : quatre sections « Info mouride », « Xam sa serigne », « Xam sa diine » et « Galerie mouride » (portraits ronds cerclés d’or, lightbox sans dépendance).
 - `voie-mouride.html#info-mouride` : repères biographiques sur Cheikh Ahmadou Bamba (1853-1927), rédigés à partir de sources ouvertes (Wikipédia, Britannica) et reliés au chapitre 2 de XAM YOONWI ; l’entrée « La Voie Mouride » de `assets/js/search-data.js` a été enrichie des mêmes repères.
-- Navigation déployée sur les 30 pages, avec menu, `noscript` et pied de page synchronisés.
+- Navigation déployée sur les 29 pages, avec menu, `noscript` et pied de page synchronisés.
 
 ## En attente
 
