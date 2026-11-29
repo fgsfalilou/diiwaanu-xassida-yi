@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio66';
+const String version = 'biblio67';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -193,6 +193,8 @@ $scripts
         <span class="ticker-part ticker-part-chiffres">212 conférences en ligne · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 895 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
+        <span class="ticker-dot" aria-hidden="true">◆</span>
+        <span class="ticker-part ticker-part-source"><a class="ticker-link" href="https://lesoleil.sn/actualites/tambacounda-le-president-bassirou-diomaye-faye-inaugure-un-centre-horticole-de-plus-de-2-milliards-de-fcfa-a-neteboulou/">Le Soleil</a> : Tambacounda : Le président Bassirou Diomaye Faye inaugure un centre horticole de plus de 2 milliards de FCfa…</span>
       </div>      <div class="ticker-group" aria-hidden="true">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -205,6 +207,8 @@ $scripts
         <span class="ticker-part ticker-part-chiffres">212 conférences en ligne · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 895 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
+        <span class="ticker-dot" aria-hidden="true">◆</span>
+        <span class="ticker-part ticker-part-source"><a class="ticker-link" href="https://lesoleil.sn/actualites/tambacounda-le-president-bassirou-diomaye-faye-inaugure-un-centre-horticole-de-plus-de-2-milliards-de-fcfa-a-neteboulou/">Le Soleil</a> : Tambacounda : Le président Bassirou Diomaye Faye inaugure un centre horticole de plus de 2 milliards de FCfa…</span>
       </div>
     </div>
   </div>

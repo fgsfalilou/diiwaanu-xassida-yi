@@ -2734,6 +2734,7 @@ footer a { color: var(--gold-light); }
   --ticker-blue: #1565C0;
   --ticker-purple: #6A1B9A;
   --ticker-green: #0B6E4F;
+  --ticker-orange: #E65100;
   position: relative;
   display: flex;
   align-items: center;
@@ -2795,7 +2796,7 @@ footer a { color: var(--gold-light); }
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 60s linear infinite;
+  animation: ticker-scroll 80s linear infinite;
 }
 .ticker-group {
   flex: 0 0 auto;
@@ -2812,6 +2813,7 @@ footer a { color: var(--gold-light); }
 .ticker-part-agenda { color: var(--ticker-purple); }
 .ticker-part-chiffres { color: #374151; }
 .ticker-part-khassida { color: var(--ticker-green); }
+.ticker-part-source { color: var(--ticker-orange); }
 .ticker-dot { color: var(--gold); font-size: .75rem; }
 .ticker-link {
   color: inherit;
