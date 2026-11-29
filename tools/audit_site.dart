@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio69')) {
+    if (!html.contains('?v=biblio70')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -150,6 +150,31 @@ void main() {
   final nbRaccourcis = '<a href='.allMatches(raccourcis).length;
   if (nbRaccourcis != 8) {
     stdout.writeln('ACCUEIL raccourcis du menu : $nbRaccourcis (attendu 8)');
+    problems++;
+  }
+  final featureShots = {
+    'feature-menu': 'assets/screenshots/v2/05_a_propos.png',
+    'feature-library': 'assets/screenshots/v2/01_bibliotheque.png',
+    'feature-pdf': 'assets/screenshots/v2/08_mes_pdf.png',
+    'feature-agenda': 'assets/screenshots/v2/04_evenements.png',
+    'feature-nafila-jour': 'assets/screenshots/v2/11_nafila_du_jour.png',
+    'feature-nafilas': 'assets/screenshots/v2/06_99_noms.png',
+    'feature-xam': 'assets/screenshots/v2/09_xam_yoonwi.png',
+    'feature-themes': 'assets/screenshots/v2/05_a_propos.png',
+  };
+  final featureCss = read('assets/css/site.css');
+  for (final entry in featureShots.entries) {
+    if (!home.contains('class="card ${entry.key}"') ||
+        !featureCss.contains('--card-shot: url("../${entry.value.substring(7)}")') ||
+        !File('$dir/${entry.value}').existsSync()) {
+      stdout.writeln('ACCUEIL fond de présentation : ${entry.key} incomplet');
+      problems++;
+    }
+  }
+  if (!home.contains('class="card prayer-card"') ||
+      !featureCss.contains('.card.prayer-card') ||
+      !featureCss.contains('url("../prayer_background.jpg")')) {
+    stdout.writeln('ACCUEIL carte 4 : fond de la Grande Mosquée absent');
     problems++;
   }
   if (home.contains('<iframe') || home.contains('<video') || home.contains('VIDEOS/promo-')) {

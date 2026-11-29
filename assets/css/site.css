@@ -576,6 +576,43 @@ section { padding: 28px 0; }
 }
 .card.prayer-card h3 { color: #FFF7E2; }
 .card.prayer-card p { color: #E7F0E6; }
+
+/* Cartes de présentation : les fonds d’écran pris dans la galerie de l’app.
+   La carte 4 garde le fond de la Grande Mosquée de Touba déjà en place. */
+#fonctionnalites .features .card:not(.prayer-card) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 224px;
+  padding: 22px;
+  border-color: rgba(201, 154, 46, .72);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 28, .62) 0%, rgba(5, 10, 28, .94) 78%),
+    var(--card-shot);
+  background-position: center, center 18%;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px rgba(247, 230, 168, .10), 0 12px 28px rgba(0, 0, 0, .26);
+}
+#fonctionnalites .features .card:not(.prayer-card) .mark {
+  margin-bottom: auto;
+  border: 1px solid var(--gold);
+  background: rgba(201, 154, 46, .22);
+  color: var(--gold-light);
+}
+#fonctionnalites .features .card:not(.prayer-card) h3 { color: #FFF7E2; }
+#fonctionnalites .features .card:not(.prayer-card) p { color: #E7F0E6; }
+.feature-menu { --card-shot: url("../screenshots/v2/05_a_propos.png"); }
+.feature-library { --card-shot: url("../screenshots/v2/01_bibliotheque.png"); }
+.feature-pdf { --card-shot: url("../screenshots/v2/08_mes_pdf.png"); }
+.feature-agenda { --card-shot: url("../screenshots/v2/04_evenements.png"); }
+.feature-nafila-jour { --card-shot: url("../screenshots/v2/11_nafila_du_jour.png"); }
+.feature-nafilas { --card-shot: url("../screenshots/v2/06_99_noms.png"); }
+.feature-xam { --card-shot: url("../screenshots/v2/09_xam_yoonwi.png"); }
+.feature-themes { --card-shot: url("../screenshots/v2/05_a_propos.png"); }
 .notice, .note { margin-top: 18px; color: var(--muted); font-size: 1rem; }
 .notice a, .note-links a { color: var(--green); font-weight: 700; }
 .note-links { margin-top: 12px; color: var(--muted); font-size: 1rem; }
