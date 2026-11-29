@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio65')) {
+    if (!html.contains('?v=biblio66')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -42,17 +42,27 @@ void main() {
       stdout.writeln('BANDE $name : absente ou trop basse');
       problems++;
     }
+    final parts = const [
+      'site',
+      'meteo',
+      'change',
+      'agenda',
+      'chiffres',
+      'khassida',
+    ];
     if (!html.contains('class="ticker-badge"') ||
-        !html.contains('class="ticker-part ticker-part-site"') ||
-        !html.contains('class="ticker-part ticker-part-meteo"') ||
-        !html.contains('class="ticker-part ticker-part-change"')) {
-      stdout.writeln('BANDE $name : style moderne absent');
+        parts.any((part) =>
+            !html.contains('class="ticker-part ticker-part-$part"')) ||
+        !html.contains('class="ticker-link"')) {
+      stdout.writeln('BANDE $name : rubriques modernes absentes');
       problems++;
     }
-    if (!html.contains('Infos du ') ||
+    if (!html.contains('humidité 53 %') ||
         !html.contains('XOF') ||
-        !html.contains('Open-Meteo')) {
-      stdout.writeln('BANDE $name : informations météo/change absentes');
+        !html.contains('6 janvier 2027') ||
+        !html.contains('212 conférences') ||
+        !html.contains('895 entrées')) {
+      stdout.writeln('BANDE $name : informations enrichies absentes');
       problems++;
     }
     if (html.contains('biblio28')) {
@@ -205,6 +215,11 @@ void main() {
     'background: #FFFFFF;',
     'font-family: system-ui',
     '.ticker-part-meteo { color: var(--ticker-blue); }',
+    'animation: ticker-scroll 60s linear infinite;',
+    '--ticker-purple: #6A1B9A;',
+    '--ticker-green: #0B6E4F;',
+    '.ticker-link {',
+    '.ticker-part-khassida { color: var(--ticker-green); }',
   ]) {
     if (!css.contains(marker)) {
       stdout.writeln('CSS BANDE $marker : absent');
@@ -219,6 +234,7 @@ void main() {
     'initGlobalSearch();',
     'function initKhassidaDuJour()',
     'initKhassidaDuJour();',
+    "document.querySelectorAll('.ticker-part-khassida')",
   ]) {
     if (!siteJs.contains(marker)) {
       stdout.writeln('JS $marker : absent');

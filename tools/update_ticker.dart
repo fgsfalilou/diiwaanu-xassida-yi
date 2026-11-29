@@ -1,8 +1,7 @@
 // Met à jour le texte de la bande d’informations du site.
 //
-// Pour changer les informations affichées : modifier les trois constantes
-// `siteInfo`, `meteoInfo` et `changeInfo` ci-dessous, puis lancer depuis la
-// racine du dépôt du site :
+// Pour changer les informations affichées : modifier les constantes ci-dessous,
+// puis lancer depuis la racine du dépôt du site :
 //
 //   dart run tools/update_ticker.dart
 //
@@ -15,24 +14,37 @@ import 'dart:io';
 
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 
-const siteInfo = 'Nouveau : l’index des intervenants regroupe Rajaz, conférences, '
-    'FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · '
-    '61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ · '
-    '23 enregistrements audio, lecture en ligne, aucun téléchargement';
+const siteInfo = '<a class="ticker-link" href="intervenants.html">Intervenants</a> '
+    ': index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter '
+    'en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ';
 
-const meteoInfo = 'Infos du 29/11/2026 : Touba 26,9 °C, couvert, vent 10 km/h '
-    '(Open-Meteo, 13 h GMT)';
+const meteoInfo = 'Météo Touba (29/11/2026, 13 h GMT) : 26,9 °C, couvert, '
+    'vent 10 km/h, humidité 53 % (Open-Meteo)';
 
 const changeInfo = '1 USD ≈ 599,31 XOF, taux indicatif et non le cours du '
     'marché au Sénégal (exchangerate-api, 29/11/2026)';
 
+const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
+    ': prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab';
+
+const chiffresInfo = '212 conférences en ligne · '
+    '<a class="ticker-link" href="audio.html">23 enregistrements audio</a> '
+    '· 40 intervenants · 895 entrées dans la recherche locale, '
+    'lecture en ligne, aucun téléchargement';
+
+const khassidaInfo = 'Khassida du jour : voir l’accueil';
+
 final part = RegExp(
-  r'(<span class="ticker-part ticker-part-(?:site|meteo|change)">)[^<]*(</span>)',
+  r'(<span class="ticker-part ticker-part-(?:site|meteo|change|agenda|chiffres|khassida)">)'
+  r'[\s\S]*?(</span>)',
 );
 
 String textFor(String className) {
   if (className.contains('ticker-part-meteo')) return meteoInfo;
   if (className.contains('ticker-part-change')) return changeInfo;
+  if (className.contains('ticker-part-agenda')) return agendaInfo;
+  if (className.contains('ticker-part-chiffres')) return chiffresInfo;
+  if (className.contains('ticker-part-khassida')) return khassidaInfo;
   return siteInfo;
 }
 

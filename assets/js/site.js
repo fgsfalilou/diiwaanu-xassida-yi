@@ -684,16 +684,23 @@
   ];
 
   function initKhassidaDuJour() {
-    const section = $('#khassida-du-jour');
-    const audio = $('#khassida-player');
-    const title = $('#khassida-titre');
-    const label = $('#khassida-date');
-    if (!section || !audio || !title || !label || khassidaDuJour.length === 0) return;
     const now = new Date();
     const day = Math.floor(
       (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 0)) / 86400000
     );
     const track = khassidaDuJour[Math.abs(day) % khassidaDuJour.length];
+    if (!track) return;
+
+    // La bande affiche la même khassida que l’accueil, sur toutes les pages.
+    document.querySelectorAll('.ticker-part-khassida').forEach((node) => {
+      node.textContent = 'Khassida du jour : ' + track.title;
+    });
+
+    const section = $('#khassida-du-jour');
+    const audio = $('#khassida-player');
+    const title = $('#khassida-titre');
+    const label = $('#khassida-date');
+    if (!section || !audio || !title || !label) return;
     audio.src = track.url;
     audio.setAttribute('aria-label', 'Écouter ' + track.title);
     title.textContent = track.title;

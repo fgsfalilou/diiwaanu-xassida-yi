@@ -2732,6 +2732,8 @@ footer a { color: var(--gold-light); }
 .ticker {
   --ticker-red: #C62828;
   --ticker-blue: #1565C0;
+  --ticker-purple: #6A1B9A;
+  --ticker-green: #0B6E4F;
   position: relative;
   display: flex;
   align-items: center;
@@ -2793,7 +2795,7 @@ footer a { color: var(--gold-light); }
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 36s linear infinite;
+  animation: ticker-scroll 60s linear infinite;
 }
 .ticker-group {
   flex: 0 0 auto;
@@ -2807,7 +2809,22 @@ footer a { color: var(--gold-light); }
 .ticker-part-site { color: #0A1029; }
 .ticker-part-meteo { color: var(--ticker-blue); }
 .ticker-part-change { color: var(--ticker-red); }
+.ticker-part-agenda { color: var(--ticker-purple); }
+.ticker-part-chiffres { color: #374151; }
+.ticker-part-khassida { color: var(--ticker-green); }
 .ticker-dot { color: var(--gold); font-size: .75rem; }
+.ticker-link {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ticker-link:hover { text-decoration-thickness: 2px; }
+.ticker-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 .ticker:hover .ticker-track,
 .ticker:focus-within .ticker-track,
 .ticker-toggle:checked ~ .ticker-window .ticker-track {
@@ -2821,6 +2838,7 @@ footer a { color: var(--gold-light); }
   .ticker-track { animation: none; display: block; width: auto; }
   .ticker-group { display: block; white-space: normal; padding-right: 0; }
   .ticker-group[aria-hidden="true"] { display: none; }
+  .ticker-part { display: inline; }
   .ticker-dot { padding: 0 6px; }
   .ticker-button { display: none; }
 }
