@@ -15,8 +15,8 @@
   <meta property="og:image" content="https://www.diiwaanu-xassida-yi.com/assets/app-icon.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
-  <link rel="stylesheet" href="assets/css/site.css?v=biblio59">
-  <script src="assets/js/site.js?v=biblio59" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=biblio60">
+  <script src="assets/js/site.js?v=biblio60" defer></script>
 </head>
 <body id="haut" class="page-accueil">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -61,6 +61,7 @@
         <a href="conferences-bassirou-mbacke.html">Conférences — S. Bassirou Mbacke</a>
         <a href="conferences-djily-mbacke.html">Conférences — S. Djily Mbacke</a>
         <a href="guides.html">Guides</a>
+        <a href="faq.html">FAQ</a>
         <a href="actualites.html">Actualités</a>
         <a href="actualites.html">Journal</a>
         <a href="agenda.html">Agenda mouride</a>
@@ -96,7 +97,7 @@
         </div>
 
         <p class="ornament-strip" aria-hidden="true">◆ ◆ ◆</p>
-        <p class="note-links">Découvrir <a href="rubriques.html">toutes les rubriques</a> · <a href="bibliotheque.html">la bibliothèque</a> · <a href="#faq">la FAQ</a></p>
+        <p class="note-links">Découvrir <a href="rubriques.html">toutes les rubriques</a> · <a href="bibliotheque.html">la bibliothèque</a> · <a href="faq.html">la FAQ</a></p>
       </div>
     </div>
   </div>
@@ -151,6 +152,7 @@
         <ul class="menu-sub">
         </ul>
       </li>
+      <li><a href="faq.html">FAQ</a></li>
       <li class="menu-group"><a href="actualites.html">Actualités</a>
         <ul class="menu-sub">
           <li><a href="actualites.html">Journal</a></li>
@@ -207,6 +209,36 @@
         <a class="mouride-btn mouride-btn-fatwa" href="fatwa.html" aria-label="FATWA — questions-réponses sur la religion"><span class="mouride-btn-num" aria-hidden="true">09</span><span>FATWA</span></a>
       </nav>
 
+<section class="commencer-ici" id="commencer-ici">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Commencer ici</span>
+        <h2>Trois pas pour entrer dans la voie mouride</h2>
+        <p>Un parcours court, composé uniquement de pages déjà présentes sur le site. Aucun compte, aucune publicité.</p>
+      </div>
+      <ol class="commencer-etapes">
+        <li>
+          <span class="commencer-num" aria-hidden="true">01</span>
+          <h3>Connaître Serigne Touba</h3>
+          <p>Repères biographiques, famille, Khalifes et chapitres de XAM YOONWI pour comprendre la voie mouride.</p>
+          <a class="btn btn-gold-outline" href="voie-mouride.html#info-mouride">Lire les repères →</a>
+        </li>
+        <li>
+          <span class="commencer-num" aria-hidden="true">02</span>
+          <h3>Lire une khassaïde</h3>
+          <p>La bibliothèque réunit 760 livres en arabe, français, wolof et anglais, avec recherche et PDF.</p>
+          <a class="btn btn-gold-outline" href="bibliotheque.html">Ouvrir la bibliothèque →</a>
+        </li>
+        <li>
+          <span class="commencer-num" aria-hidden="true">03</span>
+          <h3>Écouter un enseignement</h3>
+          <p>Vingt-trois khassaïdes en ligne, un seul lecteur, aucune donnée personnelle demandée.</p>
+          <a class="btn btn-gold-outline" href="audio.html">Ouvrir l’audio →</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
       <nav class="menu-raccourcis" aria-label="Raccourcis du menu">
         <a href="bibliotheque-arabe.html">Arabe</a>
         <a href="bibliotheque-francais.html">Français</a>
@@ -219,6 +251,26 @@
       </nav>
 
       <p class="note-links">Les directs des chaînes mourides sont réunis sur la <a href="media.html#direct-youtube">page média</a>.</p>
+    </div>
+  </section>
+
+<section class="khassida-jour" id="khassida-du-jour">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Écoute du jour</span>
+        <h2>Khassida du jour</h2>
+        <p>Une piste choisie selon la date du jour parmi les 23 enregistrements déjà publiés. Le choix se fait dans le navigateur : aucun compte, aucun serveur, aucun téléchargement.</p>
+      </div>
+      <div class="khassida-jour-panel">
+        <div class="khassida-jour-copy">
+          <p class="khassida-jour-date" id="khassida-date">Aujourd’hui</p>
+          <h3 id="khassida-titre">Une khassaïde à écouter</h3>
+          <p class="khassida-jour-note">Appuyez sur ▶ dans le lecteur pour écouter en ligne. Pour choisir une autre khassaïde, ouvrez la page Audio.</p>
+          <a class="btn btn-gold-outline" href="audio.html">Voir les 23 pistes →</a>
+        </div>
+        <audio id="khassida-player" controls preload="none" src="https://pub-f07ad970b3b84dfa8539a6cf6ce3f5b3.r2.dev/AUDIO/-%20COMPLET%20ALBUM%20MAGAL%201445%202023%20%20KOUREL%20HT.mp3"
+               aria-label="Écouter la khassida du jour"></audio>
+      </div>
     </div>
   </section>
 
@@ -346,6 +398,7 @@
           <p>Non. Pas de compte, pas de publicité, pas de collecte de données. Les préférences restent sur l’appareil. La <a href="https://fgsfalilou.github.io/khassida-privacy/">politique de confidentialité</a> est publique.</p>
         </details>
       </div>
+      <p class="note-links">Les réponses détaillées sont sur la <a class="btn btn-gold-outline" href="faq.html">page Questions fréquentes →</a></p>
     </div>
   </section>
 
@@ -392,6 +445,7 @@
         <a href="enseignements.html">Enseignements</a>
         <a href="media.html">Média</a>
         <a href="guides.html">Guides</a>
+        <a href="faq.html">FAQ</a>
         <a href="actualites.html">Actualités</a>
         <a href="agenda.html">Agenda</a>
         <a href="contact.html">Contact</a>

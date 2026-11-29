@@ -2670,3 +2670,60 @@ footer a { color: var(--gold-light); }
   font-size: 16px;
   font-weight: 400;
 }
+
+/* Parcours d’entrée et écoute du jour (accueil). */
+.commencer-ici { padding: 3.5rem 0 1rem; }
+.commencer-etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.commencer-etapes li {
+  background: var(--paper-2);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+}
+.commencer-num {
+  display: block;
+  color: var(--gold-dark);
+  font-size: 1.1rem;
+  letter-spacing: .14em;
+  margin-bottom: .5rem;
+}
+.commencer-etapes h3 { margin: .2rem 0 .5rem; font-size: 1.2rem; color: var(--ink); }
+.commencer-etapes p { color: var(--muted); margin: 0 0 1rem; }
+
+.khassida-jour { padding: 1rem 0 3.5rem; }
+.khassida-jour-panel {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  grid-template-columns: 1fr;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 760px) {
+  .khassida-jour-panel { grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); }
+}
+.khassida-jour-date {
+  color: var(--gold-dark);
+  font-size: .95rem;
+  letter-spacing: .08em;
+  margin: 0 0 .35rem;
+  text-transform: capitalize;
+}
+.khassida-jour h3 { margin: .2rem 0 .6rem; font-size: 1.3rem; }
+.khassida-jour-note { color: var(--muted); margin: 0 0 1rem; }
+.khassida-jour audio { width: 100%; min-height: var(--tap); }
+
+@media (prefers-reduced-motion: reduce) {
+  .commencer-etapes li { box-shadow: none; }
+}

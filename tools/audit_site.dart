@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio59')) {
+    if (!html.contains('?v=biblio60')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -84,18 +84,18 @@ void main() {
     }
   }
 
-  if (files.length != 29) {
-    stdout.writeln('PAGES ATTENDUES : 29, trouvé ${files.length}');
+  if (files.length != 30) {
+    stdout.writeln('PAGES ATTENDUES : 30, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 29) {
-    stdout.writeln('SITEMAP ATTENDU : 29 URL, trouvé ${locs.length}');
+  if (locs.length != 30) {
+    stdout.writeln('SITEMAP ATTENDU : 30 URL, trouvé ${locs.length}');
     problems++;
   }
 
   String read(String name) => File('$dir/$name').readAsStringSync();
   final home = read('index.html');
-  for (final marker in ['id="accueil-rubriques"', 'class="bibliotheque-principale"', 'href="bibliotheque.html"', 'class="menu-raccourcis"', 'href="bibliotheque-arabe.html"', 'href="audio.html"', 'id="agenda-accueil"', 'href="actualites.html"', 'href="recherche.html"', 'href="conferences.html"']) {
+  for (final marker in ['id="accueil-rubriques"', 'class="bibliotheque-principale"', 'href="bibliotheque.html"', 'class="menu-raccourcis"', 'href="bibliotheque-arabe.html"', 'href="audio.html"', 'id="agenda-accueil"', 'href="actualites.html"', 'href="recherche.html"', 'href="conferences.html"', 'href="faq.html"']) {
     if (!home.contains(marker)) {
       stdout.writeln('ACCUEIL $marker : absent');
       problems++;
@@ -128,6 +128,11 @@ void main() {
       problems++;
     }
   }
+  final faq = read('faq.html');
+  if (!faq.contains('id="faq"') || RegExp(r'<details>').allMatches(faq).length < 6) {
+    stdout.writeln('FAQ : page ou questions absentes');
+    problems++;
+  }
   final chapitres = RegExp(r'href="xam-yoonwi\.html#chapitre-\d+"').allMatches(voie).length;
   if (chapitres < 6) {
     stdout.writeln('VOIE sous-rubriques : $chapitres liens de chapitre');
@@ -157,8 +162,19 @@ void main() {
     stdout.writeln('RECHERCHE : $entrees entrées (attendu ≥ 800)');
     problems++;
   }
+  if (RegExp(r'\}\s*\{').hasMatch(indexJs)) {
+    stdout.writeln('RECHERCHE : deux entrées sans virgule');
+    problems++;
+  }
   final siteJs = read('assets/js/site.js');
-  for (final marker in ['function initAudioPlaylist()', 'function initGlobalSearch()', 'initAudioPlaylist();', 'initGlobalSearch();']) {
+  for (final marker in [
+    'function initAudioPlaylist()',
+    'initAudioPlaylist();',
+    'function initGlobalSearch()',
+    'initGlobalSearch();',
+    'function initKhassidaDuJour()',
+    'initKhassidaDuJour();',
+  ]) {
     if (!siteJs.contains(marker)) {
       stdout.writeln('JS $marker : absent');
       problems++;

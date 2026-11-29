@@ -1059,6 +1059,7 @@ const String generatorFooter = r'''      <div class="foot-links">
         <a href="enseignements.html">Enseignements</a>
         <a href="media.html">Média</a>
         <a href="guides.html">Guides</a>
+        <a href="faq.html">FAQ</a>
         <a href="actualites.html">Actualités</a>
         <a href="agenda.html">Agenda</a>
         <a href="contact.html">Contact</a>

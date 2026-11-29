@@ -444,10 +444,10 @@ void patchAudit() {
   final path = 'tools\\audit_site.dart';
   var dart = read(path);
   dart = dart
-      .replaceAll('if (files.length != 28)', 'if (files.length != 29)')
-      .replaceAll('PAGES ATTENDUES : 28, trouvé', 'PAGES ATTENDUES : 29, trouvé')
-      .replaceAll('if (locs.length != 28)', 'if (locs.length != 29)')
-      .replaceAll('SITEMAP ATTENDU : 28 URL, trouvé', 'SITEMAP ATTENDU : 29 URL, trouvé');
+      .replaceAll('if (files.length != 28)', 'if (files.length != 30)')
+      .replaceAll('PAGES ATTENDUES : 28, trouvé', 'PAGES ATTENDUES : 30, trouvé')
+      .replaceAll('if (locs.length != 28)', 'if (locs.length != 30)')
+      .replaceAll('SITEMAP ATTENDU : 28 URL, trouvé', 'SITEMAP ATTENDU : 30 URL, trouvé');
   if (!dart.contains('final rajazPage')) {
     const anchor = '  if (!voieInfos.contains(\'href="conferences.html"\')) {';
     const addition = r'''  final rajazPage = read('rajaz.html');
@@ -492,11 +492,11 @@ void patchMemo(Map<String, Object> data) {
   final tracks = (data['tracks'] as List<dynamic>).length;
   var md = read('DEMARRAGE.md');
   md = md
-      .replaceAll('28 pages, 28 URL', '29 pages, 29 URL')
+      .replaceAll('28 pages, 28 URL', '30 pages, 30 URL')
       .replaceAll('28 pages · 28 URL', '29 pages · 29 URL')
       .replaceAll('838 entrées', '879 entrées')
       .replaceAll('839 entrées', '879 entrées')
-      .replaceAll('Navigation déployée sur les 28 pages', 'Navigation déployée sur les 29 pages');
+      .replaceAll('Navigation déployée sur les 28 pages', 'Navigation déployée sur les 30 pages');
   if (!md.contains('`rajaz.html`')) {
     md = md.replaceFirst(
       '- `index.html` : six boutons mourides dans l’ordre',

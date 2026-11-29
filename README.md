@@ -20,6 +20,7 @@ La politique de confidentialité reste à son adresse officielle, inchangée :
 - `guides.html` : guides pratiques et confidentialité.
 - `actualites.html` : journal daté des changements réels du site et de l’application.
 - `contact.html` : e-mails, WhatsApp, droits et politique de confidentialité.
+- `faq.html` : huit questions courtes sur le site, l’application, les PDF, l’audio et la confidentialité.
 - `nafilas.html` : texte des 30 nuits, généré depuis les modèles Dart.
 - `nafila-du-jour.html` : les 7 fiches de la semaine en français, wolof et anglais.
 - `99-noms.html` : les 99 Noms d’Allah (arabe, latin, sens, dhikr).

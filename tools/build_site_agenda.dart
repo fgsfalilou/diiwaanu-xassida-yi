@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 const oldVersion = 'biblio54';
-const newVersion = 'biblio59';
+const newVersion = 'biblio60';
 
 const entries = <Map<String, Object>>[
   {
@@ -105,8 +105,11 @@ void patchSearch() {
   }
   final end = content.lastIndexOf('];');
   if (end < 0) throw StateError('Fin du tableau introuvable');
+  final before = content.substring(0, end);
+  final after = content.substring(end);
+  final separator = before.trimRight().endsWith(',') ? '' : ',';
   final addition = entries.map(jsonEncode).join(',');
-  write(path, '${content.substring(0, end)}$addition${content.substring(end)}');
+  write(path, '$before$separator$addition$after');
   stdout.writeln('Index : ${entries.length} entrées Magal ajoutées');
 }
 
