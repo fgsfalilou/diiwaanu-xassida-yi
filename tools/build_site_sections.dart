@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio74';
+const String version = 'biblio75';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -193,7 +193,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 897 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 898 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>      <div class="ticker-group" aria-hidden="true">
@@ -205,7 +205,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 897 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 898 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>
@@ -598,7 +598,7 @@ void main() {
     content = content.replaceAll(noscript, noscriptBlock());
     content = content.replaceAll(aside, menuBlock(name));
     content = content.replaceAll(footLinks, footerBlock());
-    content = content.replaceAll('?v=biblio74', '?v=$version');
+    content = content.replaceAll('?v=biblio75', '?v=$version');
 
     if (name == 'index.html') {
       const startText = '        <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Bibliothèque</h3>';

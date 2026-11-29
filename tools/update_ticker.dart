@@ -30,8 +30,9 @@ const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
     ': prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab';
 
 const chiffresInfo = '236 conférences en ligne · '
+    '<a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · '
     '<a class="ticker-link" href="audio.html">23 enregistrements audio</a> '
-    '· 40 intervenants · 897 entrées dans la recherche locale, '
+    '· 40 intervenants · 898 entrées dans la recherche locale, '
     'lecture en ligne, aucun téléchargement';
 
 const khassidaInfo = 'Khassida du jour : voir l’accueil';

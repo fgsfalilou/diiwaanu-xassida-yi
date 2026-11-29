@@ -1,6 +1,6 @@
 # Démarrage — Site Diiwaanu Xassida Yi
 
-Site statique, sans backend, sans analytics ni publicité. 33 pages, 33 URL dans le sitemap.
+Site statique, sans backend, sans analytics ni publicité. 34 pages, 34 URL dans le sitemap.
 Dépôt public : `https://github.com/fgsfalilou/diiwaanu-xassida-yi` · branches `main` et `master`.
 Site en ligne : `https://www.diiwaanu-xassida-yi.com/`.
 
@@ -15,7 +15,7 @@ dart run tools/audit_site.dart
 Aucune compilation n’est nécessaire. Ouvrez simplement le dossier comme espace de travail dans OpenCode.
 Pour un aperçu local : `dart run tools/serve_site.dart`, puis `http://127.0.0.1:8765/`.
 
-Dernier audit connu : **33 pages · 33 URL · 897 entrées de recherche · 0 problème**.
+Dernier audit connu : **34 pages · 34 URL · 898 entrées de recherche · 0 problème**.
 
 La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de prière, la Qibla et le widget restent dans l’application uniquement. Les liens, l’entrée de recherche et l’URL du sitemap ont été supprimés.
 
@@ -25,8 +25,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio74`. Toute modification CSS/JS doit passer à `biblio75` puis mettre à jour
-  `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
+- Cache des assets : `?v=biblio75` sur toutes les pages. `biblio76` est la prochaine version à utiliser lors de la publication de cette rubrique ; aucune modification CSS/JS n’est bumpée dans cette passe, mais `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit devront être mis à jour en même temps.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.
 
@@ -37,7 +36,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - `voie-mouride.html#sous-rubriques` : Khalifes, famille, disciples, exils, Sanoussi, témoignages
   (liens vers les chapitres réels de `xam-yoonwi.html`).
 - `audio.html` : playlist unique de 23 MP3, lecture en ligne via R2, aucun `download`.
-- `recherche.html` + `assets/js/search-data.js` : 897 entrées générées (pages, livres, audio, conférences et chaînes), recherche 100 % locale.
+- `recherche.html` + `assets/js/search-data.js` : 898 entrées générées (pages, livres, audio, conférences, chaînes et page Xassida Lyrics), recherche 100 % locale.
 - `conferences.html` : page dédiée aux conférences de Serigne Moustapha Saliou. Un seul lecteur, 22 pistes compactes, photo éclaircie `assets/conferences/serigne-moustapha-saliou-clair.jpg` en fond et portrait net en haut. `voie-mouride.html#conferences` renvoie désormais vers cette page.
 - `conferences-saliou-sow.html` : trente-six conférences de Serigne Saliou Sow, même structure que `conferences.html` (photo dédiée, un seul lecteur, playlist R2 `CONFERENCES_SALIOU_SOW/`, aucun téléchargement).
 - `conferences-bousso-seck.html` : quatorze conférences de Serigne Bousso Seck, même structure que `conferences.html` (photo fournie dans le dossier audio, un seul lecteur, playlist R2 `CONFERENCES_BOUSSO_SECK/`, aucun téléchargement).
@@ -45,6 +44,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - `conferences-djily-mbacke.html` : dix conférences de Serigne Djily Mbacke, même structure que `conferences.html` (photo fournie dans le dossier audio, un seul lecteur, playlist R2 `CONFERENCES_DJILY_MBACKE/`, aucun téléchargement).
 - `rajaz.html` : 230 khassaïdes chantées par un seul interprète, regroupées par interprète avec filtre local et lecteur unique sur R2 `RAJAZ/` ; aucun téléchargement.
 - `fatwa.html` : 61 questions-réponses sur la religion, regroupées par auteur (`Serigne Mbacke A. Rahmane`, 30, et `Serigne Cheikhouna MBACKE Abdoul Wadoud`, 31), avec filtre local, recherche et lecteur unique sur R2 `FATWA/` ; aucun téléchargement.
+- `xassida-lyrics.html` : vingt vidéos de khassaïdes hébergées sur R2 sous le préfixe `XASSIDA_LYRICS/` (`XASSIDA_LYRICS/xassida_lyrics_-_01.mp4` … `_20.mp4`), regroupées dans un seul lecteur `<video controls preload="none">`, avec filtre local et posters stockés dans `assets/lyrics/poster-01.jpg` … `poster-20.jpg`. Aucune lecture automatique, aucun iframe, aucun MP4 dans le dépôt, aucun téléchargement ; les titres du manifeste `tools/r2/xassida_lyrics_manifest.json` sont conservés tels quels, seul le suffixe `#khassida` a été retiré. L’upload est assuré par `tools/upload_xassida_lyrics_to_r2.ps1` dans le dépôt privé de l’application (non exécuté ici). Dans le menu, l’entrée « Xassida Lyrics » remplace l’ancien lien latéral « XAM YOONWI » du sous-menu « La Voie Mouride » ; « XAM » reste accessible uniquement via l’icône `.header-xam` en haut de chaque page, et le `<noscript>` garde les deux liens.
 - Portraits FATWA : `assets/fatwa/serigne-mbacke-a-rahmane.png` (245×305) et `assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png` (330×245), fournis dans les dossiers source et affichés sur `fatwa.html` sans recadrage (`object-fit: contain`). L’application reste inchangée : son AAB est en attente de vérification chez Google.
 - `index.html` : la nouvelle photo fournie (`assets/home_background.jpg`, 2096×1184) remplace le fond de l’accueil uniquement, avec un voile bleu nuit/or. Les autres pages gardent `assets/prayer_background.jpg` (Grande Mosquée de Touba).
 - `index.html#fonctionnalites` : les neuf cartes de présentation utilisent toutes la même photo de la Grande Mosquée de Touba prise dans la galerie du téléphone (`assets/Fondecrandespallettes.jpg`, tirée de `DCIM/Screenshots/Fondecrandespallettes.jpg`), avec le même voile bleu nuit pour garder le texte lisible. Aucune autre capture n’est utilisée pour ces cartes ; le fond est décoratif et n’ajoute aucun appel réseau.
@@ -62,12 +62,12 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
 - `index.html` : bloc « Commencer ici » (trois étapes vers les pages déjà présentes) et bloc « Khassida du jour » (une des 23 pistes choisie par la date du jour, lecteur R2 unique, aucun autoplay ni téléchargement).
 - `faq.html` : huit questions courtes, rédigées pour ce projet, sur les PDF, l’audio en ligne, le fonctionnement hors ligne, le GPS, les prières dans l’application, la correction des textes et le contact.
 - `intervenants.html` : index statique des intervenants (40 entrées Rajaz dont « Sans interprète indiqué », 7 séries de conférences, 2 auteurs FATWA et 23 pistes audio), avec liens vers les filtres déjà présents. Aucun CSS, aucun JS et aucun lecteur supplémentaire.
-- Bande d’informations défilante sur les 33 pages, au tout début de la page avant l’en-tête et fixe en haut pendant le défilement (`position: sticky`, `z-index: 35`) : elle reste visible en permanence et le contenu de la page passe dessous. Visible immédiatement sur mobile, sans défilement ; `scroll-padding-top` décale les ancres pour qu’un titre ne soit pas masqué. Style modernisé le 29 novembre 2026 : fond blanc, badge rouge « INFOS », liseré rouge, texte sombre en police sans-serif réservée à la bande. Six rubriques colorées : intervenants en bleu nuit, météo en bleu, change en rouge, agenda en violet, chiffres en gris et khassida du jour en vert. Boucle portée à 60 s pour laisser le temps de lire, bouton pause de 48 px sans JavaScript, pause au survol/focus et arrêt complet si « réduire les animations » est demandé. Aucun appel réseau.
-- Informations affichées : météo détaillée de Touba (température, état du ciel, vent, humidité, heure et date, Open-Meteo) ; taux indicatif USD → XOF (exchangerate-api, avec sa date), présenté comme indicatif et non comme le cours du marché au Sénégal ; prochain repère calculé de l’agenda (6 janvier 2027, Isra et Miraj / Kazu Rajab) ; 236 conférences, 23 enregistrements audio, 40 intervenants et 897 entrées de recherche. Les libellés « Intervenants », « Agenda » et « 23 enregistrements audio » sont cliquables. Aucune donnée n’est chargée depuis un service tiers lors de la visite.
+- Bande d’informations défilante sur les 34 pages, au tout début de la page avant l’en-tête et fixe en haut pendant le défilement (`position: sticky`, `z-index: 35`) : elle reste visible en permanence et le contenu de la page passe dessous. Visible immédiatement sur mobile, sans défilement ; `scroll-padding-top` décale les ancres pour qu’un titre ne soit pas masqué. Style modernisé le 29 novembre 2026 : fond blanc, badge rouge « INFOS », liseré rouge, texte sombre en police sans-serif réservée à la bande. Six rubriques colorées : intervenants en bleu nuit, météo en bleu, change en rouge, agenda en violet, chiffres en gris et khassida du jour en vert. Boucle portée à 60 s pour laisser le temps de lire, bouton pause de 48 px sans JavaScript, pause au survol/focus et arrêt complet si « réduire les animations » est demandé. Aucun appel réseau.
+- Informations affichées : météo détaillée de Touba (température, état du ciel, vent, humidité, heure et date, Open-Meteo) ; taux indicatif USD → XOF (exchangerate-api, avec sa date), présenté comme indicatif et non comme le cours du marché au Sénégal ; prochain repère calculé de l’agenda (6 janvier 2027, Isra et Miraj / Kazu Rajab) ; 236 conférences, 20 vidéos Xassida Lyrics, 23 enregistrements audio, 40 intervenants et 898 entrées de recherche. Les libellés « Intervenants », « Agenda », « 20 vidéos Xassida Lyrics » et « 23 enregistrements audio » sont cliquables. Aucune donnée n’est chargée depuis un service tiers lors de la visite.
 - `tools/refresh_live_info.dart` récupère la météo et le change côté serveur, remplace les constantes `meteoInfo` et `changeInfo`, synchronise les pages avec `dart run tools/update_ticker.dart --no-bump` puis pousse les deux dépôts. Une tâche OpenCode planifiée l’exécute toutes les 15 minutes. Si les valeurs affichées sont identiques, aucun commit n’est créé. Le cache des assets n’est pas incrémenté lors de ces mises à jour de texte ; seules les modifications CSS/JS imposent un bump. Journal : `%TEMP%\\opencode\\ticker_refresh.log` (hors dépôt).
 - `assets/js/site.js` remplit la rubrique « Khassida du jour » avec le même titre que celui choisi sur l’accueil, à partir de la liste locale des 23 pistes ; aucun nouvel appel réseau. Les autres rubriques restent du texte statique.
-- Pour modifier manuellement les informations, changer les constantes `siteInfo`, `agendaInfo`, `chiffresInfo` et `khassidaInfo` dans `tools/update_ticker.dart` puis lancer `dart run tools/update_ticker.dart` depuis la racine du site. L’outil met à jour les 33 pages, les générateurs, le miroir `store/site/`, le mémo de l’application et incrémente le cache. Pour une mise à jour de texte sans bump, ajouter `--no-bump` (utilisé par la tâche automatique).
-- Navigation déployée sur les 33 pages, avec menu, `noscript` et pied de page synchronisés.
+- Pour modifier manuellement les informations, changer les constantes `siteInfo`, `agendaInfo`, `chiffresInfo` et `khassidaInfo` dans `tools/update_ticker.dart` puis lancer `dart run tools/update_ticker.dart` depuis la racine du site. L’outil met à jour les 34 pages, les générateurs, le miroir `store/site/`, le mémo de l’application et incrémente le cache. Pour une mise à jour de texte sans bump, ajouter `--no-bump` (utilisé par la tâche automatique). `chiffresInfo` a été édité manuellement ici ; le script n’a pas été exécuté.
+- Navigation déployée sur les 34 pages, avec menu, `noscript` et pied de page synchronisés : une seule entrée « Xassida Lyrics » par menu (sous-menu « La Voie Mouride »), aucun « XAM YOONWI » dans le menu latéral, une seule icône `.header-xam` visible en haut.
 
 ## En attente
 
@@ -106,7 +106,7 @@ Puis, depuis la racine du site : `dart run tools/audit_site.dart`.
 - `git push origin main` et `git push origin master` : propagation GitHub Pages en quelques minutes.
 - Lien anti-cache : ajouter `?voir=<date>` à l’URL (ex. `?voir=20261126g`).
 - Audio : bucket R2 `khassida-pdf`, domaine `https://pub-f07ad970b3b84dfa8539a6cf6ce3f5b3.r2.dev`, préfixes `AUDIO/` et `FATWA/`.
-- Vidéos : préfixe `VIDEOS/` vidé le 27 novembre 2026 (trois MP4 supprimés) ; aucun upload de vidéo n’est prévu.
+- Vidéos : préfixe `VIDEOS/` vidé le 27 novembre 2026 (trois MP4 supprimés). Depuis cette passe, seul le préfixe R2 `XASSIDA_LYRICS/` contient vingt MP4 (`xassida_lyrics_-_01.mp4` … `_20.mp4`) ; aucun fichier vidéo n’est stocké dans le dépôt ni dans le miroir.
 - Identité : Mouhamadou Falilou Seye · `beguefallou@gmail.com` · WhatsApp `+1 301 857 8776`.
 - Confidentialité : `https://fgsfalilou.github.io/khassida-privacy/`.
 

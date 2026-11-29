@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio74')) {
+    if (!html.contains('?v=biblio75')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -61,7 +61,7 @@ void main() {
         !html.contains('XOF') ||
         !html.contains('6 janvier 2027') ||
         !html.contains('236 conférences') ||
-        !html.contains('897 entrées')) {
+        !html.contains('898 entrées')) {
       stdout.writeln('BANDE $name : informations enrichies absentes');
       problems++;
     }
@@ -119,12 +119,12 @@ void main() {
     }
   }
 
-  if (files.length != 33) {
-    stdout.writeln('PAGES ATTENDUES : 33, trouvé ${files.length}');
+  if (files.length != 34) {
+    stdout.writeln('PAGES ATTENDUES : 34, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 33) {
-    stdout.writeln('SITEMAP ATTENDU : 33 URL, trouvé ${locs.length}');
+  if (locs.length != 34) {
+    stdout.writeln('SITEMAP ATTENDU : 34 URL, trouvé ${locs.length}');
     problems++;
   }
 
@@ -288,6 +288,15 @@ void main() {
     final html = file.readAsStringSync();
     if (!html.contains('<noscript>') || !html.contains('href="agenda.html"') || !html.contains('href="recherche.html"')) {
       stdout.writeln('NAVIGATION $name : noscript ou nouveaux liens absents');
+      problems++;
+    }
+    final menu = RegExp(r'<aside id="site-menu"[\s\S]*?</aside>').firstMatch(html)?.group(0) ?? '';
+    final noscript = RegExp(r'<noscript>[\s\S]*?</noscript>').firstMatch(html)?.group(0) ?? '';
+    if ('class="header-xam"'.allMatches(html).length != 1 ||
+        'href="xassida-lyrics.html"'.allMatches(menu).length != 1 ||
+        menu.contains('href="xam-yoonwi.html"') ||
+        !noscript.contains('href="xassida-lyrics.html"')) {
+      stdout.writeln('NAVIGATION $name : accès XAM ou Xassida Lyrics incorrect');
       problems++;
     }
   }
@@ -540,6 +549,44 @@ void main() {
       !siteJs.contains('initRajazPlaylist();') ||
       !read('assets/css/site.css').contains('.rajaz-filters')) {
     stdout.writeln('RAJAZ : filtres ou CSS absents');
+    problems++;
+  }
+  final lyricsPage = read('xassida-lyrics.html');
+  final lyricsCount = '<li class="lyrics-card"'.allMatches(lyricsPage).length;
+  if (lyricsCount != 20) {
+    stdout.writeln('LYRICS vidéos : $lyricsCount (attendu 20)');
+    problems++;
+  }
+  if (!lyricsPage.contains('id="lyrics-video-01"') ||
+      !lyricsPage.contains('id="lyrics-video-20"') ||
+      !lyricsPage.contains('id="lyrics-player"') ||
+      !lyricsPage.contains('id="lyrics-search"') ||
+      !lyricsPage.contains('id="lyrics-count"')) {
+    stdout.writeln('LYRICS : page dédiée incomplète');
+    problems++;
+  }
+  if (!lyricsPage.contains('/XASSIDA_LYRICS/xassida_lyrics_-_01.mp4') ||
+      !lyricsPage.contains('/XASSIDA_LYRICS/xassida_lyrics_-_20.mp4')) {
+    stdout.writeln('LYRICS : URLs R2 manquantes');
+    problems++;
+  }
+  if (RegExp(r'<video\b').allMatches(lyricsPage).length != 1 ||
+      !lyricsPage.contains('preload="none"') ||
+      lyricsPage.contains('autoplay') ||
+      !File('$dir/assets/lyrics/poster-01.jpg').existsSync() ||
+      !File('$dir/assets/lyrics/poster-20.jpg').existsSync()) {
+    stdout.writeln('LYRICS : lecteur unique, posters ou absence d’autoplay incorrecte');
+    problems++;
+  }
+  if (!siteJs.contains('function initLyricsPlaylist()') ||
+      !siteJs.contains('initLyricsPlaylist();') ||
+      !read('assets/css/site.css').contains('.lyrics-filters')) {
+    stdout.writeln('LYRICS : filtres, JS ou CSS absents');
+    problems++;
+  }
+  if (!indexJs.contains('{"kind":"Page","title":"Xassida Lyrics"') ||
+      !indexJs.contains('"url":"xassida-lyrics.html"')) {
+    stdout.writeln('INDEX Xassida Lyrics : entrée absente');
     problems++;
   }
   final fatwaPage = read('fatwa.html');

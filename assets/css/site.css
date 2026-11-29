@@ -181,6 +181,35 @@ h1, h2, h3, h4, .serif {
   font-weight: 700;
 }
 
+/* Accès compact et permanent à XAM YOONWI, en haut de chaque page. */
+.header-xam {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: #0A1029;
+  color: #FFF7E2;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.header-xam-icon {
+  color: var(--gold-dark);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.header-xam:hover,
+.header-xam:focus-visible {
+  background: var(--deep);
+  border-color: var(--gold-dark);
+}
+
 .menu-backdrop {
   position: fixed;
   inset: 0;
@@ -2882,4 +2911,120 @@ footer a { color: var(--gold-light); }
   background-image:
     linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
     url("../conferences/serignemamemoramdy.png");
+}
+
+/* ---------- Xassida Lyrics : un seul lecteur, vingt vidéos en ligne ---------- */
+.lyrics-player {
+  position: sticky;
+  top: 10px;
+  z-index: 2;
+  padding: clamp(16px, 2.4vw, 22px);
+  border: 1px solid rgba(201, 154, 46, .62);
+  border-radius: 18px;
+  background: rgba(5, 10, 28, .94);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .30);
+}
+.lyrics-player h2 { margin: 0 0 10px; color: #FFF7E2; font-size: 1.22rem; }
+.lyrics-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #050A1C;
+}
+.lyrics-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.lyrics-controls button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(201, 154, 46, .18);
+  color: #FFF7E2;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.lyrics-controls button:hover { background: rgba(201, 154, 46, .30); }
+.lyrics-status { min-height: 1.5em; margin: 10px 0 0; color: var(--gold-light); font-size: 1rem; }
+.lyrics-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid rgba(201, 154, 46, .45);
+  border-radius: 18px;
+  background: rgba(5, 10, 28, .35);
+}
+.lyrics-filters label {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.lyrics-filters input {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 154, 46, .55);
+  border-radius: 12px;
+  background: #081127;
+  color: #FFF7E2;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+}
+.lyrics-filters p { flex-basis: 100%; margin: 0; color: #E7F0E6; font-size: 1rem; }
+.lyrics-grid { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.lyrics-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(201, 154, 46, .40);
+  border-radius: 16px;
+  background: rgba(10, 20, 50, .86);
+}
+.lyrics-card.is-current {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(247, 230, 168, .18);
+  background: rgba(14, 35, 80, .92);
+}
+.lyrics-card[hidden] { display: none; }
+.lyrics-play {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(201, 154, 46, .20);
+  color: #FFF7E2;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.lyrics-play:hover { background: rgba(201, 154, 46, .32); }
+.lyrics-thumb {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 0 6px;
+  border: 1px solid rgba(201, 154, 46, .35);
+  border-radius: 8px;
+}
+.lyrics-copy h3 {
+  margin: 0 0 4px;
+  color: #FFF7E2;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.lyrics-copy p { margin: 0; color: #E7F0E6; font-size: 1rem; }
+.lyrics-num { margin-right: 8px; color: var(--gold-light); font-weight: 800; }
+@media (min-width: 680px) {
+  .lyrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

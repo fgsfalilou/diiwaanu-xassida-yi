@@ -552,6 +552,121 @@
     applyFilters();
   }
 
+  /* ---------- Xassida Lyrics : un seul lecteur vidéo, filtre local, aucune lecture automatique ---------- */
+  function initLyricsPlaylist() {
+    const player = $('#lyrics-player');
+    const list = $('#lyrics-playlist');
+    const status = $('#lyrics-status');
+    const title = $('#lyrics-player-title');
+    const search = $('#lyrics-search');
+    const count = $('#lyrics-count');
+    if (!player || !list) return;
+    const rows = $$('.lyrics-card', list);
+    if (!rows.length) return;
+    let current = null;
+    const firstPoster = 'assets/lyrics/poster-01.jpg';
+
+    const titleOf = (row) => row.dataset.title || 'cette vidéo';
+    const visible = () => rows.filter((row) => !row.hidden);
+
+    const reflect = () => {
+      rows.forEach((row) => {
+        const playing = row === current && !player.paused;
+        row.classList.toggle('is-current', row === current);
+        const button = $('.lyrics-play', row);
+        if (button) {
+          button.textContent = playing ? '❚❚' : '▶';
+          button.setAttribute('aria-label', (playing ? 'Mettre en pause : ' : 'Lire : ') + titleOf(row));
+        }
+      });
+    };
+
+    const announce = (message) => {
+      if (status) status.textContent = message;
+    };
+
+    const setTrack = (row, play) => {
+      if (!row) return;
+      current = row;
+      player.pause();
+      player.src = row.dataset.src;
+      player.poster = row.dataset.poster || firstPoster;
+      player.load();
+      if (title) title.textContent = 'Lecture : ' + titleOf(row);
+      announce('En cours : ' + titleOf(row));
+      reflect();
+      if (play) {
+        const pending = player.play();
+        if (pending && pending.catch) {
+          pending.catch(() => announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.'));
+        }
+      }
+    };
+
+    const stop = () => {
+      player.pause();
+      player.removeAttribute('src');
+      player.poster = firstPoster;
+      player.load();
+      current = null;
+      if (title) title.textContent = 'Lecteur Xassida Lyrics';
+      announce('Lecture arrêtée. Choisissez une vidéo pour recommencer.');
+      reflect();
+    };
+
+    const step = (offset) => {
+      const shown = visible();
+      if (!shown.length) return;
+      const index = shown.indexOf(current);
+      const next = index < 0 ? 0 : (index + offset + shown.length) % shown.length;
+      setTrack(shown[next], true);
+    };
+
+    const applyFilters = () => {
+      const query = search ? search.value.trim().toLowerCase() : '';
+      let shown = 0;
+      rows.forEach((row) => {
+        row.hidden = !!query && !(row.dataset.search || '').includes(query);
+        if (!row.hidden) shown++;
+      });
+      if (count) {
+        count.textContent = shown + ' vidéo' + (shown > 1 ? 's' : '');
+      }
+      if (current && current.hidden) stop();
+      reflect();
+    };
+
+    rows.forEach((row) => {
+      const button = $('.lyrics-play', row);
+      if (button) button.addEventListener('click', () => {
+        if (row === current && !player.paused) {
+          player.pause();
+          reflect();
+        } else {
+          setTrack(row, true);
+        }
+      });
+    });
+    const previous = $('[data-lyrics-prev]');
+    const next = $('[data-lyrics-next]');
+    const halt = $('[data-lyrics-stop]');
+    if (previous) previous.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
+    if (halt) halt.addEventListener('click', stop);
+    player.addEventListener('play', reflect);
+    player.addEventListener('pause', reflect);
+    player.addEventListener('ended', () => {
+      announce('Fin de la vidéo. Choisissez la suivante si vous le souhaitez.');
+      reflect();
+    });
+
+    if (search) {
+      search.addEventListener('input', applyFilters);
+      search.addEventListener('search', applyFilters);
+    }
+    applyFilters();
+  }
+
   /* ---------- FATWA : un seul lecteur, filtres locaux, aucun téléchargement ---------- */
   function initFatwaPlaylist() {
     const player = $('#fatwa-player');
@@ -715,6 +830,7 @@
     initLibrary();
     initAudioPlaylist();
     initRajazPlaylist();
+    initLyricsPlaylist();
     initFatwaPlaylist();
     initGlobalSearch();
     initMourideNav();
