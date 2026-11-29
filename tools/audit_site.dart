@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio73')) {
+    if (!html.contains('?v=biblio74')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -60,8 +60,8 @@ void main() {
     if (!html.contains('humidité ') ||
         !html.contains('XOF') ||
         !html.contains('6 janvier 2027') ||
-        !html.contains('220 conférences') ||
-        !html.contains('896 entrées')) {
+        !html.contains('236 conférences') ||
+        !html.contains('897 entrées')) {
       stdout.writeln('BANDE $name : informations enrichies absentes');
       problems++;
     }
@@ -119,12 +119,12 @@ void main() {
     }
   }
 
-  if (files.length != 32) {
-    stdout.writeln('PAGES ATTENDUES : 32, trouvé ${files.length}');
+  if (files.length != 33) {
+    stdout.writeln('PAGES ATTENDUES : 33, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 32) {
-    stdout.writeln('SITEMAP ATTENDU : 32 URL, trouvé ${locs.length}');
+  if (locs.length != 33) {
+    stdout.writeln('SITEMAP ATTENDU : 33 URL, trouvé ${locs.length}');
     problems++;
   }
 
@@ -610,6 +610,32 @@ void main() {
   }
   if (RegExp(r'<audio\b').allMatches(fatmaPage).length != 1) {
     stdout.writeln('MOUSTAPHA FATMA : le lecteur unique est attendu');
+    problems++;
+  }
+  final amdyPage = read('conferences-mame-mor-mbacke-amdy.html');
+  final amdyCount = 'class="playlist-row"'.allMatches(amdyPage).length;
+  if (amdyCount != 16) {
+    stdout.writeln('MAME MOR AMDY pistes : $amdyCount (attendu 16)');
+    problems++;
+  }
+  final amdyCss = read('assets/css/site.css');
+  if (!amdyPage.contains('id="conferences"') ||
+      !amdyPage.contains('id="playlist"') ||
+      !amdyPage.contains('id="amdy-piste-01"') ||
+      !amdyPage.contains('id="amdy-piste-16"') ||
+      !amdyPage.contains('assets/conferences/serignemamemoramdy.png') ||
+      !amdyCss.contains('.conf-amdy .conf-header') ||
+      !amdyCss.contains('serignemamemoramdy.png')) {
+    stdout.writeln('MAME MOR AMDY : page dédiée incomplète');
+    problems++;
+  }
+  if (!amdyPage.contains('/CONFERENCES_MAME_MOR_MBACKE_AMDY/s._mame_mor_mbacke_amdy_-_01.mp3') ||
+      !amdyPage.contains('/CONFERENCES_MAME_MOR_MBACKE_AMDY/s._mame_mor_mbacke_amdy_-_16.mp3')) {
+    stdout.writeln('MAME MOR AMDY : URLs R2 manquantes');
+    problems++;
+  }
+  if (RegExp(r'<audio\b').allMatches(amdyPage).length != 1) {
+    stdout.writeln('MAME MOR AMDY : le lecteur unique est attendu');
     problems++;
   }
   if (!voieInfos.contains('href="conferences.html"')) {
