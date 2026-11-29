@@ -9,7 +9,7 @@ const siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 const newPage = 'fatwa.html';
 const oldVersion = 'biblio53';
-const newVersion = 'biblio60';
+const newVersion = 'biblio61';
 const r2Prefix = 'FATWA/';
 
 String read(String path) => File('$siteDir\\$path').readAsStringSync(encoding: utf8);
@@ -544,7 +544,7 @@ void patchAudit() {
       .replaceAll('if (files.length != 30)', 'if (files.length != 30)')
       .replaceAll('PAGES ATTENDUES : 30, trouvé', 'PAGES ATTENDUES : 30, trouvé')
       .replaceAll('if (locs.length != 30)', 'if (locs.length != 30)')
-      .replaceAll('SITEMAP ATTENDU : 30 URL, trouvé', 'SITEMAP ATTENDU : 30 URL, trouvé')
+      .replaceAll('SITEMAP ATTENDU : 31 URL, trouvé', 'SITEMAP ATTENDU : 31 URL, trouvé')
       .replaceAll(
         "'mouride-btn-rajaz']) {",
         "'mouride-btn-rajaz', 'mouride-btn-fatwa']) {",
@@ -629,10 +629,10 @@ void patchMemo(Map<String, Object> data) {
     );
   }
   md = md
-      .replaceAll('30 pages, 30 URL', '30 pages, 30 URL')
-      .replaceAll('30 pages · 30 URL · 894 entrées', '30 pages · 30 URL · 894 entrées')
-      .replaceAll('894 entrées', '894 entrées')
-      .replaceAll('Navigation déployée sur les 30 pages', 'Navigation déployée sur les 30 pages')
+      .replaceAll('31 pages, 31 URL', '31 pages, 31 URL')
+      .replaceAll('31 pages · 31 URL · 895 entrées', '31 pages · 31 URL · 895 entrées')
+      .replaceAll('895 entrées', '895 entrées')
+      .replaceAll('Navigation déployée sur les 31 pages', 'Navigation déployée sur les 31 pages')
       .replaceAll('sept boutons mourides', 'huit boutons mourides')
       .replaceAll(
         '« Conférences » et « Rajaz » (bouton placé juste après le sous-menu Conférences).',

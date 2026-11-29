@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio60')) {
+    if (!html.contains('?v=biblio61')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -84,18 +84,18 @@ void main() {
     }
   }
 
-  if (files.length != 30) {
-    stdout.writeln('PAGES ATTENDUES : 30, trouvé ${files.length}');
+  if (files.length != 31) {
+    stdout.writeln('PAGES ATTENDUES : 31, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 30) {
-    stdout.writeln('SITEMAP ATTENDU : 30 URL, trouvé ${locs.length}');
+  if (locs.length != 31) {
+    stdout.writeln('SITEMAP ATTENDU : 31 URL, trouvé ${locs.length}');
     problems++;
   }
 
   String read(String name) => File('$dir/$name').readAsStringSync();
   final home = read('index.html');
-  for (final marker in ['id="accueil-rubriques"', 'class="bibliotheque-principale"', 'href="bibliotheque.html"', 'class="menu-raccourcis"', 'href="bibliotheque-arabe.html"', 'href="audio.html"', 'id="agenda-accueil"', 'href="actualites.html"', 'href="recherche.html"', 'href="conferences.html"', 'href="faq.html"']) {
+  for (final marker in ['id="accueil-rubriques"', 'class="bibliotheque-principale"', 'href="bibliotheque.html"', 'class="menu-raccourcis"', 'href="bibliotheque-arabe.html"', 'href="audio.html"', 'id="agenda-accueil"', 'href="actualites.html"', 'href="recherche.html"', 'href="conferences.html"', 'href="faq.html"', 'href="intervenants.html"']) {
     if (!home.contains(marker)) {
       stdout.writeln('ACCUEIL $marker : absent');
       problems++;
@@ -131,6 +131,14 @@ void main() {
   final faq = read('faq.html');
   if (!faq.contains('id="faq"') || RegExp(r'<details>').allMatches(faq).length < 6) {
     stdout.writeln('FAQ : page ou questions absentes');
+    problems++;
+  }
+  final intervenants = read('intervenants.html');
+  if (!intervenants.contains('id="intervenants"') ||
+      RegExp(r'href="rajaz\.html\?artiste=').allMatches(intervenants).length < 40 ||
+      RegExp(r'href="fatwa\.html\?auteur=').allMatches(intervenants).length < 2 ||
+      RegExp(r'href="audio\.html#piste-').allMatches(intervenants).length < 23) {
+    stdout.writeln('INTERVENANTS : page ou liens incomplets');
     problems++;
   }
   final chapitres = RegExp(r'href="xam-yoonwi\.html#chapitre-\d+"').allMatches(voie).length;

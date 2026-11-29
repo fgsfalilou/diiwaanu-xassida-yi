@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio29';
+const String version = 'biblio61';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -40,6 +40,8 @@ const List<Item> navItems = <Item>[
   Item('Guides', 'guides.html', <Item>[
     Item('Agenda mouride', 'agenda.html'),
   ]),
+  Item('FAQ', 'faq.html'),
+  Item('Intervenants', 'intervenants.html'),
   Item('Actualités', 'actualites.html'),
   Item('Contact', 'contact.html'),
   Item('Plan du site', 'rubriques.html'),
@@ -108,6 +110,8 @@ const List<String> footerLinks = <String>[
   '<a href="enseignements.html">Enseignements</a>',
   '<a href="media.html">Média</a>',
   '<a href="guides.html">Guides</a>',
+  '<a href="faq.html">FAQ</a>',
+  '<a href="intervenants.html">Intervenants</a>',
   '<a href="actualites.html">Actualités</a>',
   '<a href="contact.html">Contact</a>',
   '<a href="bibliotheque.html">Bibliothèque</a>',
@@ -553,7 +557,7 @@ void main() {
     content = content.replaceAll(noscript, noscriptBlock());
     content = content.replaceAll(aside, menuBlock(name));
     content = content.replaceAll(footLinks, footerBlock());
-    content = content.replaceAll('?v=biblio29', '?v=$version');
+    content = content.replaceAll('?v=biblio61', '?v=$version');
 
     if (name == 'index.html') {
       const startText = '        <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Bibliothèque</h3>';

@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio29';
+const String version = 'biblio61';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -45,6 +45,8 @@ const List<NavItem> navItems = <NavItem>[
   NavItem('Guides', 'guides.html', <NavItem>[
     NavItem('Agenda mouride', 'agenda.html'),
   ]),
+  NavItem('FAQ', 'faq.html'),
+  NavItem('Intervenants', 'intervenants.html'),
   NavItem('Actualités', 'actualites.html', <NavItem>[
     NavItem('Journal du projet', 'actualites.html'),
     NavItem('Agenda mouride', 'agenda.html'),
@@ -118,6 +120,8 @@ const List<String> footerLinks = <String>[
   '<a href="enseignements.html">Enseignements</a>',
   '<a href="media.html">Média</a>',
   '<a href="guides.html">Guides</a>',
+  '<a href="faq.html">FAQ</a>',
+  '<a href="intervenants.html">Intervenants</a>',
   '<a href="actualites.html">Actualités</a>',
   '<a href="agenda.html">Agenda</a>',
   '<a href="contact.html">Contact</a>',
@@ -1041,6 +1045,8 @@ const String generatorMenu = r'''const List<MenuItem> kMenuItems = [
   MenuItem('Guides', 'guides.html', [
     MenuItem('Agenda mouride', 'agenda.html'),
   ]),
+  MenuItem('FAQ', 'faq.html'),
+  MenuItem('Intervenants', 'intervenants.html'),
   MenuItem('Actualités', 'actualites.html', [
     MenuItem('Journal du projet', 'actualites.html'),
     MenuItem('Agenda mouride', 'agenda.html'),
@@ -1060,6 +1066,7 @@ const String generatorFooter = r'''      <div class="foot-links">
         <a href="media.html">Média</a>
         <a href="guides.html">Guides</a>
         <a href="faq.html">FAQ</a>
+        <a href="intervenants.html">Intervenants</a>
         <a href="actualites.html">Actualités</a>
         <a href="agenda.html">Agenda</a>
         <a href="contact.html">Contact</a>
