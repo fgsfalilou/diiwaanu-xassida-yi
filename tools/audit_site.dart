@@ -30,7 +30,7 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio57')) {
+    if (!html.contains('?v=biblio58')) {
       stdout.writeln('CACHE $name : absent');
       problems++;
     }
@@ -462,7 +462,7 @@ void main() {
   if (!fatwaPage.contains('assets/fatwa/serigne-mbacke-a-rahmane.png') ||
       !fatwaPage.contains('assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png') ||
       !fatwaPage.contains('alt="Portrait de Serigne Mbacke A. Rahmane"') ||
-      !fatwaPage.contains('alt="Portrait de Serigne Cheikhouna Mbacke Abdoul Wadoud"') ||
+      !fatwaPage.contains('alt="Portrait de Serigne Cheikhouna MBACKE Abdoul Wadoud"') ||
       !File('$dir/assets/fatwa/serigne-mbacke-a-rahmane.png').existsSync() ||
       !File('$dir/assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png').existsSync()) {
     stdout.writeln('FATWA : portraits absents');

@@ -23,7 +23,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 - UTF-8 explicite, textes ≥ 16 px, cibles tactiles ≥ 48 px.
 - Orthographe **khassaïdes** en prose ; `Diiwaanu Xassida Yi` inchangé.
 - URLs canoniques, OG et sitemap en `https://www.diiwaanu-xassida-yi.com`.
-- Cache des assets : `?v=biblio57`. Toute modification CSS/JS doit passer à `biblio58` puis mettre à jour
+- Cache des assets : `?v=biblio58`. Toute modification CSS/JS doit passer à `biblio59` puis mettre à jour
   `tools/generate_site_pages.dart` (dans le dépôt privé de l’application) et l’audit.
 - Formulaires en `mailto:beguefallou@gmail.com`, sans backend ni suivi.
 - Aucune donnée d’un autre site (AdSense, GTM, compteurs, réseaux sociaux, IBM Plex) ne doit être reprise.
@@ -42,7 +42,7 @@ Dernier audit connu : **30 pages · 30 URL · 882 entrées de recherche · 0 pro
 - `conferences-bassirou-mbacke.html` : cent trente conférences de Serigne Bassirou Mbacke Xelcome, même structure que `conferences.html` (photo fournie dans le dossier audio, un seul lecteur, playlist R2 `CONFERENCES_BASSIROU_MBACKE/`, aucun téléchargement).
 - `conferences-djily-mbacke.html` : dix conférences de Serigne Djily Mbacke, même structure que `conferences.html` (photo fournie dans le dossier audio, un seul lecteur, playlist R2 `CONFERENCES_DJILY_MBACKE/`, aucun téléchargement).
 - `rajaz.html` : 230 khassaïdes chantées par un seul interprète, regroupées par interprète avec filtre local et lecteur unique sur R2 `RAJAZ/` ; aucun téléchargement.
-- `fatwa.html` : 61 questions-réponses sur la religion, regroupées par auteur (`Serigne Mbacke A. Rahmane`, 30, et `Serigne Cheikhouna Mbacke Abdoul Wadoud`, 31), avec filtre local, recherche et lecteur unique sur R2 `FATWA/` ; aucun téléchargement.
+- `fatwa.html` : 61 questions-réponses sur la religion, regroupées par auteur (`Serigne Mbacke A. Rahmane`, 30, et `Serigne Cheikhouna MBACKE Abdoul Wadoud`, 31), avec filtre local, recherche et lecteur unique sur R2 `FATWA/` ; aucun téléchargement.
 - Portraits FATWA : `assets/fatwa/serigne-mbacke-a-rahmane.png` (245×305) et `assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png` (330×245), fournis dans les dossiers source et affichés sur `fatwa.html` sans recadrage (`object-fit: contain`). L’application reste inchangée : son AAB est en attente de vérification chez Google.
 - `index.html` : la nouvelle photo fournie (`assets/home_background.jpg`, 2096×1184) remplace le fond de l’accueil uniquement, avec un voile bleu nuit/or. Les autres pages gardent `assets/prayer_background.jpg` (Grande Mosquée de Touba).
 - Palette du 28 novembre 2026 : inspirée de la capture « bleu de nuit » de la galerie, tout le site passe en bleu nuit (`#0A1029`, `#050A1C`) avec accents or et textes clairs. Les photos et la lisibilité des cartes restent préservées.

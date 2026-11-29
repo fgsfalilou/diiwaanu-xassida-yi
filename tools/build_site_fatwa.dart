@@ -9,7 +9,7 @@ const siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const appDir = r'C:\Users\akman\Documents\khassida_app';
 const newPage = 'fatwa.html';
 const oldVersion = 'biblio53';
-const newVersion = 'biblio57';
+const newVersion = 'biblio58';
 const r2Prefix = 'FATWA/';
 
 String read(String path) => File('$siteDir\\$path').readAsStringSync(encoding: utf8);
@@ -118,7 +118,7 @@ void buildPage(Map<String, Object> data) {
   final authorNames = authors.map((a) => a.toString()).join(' et ');
   const description =
       'Écoutez les fatwas en ligne : questions-réponses sur la religion '
-      'avec Serigne Mbacke A. Rahmane et Serigne Cheikhouna Mbacke Abdoul '
+      'avec Serigne Mbacke A. Rahmane et Serigne Cheikhouna MBACKE Abdoul '
       'Wadoud, sans compte ni publicité ni enregistrement sur l’appareil.';
 
   h = h.replaceAll(
@@ -165,8 +165,8 @@ void buildPage(Map<String, Object> data) {
         </figure>
         <figure>
           <img src="assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png"
-               alt="Portrait de Serigne Cheikhouna Mbacke Abdoul Wadoud" width="64" height="64">
-          <figcaption>Serigne Cheikhouna Mbacke Abdoul Wadoud<span>31 questions-réponses</span></figcaption>
+               alt="Portrait de Serigne Cheikhouna MBACKE Abdoul Wadoud" width="64" height="64">
+          <figcaption>Serigne Cheikhouna MBACKE Abdoul Wadoud<span>31 questions-réponses</span></figcaption>
         </figure>
       </div>
 ''';
@@ -601,7 +601,7 @@ void patchAuditPhotos() {
   const addition = r'''  if (!fatwaPage.contains('assets/fatwa/serigne-mbacke-a-rahmane.png') ||
       !fatwaPage.contains('assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png') ||
       !fatwaPage.contains('alt="Portrait de Serigne Mbacke A. Rahmane"') ||
-      !fatwaPage.contains('alt="Portrait de Serigne Cheikhouna Mbacke Abdoul Wadoud"') ||
+      !fatwaPage.contains('alt="Portrait de Serigne Cheikhouna MBACKE Abdoul Wadoud"') ||
       !File('$dir/assets/fatwa/serigne-mbacke-a-rahmane.png').existsSync() ||
       !File('$dir/assets/fatwa/serigne-cheikhouna-mbacke-abdoul-wadoud.png').existsSync()) {
     stdout.writeln('FATWA : portraits absents');
