@@ -30,8 +30,35 @@ void main() {
       stdout.writeln('BACKDROP $name : $backdrops');
       problems++;
     }
-    if (!html.contains('?v=biblio79')) {
+    if (!html.contains('?v=biblio80')) {
       stdout.writeln('CACHE $name : absent');
+      problems++;
+    }
+    // Contrôles d'accessibilité relevés par Lighthouse le 30 novembre 2026.
+    final groupesMasques =
+        RegExp(r'class="ticker-group" aria-hidden="true"([^>]*)>')
+            .allMatches(html)
+            .toList();
+    if (groupesMasques.length != 1 ||
+        !groupesMasques.first.group(1)!.contains('inert')) {
+      stdout.writeln('A11Y $name : groupe dupliqué de la bande non inert');
+      problems++;
+    }
+    for (final groupe in groupesMasques) {
+      final fin = html.indexOf('</div>', groupe.end);
+      const lien = 'class="ticker-link"';
+      const lienSafe = 'tabindex="-1" class="ticker-link"';
+      final bloc = fin < 0 ? '' : html.substring(groupe.end, fin);
+      final liens = lien.allMatches(bloc).length;
+      final securises = lienSafe.allMatches(bloc).length;
+      if (liens == 0 || liens != securises) {
+        stdout.writeln('A11Y $name : liens focalisables dans la bande masquée ($securises/$liens)');
+        problems++;
+      }
+    }
+    if (name == 'index.html' &&
+        RegExp(r'<a[^>]*class="mouride-btn[^>]*aria-label=').hasMatch(html)) {
+      stdout.writeln('A11Y index : aria-label contradictoire sur un bouton');
       problems++;
     }
     final bande = html.indexOf('class="ticker"');
