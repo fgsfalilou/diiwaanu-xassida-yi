@@ -1399,8 +1399,6 @@ footer a { color: var(--gold-light); }
 /* Une seule image, déjà utilisée par les tables et la carte des prières. */
 .menu-toggle,
 .menu-panel,
-.menu-panel a,
-.menu-close,
 .section-head,
 .card,
 .lang-card,
@@ -1431,6 +1429,38 @@ footer a { color: var(--gold-light); }
 /* Le panneau doit rester fixe : `position: relative` ci-dessus le ferait
    entrer dans le flux et décalerait toute la page sur téléphone. */
 .menu-panel { position: fixed; }
+
+/* ---------- Menu : une seule image de fond sur tout le panneau ---------- */
+/* Une seule image couvre tout le panneau. Les liens, le bouton de fermeture
+   et le bouton d’ouverture restent transparents (bordure + survol doré) pour
+   que le texte reste lisible, sans superposer une deuxième photo. */
+.menu-panel {
+  background-color: #050A1C;
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 28, .60), rgba(5, 10, 28, .84)),
+    url("../prayer_background.jpg");
+  background-size: cover;
+  background-position: center 42%;
+}
+.menu-panel-head,
+.menu-panel ul,
+.menu-sub {
+  background: transparent;
+}
+.menu-panel a,
+.menu-close {
+  background-color: transparent;
+  background-image: none;
+}
+.menu-toggle {
+  background-color: rgba(5, 10, 28, .52);
+  background-image: none;
+}
+.menu-panel a:hover,
+.menu-panel a:focus-visible,
+.menu-panel a[aria-current="page"] {
+  background-color: rgba(201, 154, 46, .22);
+}
 
 /* ---------- Accueil : présentation « Ce que contient l’application » ---------- */
 /* Une seule photo de la Grande Mosquée de Touba (Fondecrandespallettes.jpg,
