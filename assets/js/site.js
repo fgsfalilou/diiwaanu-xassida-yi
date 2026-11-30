@@ -824,7 +824,84 @@
     }).format(now);
   }
 
+  /* ---------- Bande d’infos : météo/change repliés, masquage mémorisé ---------- */
+  function initTickerLight() {
+    const tickers = $$('.ticker');
+    if (!tickers.length) return;
+    const read = (key) => {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    };
+    const write = (key, value) => {
+      try { localStorage.setItem(key, value); } catch (_) { /* navigation privée */ }
+    };
+    const hiddenKey = 'diiwaanu-ticker-hidden';
+    const detailsKey = 'diiwaanu-ticker-details';
+    const hidden = read(hiddenKey) === '1';
+    const details = read(detailsKey) === '1';
+    document.body.classList.toggle('ticker-hidden', hidden);
+
+    const restore = document.createElement('button');
+    restore.type = 'button';
+    restore.className = 'ticker-restore';
+    restore.textContent = 'INFOS';
+    restore.setAttribute('aria-label', 'Afficher la bande d’informations');
+    restore.hidden = !hidden;
+    document.body.appendChild(restore);
+
+    tickers.forEach((ticker) => {
+      ticker.classList.toggle('show-details', details);
+      const actions = document.createElement('div');
+      actions.className = 'ticker-actions';
+
+      const detailsButton = document.createElement('button');
+      detailsButton.type = 'button';
+      detailsButton.className = 'ticker-details-button';
+      const setDetailsLabel = (open) => {
+        detailsButton.textContent = open ? '−' : '+';
+        const label = open
+          ? 'Masquer la météo et le change'
+          : 'Afficher la météo et le change';
+        detailsButton.setAttribute('aria-label', label);
+        detailsButton.title = label;
+      };
+      setDetailsLabel(details);
+      detailsButton.addEventListener('click', () => {
+        const open = !ticker.classList.contains('show-details');
+        ticker.classList.toggle('show-details', open);
+        setDetailsLabel(open);
+        write(detailsKey, open ? '1' : '0');
+      });
+
+      const hideButton = document.createElement('button');
+      hideButton.type = 'button';
+      hideButton.className = 'ticker-hide';
+      hideButton.textContent = '✕';
+      hideButton.setAttribute('aria-label', 'Masquer la bande d’informations');
+      hideButton.title = 'Masquer la bande d’informations';
+      hideButton.addEventListener('click', () => {
+        document.body.classList.add('ticker-hidden');
+        restore.hidden = false;
+        write(hiddenKey, '1');
+        restore.focus();
+      });
+
+      actions.append(detailsButton, hideButton);
+      const windowNode = $('.ticker-window', ticker);
+      if (windowNode) ticker.insertBefore(actions, windowNode);
+      else ticker.appendChild(actions);
+    });
+
+    restore.addEventListener('click', () => {
+      document.body.classList.remove('ticker-hidden');
+      restore.hidden = true;
+      write(hiddenKey, '0');
+      const hideButton = $('.ticker-hide');
+      if (hideButton) hideButton.focus();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initTickerLight();
     initMenu();
     initNotifyForm();
     initLibrary();

@@ -2866,6 +2866,52 @@ footer a { color: var(--gold-light); }
   outline-offset: 2px;
   border-radius: 3px;
 }
+/* Météo et change sont des valeurs datées : conservées dans le HTML pour
+   l’audit, mais repliées derrière le bouton « + » de la bande. */
+.ticker-part-meteo,
+.ticker-part-change,
+.ticker-part-meteo + .ticker-dot,
+.ticker-part-change + .ticker-dot { display: none; }
+.ticker.show-details .ticker-part-meteo,
+.ticker.show-details .ticker-part-change,
+.ticker.show-details .ticker-part-meteo + .ticker-dot,
+.ticker.show-details .ticker-part-change + .ticker-dot { display: inline; }
+.ticker-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ticker-actions button,
+.ticker-restore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid rgba(198, 40, 40, .55);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--ticker-red);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ticker-restore {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 40;
+  width: auto;
+  min-width: var(--tap);
+  padding: 0 12px;
+  color: #C62828;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.ticker-restore[hidden] { display: none; }
+body.ticker-hidden .ticker { display: none; }
 .ticker:hover .ticker-track,
 .ticker:focus-within .ticker-track,
 .ticker-toggle:checked ~ .ticker-window .ticker-track {
@@ -2914,9 +2960,9 @@ footer a { color: var(--gold-light); }
 }
 
 /* ---------- Xassida Lyrics : un seul lecteur, vingt vidéos en ligne ---------- */
-/* Sur PC, le lecteur collant recouvrait la playlist et empêchait de cliquer
-   les boutons « Lire » ; il revient dans le flux. Sur téléphone, où il est
-   beaucoup moins haut, il reste fixe comme précédemment. */
+/* Sur grand écran, le lecteur reste à gauche et la playlist défile à droite :
+   aucun bouton « Lire » n’est recouvert. Sur téléphone, le lecteur redevient
+   l’élément principal et reste fixe au-dessus de la liste. */
 .lyrics-player {
   position: static;
   padding: clamp(16px, 2.4vw, 22px);
@@ -2933,6 +2979,31 @@ footer a { color: var(--gold-light); }
   aspect-ratio: 16 / 9;
   border-radius: 12px;
   background: #050A1C;
+}
+@media (min-width: 900px) {
+  .lyrics-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      "player filters"
+      "player list";
+    column-gap: 22px;
+    align-items: start;
+  }
+  .lyrics-layout > .section-head { grid-area: head; }
+  .lyrics-layout > .lyrics-player {
+    grid-area: player;
+    position: sticky;
+    top: calc(var(--tap) + 12px);
+    z-index: 2;
+  }
+  .lyrics-layout > .lyrics-filters { grid-area: filters; margin: 0 0 12px; }
+  .lyrics-layout > .lyrics-grid {
+    grid-area: list;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+  }
 }
 @media (max-width: 679px) {
   .lyrics-player { position: sticky; top: 10px; z-index: 2; }
