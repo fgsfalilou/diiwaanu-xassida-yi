@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 const oldVersion = 'biblio54';
-const newVersion = 'biblio80';
+const newVersion = 'biblio81';
 
 const entries = <Map<String, Object>>[
   {

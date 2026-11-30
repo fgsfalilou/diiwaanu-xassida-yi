@@ -18,7 +18,9 @@
   --gold: #C99A2E;
   --gold-dark: #E2B956;
   --gold-light: #F7E6A8;
-  --paper: #070D22;
+  /* Fond général en vert émeraude sombre. Les blocs qui contiennent du texte
+     gardent leur fond bleu nuit propre (--paper-2, --night et dégradés). */
+  --paper: #064E3B;
   --paper-2: #0E1734;
   --ink: #F3F6FF;
   --muted: #C8D3EC;
