@@ -80,7 +80,7 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
   `assets/js/search-data.js` et l’audit. Aucun emplacement réservé ni lien mort n’est à prévoir.
 - **Chaînes YouTube supplémentaires** : abandonné le 30 novembre 2026, aucune chaîne ne sera ajoutée. Les sept aperçus existants restent en place.
 - Search Console : `sitemap.xml` soumis et réglé le 30 novembre 2026 (34 URL confirmées).
-- Ancien token Cloudflare créé pour le domaine : à révoquer si ce n’est déjà fait (point extérieur à Google, toujours ouvert).
+- Ancien token Cloudflare `diiwaanu-xassida-yi.com` (`cfut...c7da`, permission `Zone.DNS`) : révoqué le 30 novembre 2026 ; la page « User API tokens » affiche désormais « No API tokens ». Le token R2 (`R2 Account Token`, `Workers R2 Storage Bucket Item Write`) reste actif.
 
 ## Régénération des pages partagées
 
@@ -116,4 +116,4 @@ Puis, depuis la racine du site : `dart run tools/audit_site.dart`.
 
 - Search Console : réglé le 30 novembre 2026 (propriété vérifiée et `sitemap.xml` soumis).
 - Google Play : justificatif d’identité au nom de `Mouhamadou Falilou Seye` et cartes bancaires réglés le 30 novembre 2026.
-- Révoquer l’ancien token Cloudflare créé pour `diiwaanu-xassida-yi.com` si ce n’est déjà fait.
+- Plus aucun point hors dépôt en attente au 30 novembre 2026 : Search Console, Google Play (identité et cartes) et ancien token Cloudflare sont réglés.
