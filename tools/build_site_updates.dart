@@ -795,7 +795,7 @@ const String jsInsert = r'''
 String formatDuration(int seconds) {
   final minutes = seconds ~/ 60;
   final hours = minutes ~/ 60;
-  if (hours > 0) return '${hours} h ${minutes % 60} min';
+  if (hours > 0) return '$hours h ${minutes % 60} min';
   return '$minutes min';
 }
 
@@ -998,7 +998,7 @@ void appendCssAndJs() {
   final cssFile = File('$siteDir/assets/css/site.css');
   var css = cssFile.readAsStringSync();
   if (!css.contains('/* ---------- Actu, agenda, playlist et recherche ---------- */')) {
-    css = css.trimRight() + '\n\n' + cssInsert;
+    css = '${css.trimRight()}\n\n$cssInsert';
     cssFile.writeAsStringSync(css, flush: true);
     stdout.writeln('CSS complété');
   }
@@ -1008,7 +1008,7 @@ void appendCssAndJs() {
   if (!js.contains('function initAudioPlaylist()')) {
     js = js.replaceFirst(
       '  document.addEventListener(\'DOMContentLoaded\', () => {',
-      jsInsert + '\n  document.addEventListener(\'DOMContentLoaded\', () => {',
+      '$jsInsert\n  document.addEventListener(\'DOMContentLoaded\', () => {',
     );
     js = js.replaceFirst(
       RegExp(r'    initLibrary\(\);\s+initToTop\(\);'),
@@ -1025,7 +1025,7 @@ void patchHome() {
   if (!html.contains('id="actualites-accueil"')) {
     html = html.replaceFirst(
       '  <section id="fonctionnalites">',
-      homeInsert + '  <section id="fonctionnalites">',
+      '$homeInsert  <section id="fonctionnalites">',
     );
     file.writeAsStringSync(html, flush: true);
     stdout.writeln('Accueil complété');
@@ -1038,7 +1038,7 @@ void patchVoieMouride() {
   if (!html.contains('id="sous-rubriques"')) {
     html = html.replaceFirst(
       '    <section class="rubrique" id="fondements">',
-      sousRubriquesInsert + '    <section class="rubrique" id="fondements">',
+      '$sousRubriquesInsert    <section class="rubrique" id="fondements">',
     );
     file.writeAsStringSync(html, flush: true);
     stdout.writeln('Voie Mouride complétée');

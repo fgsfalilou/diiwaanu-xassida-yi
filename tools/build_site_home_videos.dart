@@ -87,7 +87,7 @@ void patchHome() {
         <h2>Nos vidéos et les directs mourides</h2>
         <p>Regardez les présentations du projet avec le bouton play, puis ouvrez en un clic les directs des chaînes mourides. Aucun lecteur externe n’est chargé sur cette page.</p>
       </div>
-${nav.group(0)}${sansTitre(videos.group(0))}${sansTitre(chaines.group(0))}      <p class="note-links">Retrouvez aussi <a href="actualites.html">toutes les actualités</a> et la <a href="media.html">page média</a>.</p>
+${nav.group(0)}${sansTitre(videos.group(0)!)}${sansTitre(chaines.group(0)!)}      <p class="note-links">Retrouvez aussi <a href="actualites.html">toutes les actualités</a> et la <a href="media.html">page média</a>.</p>
     </div>
   </section>
 ''';

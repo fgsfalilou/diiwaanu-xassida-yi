@@ -205,7 +205,7 @@ void patchCss() {
   final file = File('$siteDir/assets/css/site.css');
   var css = file.readAsStringSync();
   if (css.contains('.video-direct')) return;
-  css = css.trimRight() + '\n\n' + cssInsert;
+  css = '${css.trimRight()}\n\n$cssInsert';
   write(file.path, css);
 }
 

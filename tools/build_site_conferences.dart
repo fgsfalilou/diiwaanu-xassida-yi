@@ -151,7 +151,7 @@ void patchCss() {
   final file = File('$siteDir\\assets\\css\\site.css');
   var css = file.readAsStringSync();
   if (css.contains('.conference-list')) return;
-  css = css.trimRight() + '\n\n' + cssNew;
+  css = '${css.trimRight()}\n\n$cssNew';
   write(file.path, css);
 }
 

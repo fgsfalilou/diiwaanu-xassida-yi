@@ -192,7 +192,7 @@ void patchCss() {
   final index = css.indexOf(marker);
   if (index != -1) css = css.substring(0, index);
   if (css.contains('/* ---------- Vidéos du projet')) return;
-  css = css.trimRight() + '\n\n' + cssNew;
+  css = '${css.trimRight()}\n\n$cssNew';
   write(file.path, css);
 }
 
