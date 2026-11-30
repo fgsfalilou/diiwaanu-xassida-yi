@@ -78,10 +78,9 @@ La page `prieres.html` a été retirée le 28 novembre 2026 : les heures de pri�
   ne seront pas récupérés (décision du 28 novembre 2026). La série de Serigne Moustapha Saliou reste
   définitivement à **22 pistes** dans `conferences.html`, `assets/conferences.json`, le sitemap,
   `assets/js/search-data.js` et l’audit. Aucun emplacement réservé ni lien mort n’est à prévoir.
-- **Deux chaînes YouTube supplémentaires** : noms et URLs exacts encore à fournir. Les ajouter comme les 7 aperçus
-  existants : miniature locale dans `assets/youtube-previews/`, lien `rel="noopener noreferrer"`, aucun iframe ni appel Google.
-- Search Console : soumettre `sitemap.xml` dans **Sitemaps** si ce n’est pas encore fait.
-- Ancien token Cloudflare créé pour le domaine : à révoquer si ce n’est déjà fait.
+- **Chaînes YouTube supplémentaires** : abandonné le 30 novembre 2026, aucune chaîne ne sera ajoutée. Les sept aperçus existants restent en place.
+- Search Console : `sitemap.xml` soumis et réglé le 30 novembre 2026 (34 URL confirmées).
+- Ancien token Cloudflare créé pour le domaine : à révoquer si ce n’est déjà fait (point extérieur à Google, toujours ouvert).
 
 ## Régénération des pages partagées
 
@@ -115,5 +114,6 @@ Puis, depuis la racine du site : `dart run tools/audit_site.dart`.
 
 ## À finaliser hors du dépôt
 
-- Search Console : vérification de propriété et soumission du sitemap.
+- Search Console : réglé le 30 novembre 2026 (propriété vérifiée et `sitemap.xml` soumis).
+- Google Play : justificatif d’identité au nom de `Mouhamadou Falilou Seye` et cartes bancaires réglés le 30 novembre 2026.
 - Révoquer l’ancien token Cloudflare créé pour `diiwaanu-xassida-yi.com` si ce n’est déjà fait.
