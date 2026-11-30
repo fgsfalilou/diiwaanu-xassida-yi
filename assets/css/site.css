@@ -3106,20 +3106,16 @@ body.ticker-hidden .ticker { display: none; }
   .lyrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Accueil : image seulement dans les zones sans texte ---------- */
-/* Les cinq blocs cités par l'utilisateur gardent leur fond bleu nuit d'origine
-   derrière les textes (`.section-head` / `.feature-head` et toutes les cartes).
-   La photo `33343.jpg` n'apparaît que dans les marges et espaces vides de ces
-   sections : aucun texte n'est posé directement dessus. */
+/* ---------- Accueil : aucune photo sous les cinq blocs ---------- */
+/* Les panneaux de titre et les cartes de ces cinq blocs portent déjà leur propre
+   image de fond. On retire donc la photo `33343.jpg` du conteneur lui-même :
+   plus aucune image empilée sous les palettes. Les marges et espaces vides
+   laissent voir le fond émeraude général ; les zones avec du texte gardent
+   leur fond bleu nuit propre (`.section-head`, `.feature-head` et cartes). */
 .accueil-rubriques,
 .commencer-ici,
 .khassida-jour,
 #agenda-accueil,
 #fonctionnalites {
-  background-color: var(--ink);
-  background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .92)),
-    url("../sections_background.jpg");
-  background-size: cover;
-  background-position: center 42%;
+  background: var(--paper);
 }
