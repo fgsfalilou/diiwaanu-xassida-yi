@@ -534,6 +534,10 @@ body.menu-open { overflow: hidden; }
 /* ---------- Sections ---------- */
 
 section { padding: 28px 0; }
+.page-accueil main > section {
+  padding-block: clamp(12px, 1.6vw, 22px);
+  scroll-margin-top: calc(var(--tap) + 16px);
+}
 .section-head { max-width: 720px; margin-bottom: 14px; }
 .section-head .kicker {
   color: var(--gold-dark);
@@ -550,6 +554,11 @@ section { padding: 28px 0; }
 }
 .section-head p { margin: 0; color: var(--muted); }
 .section-head small { display: block; margin-top: 10px; color: var(--muted); }
+.page-accueil .section-head {
+  max-width: none;
+  margin-bottom: 12px;
+  padding: clamp(14px, 2.4vw, 24px);
+}
 
 .card-grid, .features {
   display: grid;
@@ -1648,7 +1657,7 @@ footer a { color: var(--gold-light); }
 }
 #rubriques-site .wrap, #apercus .wrap {
   position: relative;
-  padding: clamp(20px, 4vw, 36px);
+  padding: clamp(14px, 2.4vw, 26px);
   border: 1px solid rgba(201, 154, 46, .58);
   border-radius: 24px;
   background: rgba(5, 10, 28, .62);
@@ -1658,14 +1667,13 @@ footer a { color: var(--gold-light); }
   content: "";
   position: absolute;
   top: 0;
-  left: clamp(20px, 4vw, 36px);
-  right: clamp(20px, 4vw, 36px);
+  inset-inline: clamp(14px, 2.4vw, 26px);
   height: 3px;
   background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
 }
 #rubriques-site .section-head, #apercus .section-head {
   max-width: none;
-  margin: 0 0 24px;
+  margin: 0 0 14px;
   padding: 0;
   border: 0;
   background: none;
@@ -1674,32 +1682,46 @@ footer a { color: var(--gold-light); }
 #rubriques-site .section-head h2, #apercus .section-head h2 { max-width: none; }
 #rubriques-site .section-head p, #apercus .section-head p { max-width: 76ch; }
 
-/* « Le contenu reste accessible » : six tuiles régulières, bouton en bas. */
+/* Le numéro et le titre partagent la première ligne de chaque carte. */
 #rubriques-site .rubrique-grid {
   padding: 0;
   border: 0;
   background: none;
   box-shadow: none;
-  gap: 16px;
+  gap: clamp(8px, 1.4vw, 14px);
 }
 #rubriques-site .rubrique-grid .card {
-  display: flex;
-  flex-direction: column;
-  min-height: 232px;
-  padding: 24px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 8px 10px;
+  padding: clamp(12px, 1.6vw, 16px);
   border: 1px solid rgba(201, 154, 46, .46);
   border-top: 3px solid rgba(201, 154, 46, .78);
   border-radius: 18px;
   background: rgba(10, 20, 50, .88);
   box-shadow: 0 12px 26px rgba(0, 0, 0, .22);
 }
+#rubriques-site .rubrique-grid .mark {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  font-size: 1rem;
+}
+#rubriques-site .rubrique-grid h3 { margin: 0; }
+#rubriques-site .rubrique-grid .card p {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin: 0;
+}
 #rubriques-site .rubrique-grid .card .btn {
   width: 100%;
-  margin-top: auto;
+  margin: 0;
   text-align: center;
 }
 #rubriques-site .note-links {
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   color: #E7F0E6;
   text-align: center;
 }
@@ -1754,12 +1776,16 @@ footer a { color: var(--gold-light); }
 }
 #apercus .zoom-hint { margin: 20px 0 0; color: var(--gold-light); text-align: center; }
 
-@media (min-width: 720px) {
+@media (min-width: 620px) {
   #rubriques-site .rubrique-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 720px) {
   #apercus .phone-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 980px) {
+@media (min-width: 900px) {
   #rubriques-site .rubrique-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 980px) {
   #apercus .phone-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -2071,6 +2097,18 @@ footer a { color: var(--gold-light); }
 .menu-raccourcis a:hover,
 .menu-raccourcis a:focus-visible { border-color: var(--gold-light); text-decoration: none; }
 
+.accueil-rubriques .bibliotheque-principale { margin-bottom: 10px; }
+.accueil-rubriques .mouride-actions { gap: 8px; margin-bottom: 10px; }
+.accueil-rubriques .mouride-btn {
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 7px 8px;
+  overflow-wrap: anywhere;
+}
+.accueil-rubriques .mouride-btn-num { width: 26px; height: 26px; font-size: .875rem; }
+.accueil-rubriques .menu-raccourcis { margin: 0 0 10px; }
+.accueil-rubriques .note-links { margin: 6px 0 0; }
+
 /* ---------- Bouton Conférences : sous-menu avec les deux séries ---------- */
 .mouride-dropdown { position: relative; min-width: 0; }
 .mouride-btn-conferences {
@@ -2110,6 +2148,7 @@ footer a { color: var(--gold-light); }
   font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .mouride-submenu a:hover,
 .mouride-submenu a:focus-visible {
@@ -2748,20 +2787,21 @@ footer a { color: var(--gold-light); }
 }
 
 /* Parcours d’entrée et écoute du jour (accueil). */
-.commencer-ici { padding: 3.5rem 0 1rem; }
 .commencer-etapes {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
 }
 .commencer-etapes li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background: var(--paper-2);
   border: 1px solid var(--gold-line);
   border-radius: var(--radius);
-  padding: 1.35rem;
+  padding: clamp(12px, 2vw, 18px);
   box-shadow: var(--shadow);
 }
 .commencer-num {
@@ -2772,9 +2812,9 @@ footer a { color: var(--gold-light); }
   margin-bottom: .5rem;
 }
 .commencer-etapes h3 { margin: .2rem 0 .5rem; font-size: 1.2rem; color: var(--ink); }
-.commencer-etapes p { color: var(--muted); margin: 0 0 1rem; }
+.commencer-etapes p { color: var(--muted); margin: 0 0 10px; }
+.commencer-etapes .btn { margin-top: auto; }
 
-.khassida-jour { padding: 1rem 0 3.5rem; }
 .khassida-jour-panel {
   display: grid;
   gap: 1.5rem;
@@ -2787,6 +2827,7 @@ footer a { color: var(--gold-light); }
   box-shadow: var(--shadow);
 }
 @media (min-width: 760px) {
+  .commencer-etapes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .khassida-jour-panel { grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); }
 }
 .khassida-jour-date {
