@@ -300,6 +300,56 @@
     });
   }
 
+  /* ---------- Présentation de la piste et métadonnées du lecteur système ---------- */
+  function initTrackDetails(player) {
+    const fallback = new URL('assets/audio-neutral.png', document.baseURI).href;
+    const session = 'MediaMetadata' in window ? navigator.mediaSession : null;
+    const details = document.createElement('div');
+    details.className = 'player-track';
+    details.hidden = true;
+    details.setAttribute('role', 'status');
+
+    const image = document.createElement('img');
+    image.alt = '';
+    image.width = 64;
+    image.height = 64;
+    const copy = document.createElement('div');
+    const title = document.createElement('strong');
+    const artist = document.createElement('span');
+    copy.append(title, artist);
+    details.append(image, copy);
+    player.before(details);
+
+    const updateSession = () => {
+      if (!session) return;
+      try {
+        session.metadata = details.hidden ? null : new MediaMetadata({
+          title: title.textContent,
+          artist: artist.textContent,
+          artwork: [{ src: image.src }],
+        });
+      } catch {
+        // Le lecteur reste utilisable si le navigateur refuse ces métadonnées.
+      }
+    };
+
+    image.addEventListener('error', () => {
+      if (details.hidden || image.src === fallback) return;
+      image.src = fallback;
+      updateSession();
+    });
+
+    return (track) => {
+      details.hidden = !track;
+      if (track) {
+        title.textContent = track.title;
+        artist.textContent = track.artist;
+        image.src = track.portrait || fallback;
+      }
+      updateSession();
+    };
+  }
+
   /* ---------- Playlist audio : lecture en ligne, aucun téléchargement ---------- */
   function initAudioPlaylist() {
     const player = $('#audio-player');
@@ -309,6 +359,12 @@
     const rows = $$('.playlist-row', list);
     if (!rows.length) return;
     let current = -1;
+    const isConference = list.classList.contains('conf-playlist');
+    const portrait = isConference ? $('.conf-portrait img') : null;
+    const speaker = isConference
+      ? (list.getAttribute('aria-label') || '').replace(/^Playlist des conférences de /, '')
+      : '';
+    const showTrack = isConference ? initTrackDetails(player) : null;
 
     const titleOf = (row) => row.dataset.title || 'cet enregistrement';
 
@@ -333,12 +389,21 @@
       current = index;
       player.src = rows[index].dataset.src;
       player.load();
-      announce('En cours : ' + titleOf(rows[index]));
+      if (showTrack) {
+        showTrack({ title: titleOf(rows[index]), artist: speaker, portrait: portrait?.src });
+        announce('');
+      } else {
+        announce('En cours : ' + titleOf(rows[index]));
+      }
       reflect();
       if (play) {
         const pending = player.play();
         if (pending && pending.catch) {
-          pending.catch(() => announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.'));
+          pending.catch((error) => {
+            if (current === index && error.name !== 'AbortError') {
+              announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.');
+            }
+          });
         }
       }
     };
@@ -350,7 +415,9 @@
       }
       if (player.paused) {
         const pending = player.play();
-        if (pending && pending.catch) pending.catch(() => announce('Lecture indisponible.'));
+        if (pending && pending.catch) pending.catch((error) => {
+          if (current === index && error.name !== 'AbortError') announce('Lecture indisponible.');
+        });
       } else {
         player.pause();
       }
@@ -505,6 +572,11 @@
     });
     input.addEventListener('input', reset);
     input.addEventListener('search', reset);
+    const params = new URLSearchParams(window.location.search);
+    const requested = (params.get('q') || params.get('query') || params.get('recherche') || '').trim();
+    if (requested) {
+      input.value = requested;
+    }
     render();
   }
 
@@ -520,8 +592,9 @@
     const rows = $$('.playlist-row', list);
     if (!rows.length) return;
     let current = null;
+    const showTrack = initTrackDetails(player);
 
-    const titleOf = (row) => row.dataset.title || 'cette khassida';
+    const titleOf = (row) => row.dataset.title || 'cette khassaïde';
     const visible = () => rows.filter((row) => !row.hidden);
 
     const reflect = () => {
@@ -542,15 +615,22 @@
 
     const setTrack = (row, play) => {
       if (!row) return;
-      current = row;
-      player.src = row.dataset.src;
-      player.load();
-      announce('En cours : ' + titleOf(row));
+      if (current !== row) {
+        current = row;
+        player.src = row.dataset.src;
+        player.load();
+        showTrack({ title: titleOf(row), artist: row.dataset.artist });
+      }
+      announce('');
       reflect();
       if (play) {
         const pending = player.play();
         if (pending && pending.catch) {
-          pending.catch(() => announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.'));
+          pending.catch((error) => {
+            if (current === row && error.name !== 'AbortError') {
+              announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.');
+            }
+          });
         }
       }
     };
@@ -581,14 +661,18 @@
         player.pause();
         player.removeAttribute('src');
         player.load();
-        announce('Choisissez une khassida pour commencer l’écoute.');
+        showTrack(null);
+        announce('Choisissez une khassaïde pour commencer l’écoute.');
       }
       reflect();
     };
 
     rows.forEach((row) => {
       const button = $('.playlist-play', row);
-      if (button) button.addEventListener('click', () => setTrack(row, true));
+      if (button) button.addEventListener('click', () => {
+        if (row === current && !player.paused) player.pause();
+        else setTrack(row, true);
+      });
     });
     const previous = $('[data-rajaz-prev]');
     const next = $('[data-rajaz-next]');
@@ -739,6 +823,11 @@
     const rows = $$('.playlist-row', list);
     if (!rows.length) return;
     let current = null;
+    const showTrack = initTrackDetails(player);
+    const portraits = new Map($$('.fatwa-authors img').map((image) => [
+      image.alt.replace(/^Portrait de /, ''),
+      image.src,
+    ]));
 
     const titleOf = (row) => row.dataset.title || 'cette question-réponse';
     const visible = () => rows.filter((row) => !row.hidden);
@@ -761,15 +850,23 @@
 
     const setTrack = (row, play) => {
       if (!row) return;
-      current = row;
-      player.src = row.dataset.src;
-      player.load();
-      announce('En cours : ' + titleOf(row));
+      if (current !== row) {
+        current = row;
+        player.src = row.dataset.src;
+        player.load();
+        const artist = row.dataset.author;
+        showTrack({ title: titleOf(row), artist, portrait: portraits.get(artist) });
+      }
+      announce('');
       reflect();
       if (play) {
         const pending = player.play();
         if (pending && pending.catch) {
-          pending.catch(() => announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.'));
+          pending.catch((error) => {
+            if (current === row && error.name !== 'AbortError') {
+              announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.');
+            }
+          });
         }
       }
     };
@@ -800,6 +897,7 @@
         player.pause();
         player.removeAttribute('src');
         player.load();
+        showTrack(null);
         announce('Choisissez une question-réponse pour commencer l’écoute.');
       }
       reflect();
@@ -807,7 +905,10 @@
 
     rows.forEach((row) => {
       const button = $('.playlist-play', row);
-      if (button) button.addEventListener('click', () => setTrack(row, true));
+      if (button) button.addEventListener('click', () => {
+        if (row === current && !player.paused) player.pause();
+        else setTrack(row, true);
+      });
     });
     const previous = $('[data-fatwa-prev]');
     const next = $('[data-fatwa-next]');

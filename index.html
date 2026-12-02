@@ -16,46 +16,16 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="stylesheet" href="assets/css/site.css?v=biblio86&amp;accueil=1">
-  <script src="assets/js/site.js?v=biblio86" defer></script>
+  <script src="assets/js/site.js?v=biblio87" defer></script>
 </head>
 <body id="haut" class="page-accueil">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<div class="ticker" role="region" aria-label="Informations du site">
-  <input class="ticker-toggle" type="checkbox" id="ticker-pause" aria-label="Mettre le défilement des informations en pause">
-  <span class="ticker-badge" aria-hidden="true">INFOS</span>
-  <label class="ticker-button" for="ticker-pause" title="Mettre le défilement en pause">
-    <span class="ticker-icon-pause" aria-hidden="true">❚❚</span>
-    <span class="ticker-icon-play" aria-hidden="true">▶</span>
-  </label>
-  <div class="ticker-window">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 21 h GMT) : 24,3 °C, couvert, vent 8,3 km/h, humidité 67 % (Open-Meteo)</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 900 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
-      </div>      <div class="ticker-group" aria-hidden="true" inert>
-        <span class="ticker-part ticker-part-site"><a tabindex="-1" class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 21 h GMT) : 24,3 °C, couvert, vent 8,3 km/h, humidité 67 % (Open-Meteo)</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-agenda"><a tabindex="-1" class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a tabindex="-1" class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a tabindex="-1" class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 900 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
-      </div>
-    </div>
+<div class="info-banner" role="region" aria-label="Accès rapides">
+  <div class="wrap info-banner-inner">
+    <a class="info-banner-link" href="#khassida-du-jour">Khassida du jour</a>
+    <span class="info-banner-sep" aria-hidden="true">◆</span>
+    <a class="info-banner-link" href="agenda.html">Agenda mouride</a>
   </div>
 </div>
 
@@ -131,6 +101,11 @@
         <h1>Diiwaanu <span>Xassida Yi</span></h1>
         <p class="lead">Les khassaïdes, les heures de prière et le calendrier mouride réunis dans une seule application Android, sans publicité ni compte.</p>
         <p class="nonprofit">But non lucratif — Uniquement pour servir Serigne Touba</p>
+
+        <div class="hero-actions hero-actions-principaux">
+          <a class="btn btn-gold" href="bibliotheque.html">Lire les khassaïdes</a>
+          <a class="btn btn-gold-outline" href="audio.html">Écouter une khassaïde</a>
+        </div>
 
         <div class="hero-actions">
           <span class="btn btn-gold" id="play-store" data-play-status aria-disabled="true">Bientôt sur Google Play</span>
@@ -419,11 +394,11 @@
     <div class="wrap">
       <div class="notify">
         <h3>Être informé de la sortie</h3>
-        <p>Pour être informé de la disponibilité de l’application, laissez votre e-mail : un message pré-rempli s’ouvrira dans votre messagerie. Aucune adresse n’est stockée sur ce site.</p>
+        <p>Pour être informé de la disponibilité de l’application, laissez votre e-mail. Votre messagerie s’ouvrira avec un message prérempli que vous devrez envoyer. Aucune adresse n’est stockée sur ce site.</p>
         <form class="notify-form" id="notify-form">
           <label for="notify-email">Votre adresse e-mail</label>
           <input id="notify-email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.com">
-          <button class="btn btn-gold" type="submit">Être informé de la sortie</button>
+          <button class="btn btn-gold" type="submit">Envoyer une demande par e-mail</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           <small>Vous pouvez aussi écrire directement à <a href="mailto:beguefallou@gmail.com">beguefallou@gmail.com</a>.</small>
         </form>
