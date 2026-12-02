@@ -1,0 +1,87 @@
+.sindidi-study .sindidi-index {
+  display: grid;
+  gap: .5rem;
+}
+
+.sindidi-study .sindidi-index summary {
+  cursor: pointer;
+  color: var(--gold-light);
+  padding: .5rem 0;
+}
+
+.sindidi-study .sindidi-index a,
+.sindidi-study .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  justify-content: center;
+  padding-inline: .5rem;
+}
+
+.sindidi-study .sindidi-index details a {
+  margin: .2rem;
+  border: 1px solid var(--gold-line);
+  border-radius: .5rem;
+}
+
+.sindidi-study .sindidi-fiches {
+  display: grid;
+  gap: 1rem;
+}
+
+.sindidi-study .sindidi-fiches > article {
+  overflow-wrap: anywhere;
+}
+
+.sindidi-study :is(h2, h3, section, .sindidi-anchor) {
+  scroll-margin-top: 1.5rem;
+}
+
+.sindidi-study .sindidi-anchor {
+  display: block;
+}
+
+.sindidi-study figure {
+  margin: 0;
+}
+
+.sindidi-study figure img {
+  width: 100%;
+  background: #fff;
+  border-radius: .35rem;
+}
+
+.sindidi-study figcaption {
+  margin-top: .35rem;
+  color: #e7f0e6;
+}
+
+.sindidi-study .sindidi-table {
+  overflow-x: auto;
+  margin-block: .75rem;
+}
+
+.sindidi-study table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.sindidi-study :is(th, td) {
+  padding: .4rem clamp(.25rem, 1.8vw, .75rem);
+  border-bottom: 1px solid var(--gold-line);
+  text-align: start;
+}
+
+.sindidi-study th {
+  color: var(--gold-light);
+}
+
+.sindidi-study td:first-child {
+  font-size: 1.05em;
+}
+
+.sindidi-study td:not(:first-child) {
+  white-space: nowrap;
+}
