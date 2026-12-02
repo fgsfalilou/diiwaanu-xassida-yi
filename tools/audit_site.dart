@@ -88,7 +88,7 @@ void main() {
         !html.contains('XOF') ||
         !html.contains('6 janvier 2027') ||
         !html.contains('236 conférences') ||
-        !html.contains('898 entrées')) {
+        !html.contains('900 entrées')) {
       stdout.writeln('BANDE $name : informations enrichies absentes');
       problems++;
     }
@@ -146,12 +146,12 @@ void main() {
     }
   }
 
-  if (files.length != 34) {
-    stdout.writeln('PAGES ATTENDUES : 34, trouvé ${files.length}');
+  if (files.length != 36) {
+    stdout.writeln('PAGES ATTENDUES : 36, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 34) {
-    stdout.writeln('SITEMAP ATTENDU : 34 URL, trouvé ${locs.length}');
+  if (locs.length != 36) {
+    stdout.writeln('SITEMAP ATTENDU : 36 URL, trouvé ${locs.length}');
     problems++;
   }
 
