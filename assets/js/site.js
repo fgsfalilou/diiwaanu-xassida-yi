@@ -105,10 +105,12 @@
     const normalise = (value) => String(value || '')
       .toLocaleLowerCase('fr')
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+      .replace(/\p{M}/gu, '')
+      .replace(/ـ/g, '');
 
     const apply = () => {
       const query = normalise(state.query);
+      const visibleLimit = query ? rows.length : limit;
       let matching = 0;
       let shown = 0;
 
@@ -125,7 +127,7 @@
         row.classList.remove('is-truncated');
         if (show) {
           matching += 1;
-          if (shown < limit) {
+          if (shown < visibleLimit) {
             shown += 1;
           } else {
             row.classList.add('is-truncated');
@@ -387,12 +389,47 @@
     const status = $('#search-status');
     if (!input || !results || !status) return;
     const index = window.DIIWAANU_SEARCH_INDEX || [];
-    let selected = 'Tous';
+    let selected = input.dataset.searchKind || 'Tous';
+    const pageSize = 40;
+    let limit = pageSize;
 
     const normalise = (value) => String(value || '')
       .toLocaleLowerCase('fr')
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+      .replace(/\p{M}/gu, '')
+      .replace(/ـ/g, '')
+      .replace(/[ىی]/g, 'ي')
+      .replace(/ک/g, 'ك')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+    const aliases = new Map([
+      ['xassida', 'khassida'], ['xassidas', 'khassida'],
+      ['khassaide', 'khassida'], ['khassaides', 'khassida'],
+      ['khassidas', 'khassida'], ['sindid', 'sindidi'],
+      ['mbacke', 'mbake'], ['mbakke', 'mbake'],
+    ]);
+    const canonical = (value) => normalise(value).split(' ')
+      .map((word) => aliases.get(word) || word).join(' ');
+    const prepared = index.map((item, order) => {
+      const title = canonical(item.title);
+      return { item, order, title, words: new Set(title.split(' ')), full: title + ' ' + canonical(item.text) };
+    });
+    const rank = (query, words, row) => {
+      if (!words.every((word) => row.full.includes(word))) return -1;
+      const phraseScore = (row.title === query ? 1000 : 0)
+        + (row.title.startsWith(query) ? 150 : 0)
+        + (row.title.includes(query) ? 80 : 0);
+      return words.reduce((score, word) => {
+        if (row.words.has(word)) return score + 20;
+        return score + (row.title.includes(word) ? 8 : 1);
+      }, phraseScore);
+    };
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn btn-gold-outline search-more';
+    more.textContent = 'Afficher plus de résultats';
+    more.hidden = true;
+    results.after(more);
 
     const escapeHtml = (value) => String(value || '')
       .replace(/&/g, '&amp;')
@@ -401,22 +438,36 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
 
+    const snippetOf = (value) => {
+      const text = String(value || '').trim();
+      const characters = Array.from(text);
+      return characters.length > 120
+        ? characters.slice(0, 119).join('').trimEnd() + '…'
+        : text;
+    };
+
     const render = () => {
-      const query = normalise(input.value.trim());
+      const query = canonical(input.value);
       status.textContent = query
         ? ''
-        : index.length + ' entrées disponibles — tapez un mot pour chercher.';
+        : selected === 'Livre'
+          ? 'Tapez un titre pour chercher un PDF.'
+          : index.length + ' entrées disponibles — tapez un mot pour chercher.';
       if (!query) {
+        more.hidden = true;
         results.innerHTML = '';
         return;
       }
-      const found = index.filter((item) => {
-        if (selected !== 'Tous' && item.kind !== selected) return false;
-        return normalise(String(item.title) + ' ' + String(item.text)).includes(query);
-      }).slice(0, 40);
+      const words = [...new Set(query.split(' '))];
+      const matches = prepared.filter(({ item }) => selected === 'Tous' || item.kind === selected)
+        .map((row) => ({ ...row, score: rank(query, words, row) }))
+        .filter(({ score }) => score >= 0)
+        .sort((a, b) => b.score - a.score || a.order - b.order);
+      const found = matches.slice(0, limit).map(({ item }) => item);
+      more.hidden = found.length >= matches.length;
 
       status.textContent = found.length
-        ? found.length + ' résultat' + (found.length > 1 ? 's' : '') + ' affiché' + (found.length > 1 ? 's' : '') + ' sur ' + index.length + ' entrées (40 maximum).'
+        ? `${found.length} résultat${found.length === 1 ? '' : 's'} sur ${matches.length}.`
         : 'Aucun résultat pour cette recherche.';
 
       if (!found.length) {
@@ -428,23 +479,32 @@
         return '<a class="search-item" href="' + escapeHtml(item.url) + '"' + target + '>'
           + '<span class="search-kind">' + escapeHtml(item.kind) + '</span>'
           + '<span class="search-title">' + escapeHtml(item.title) + '</span>'
-          + '<span class="search-snippet">' + escapeHtml(item.text) + '</span>'
+          + '<span class="search-snippet">' + escapeHtml(snippetOf(item.text)) + '</span>'
           + '</a>';
       }).join('');
     };
 
-    $$('[data-search-kind]').forEach((button) => {
+    const reset = () => {
+      limit = pageSize;
+      render();
+    };
+    const filters = $$('button[data-search-kind]');
+    filters.forEach((button) => {
       button.addEventListener('click', () => {
         selected = button.dataset.searchKind;
-        $$('[data-search-kind]').forEach((other) => {
+        filters.forEach((other) => {
           other.setAttribute('aria-pressed', String(other === button));
         });
-        render();
+        reset();
       });
     });
 
-    input.addEventListener('input', render);
-    input.addEventListener('search', render);
+    more.addEventListener('click', () => {
+      limit += pageSize;
+      render();
+    });
+    input.addEventListener('input', reset);
+    input.addEventListener('search', reset);
     render();
   }
 

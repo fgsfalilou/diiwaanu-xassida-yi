@@ -14,7 +14,8 @@
   <meta name="theme-color" content="#0B1E15">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="stylesheet" href="assets/css/site.css?v=biblio86">
-  <script src="assets/js/site.js?v=biblio86" defer></script>
+  <script src="assets/js/search-data.js?v=biblio86" defer></script>
+  <script src="assets/js/site.js?v=biblio86&amp;recherche=2" defer></script>
 </head>
 <body id="haut">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -196,6 +197,12 @@
 
 <main id="contenu">
   <div class="wrap">
+    <section class="search-panel" aria-label="Recherche dans la bibliothèque">
+      <label for="global-search">Rechercher un PDF dans toutes les langues</label>
+      <input id="global-search" type="search" data-search-kind="Livre" autocomplete="off" placeholder="Ex. : Sindidi">
+      <p class="audio-status" id="search-status" role="status"></p>
+      <div class="search-results" id="search-results"></div>
+    </section>
     <section class="lang-hub" aria-label="Bibliothèque par langue">
       <article class="lang-card">
         <h2>Arabe</h2>

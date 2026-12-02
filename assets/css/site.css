@@ -740,6 +740,17 @@ footer a { color: var(--gold-light); }
   background: #0E1734;
   font-size: 16px;
 }
+#book-search {
+  color: #FFFFFF;
+  background-color: #0E1734;
+  caret-color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+}
+#book-search::placeholder {
+  color: #B8C5D9;
+  -webkit-text-fill-color: #B8C5D9;
+  opacity: 1;
+}
 .search-wrap::before {
   content: "⌕";
   position: absolute;
@@ -956,7 +967,10 @@ footer a { color: var(--gold-light); }
   line-height: 1;
 }
 .empty-state { padding: 28px; text-align: center; color: var(--muted); }
-.book-row.is-truncated { display: none; }
+#book-list .book-row[hidden],
+#book-list .book-row.is-truncated {
+  display: none !important;
+}
 .more-books {
   display: flex;
   align-items: center;
