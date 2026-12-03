@@ -488,13 +488,20 @@ void patchIntervenantsCards() {
     var html = read(path);
     html = html.replaceAll(
       'Six séries déjà publiées, de 8 à 130 conférences.',
-      'Sept séries déjà publiées, de 8 à 130 conférences.',
+      'Sept séries de conférences, plus la page audio dédiée de Serigne Abdou Rahmane Mbacké.',
     );
     if (!html.contains('aria-label="Voir les 16 conférences de $speaker"')) {
       html = html.replaceAll(
         '<a href="conferences-moustapha-fatma.html" aria-label="Voir les 8 conférences de Serigne Moustapha Mbacke Gainde Fatma">Serigne Moustapha Mbacke Gainde Fatma · 8</a>',
         '<a href="conferences-moustapha-fatma.html" aria-label="Voir les 8 conférences de Serigne Moustapha Mbacke Gainde Fatma">Serigne Moustapha Mbacke Gainde Fatma · 8</a>\n'
         '        <a href="$newPage" aria-label="Voir les 16 conférences de $speaker">$speaker · 16</a>',
+      );
+    }
+    if (!html.contains('href="serigne-abdou-rahmane-mbacke.html"')) {
+      html = html.replaceFirst(
+        '<a href="$newPage" aria-label="Voir les 16 conférences de $speaker">$speaker · 16</a>',
+        '<a href="$newPage" aria-label="Voir les 16 conférences de $speaker">$speaker · 16</a>\n'
+        '        <a href="serigne-abdou-rahmane-mbacke.html" aria-label="Voir les 116 audios de Serigne Abdou Rahmane Mbacké">Serigne Abdou Rahmane Mbacké · 116 audios</a>',
       );
     }
     write(path, html);

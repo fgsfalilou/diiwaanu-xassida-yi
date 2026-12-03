@@ -146,12 +146,12 @@ void main() {
     }
   }
 
-  if (files.length != 36) {
-    stdout.writeln('PAGES ATTENDUES : 36, trouvé ${files.length}');
+  if (files.length != 37) {
+    stdout.writeln('PAGES ATTENDUES : 37, trouvé ${files.length}');
     problems++;
   }
-  if (locs.length != 36) {
-    stdout.writeln('SITEMAP ATTENDU : 36 URL, trouvé ${locs.length}');
+  if (locs.length != 37) {
+    stdout.writeln('SITEMAP ATTENDU : 37 URL, trouvé ${locs.length}');
     problems++;
   }
 
