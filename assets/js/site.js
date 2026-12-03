@@ -1013,7 +1013,9 @@
 
     // La bande affiche la même khassida que l’accueil, sur toutes les pages.
     document.querySelectorAll('.ticker-part-khassida').forEach((node) => {
-      node.textContent = 'Khassida du jour : ' + track.title;
+      const link = node.querySelector('a');
+      if (link) link.textContent = 'Khassida du jour : ' + track.title;
+      else node.textContent = 'Khassida du jour : ' + track.title;
     });
 
     const section = $('#khassida-du-jour');

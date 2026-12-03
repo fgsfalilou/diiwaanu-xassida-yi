@@ -35,7 +35,7 @@ const chiffresInfo = '236 conférences en ligne · '
     '· 40 intervenants · 1468 entrées dans la recherche locale, '
     'lecture en ligne, aucun téléchargement';
 
-const khassidaInfo = 'Khassida du jour : voir l’accueil';
+const khassidaInfo = '<a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a>';
 
 final part = RegExp(
   r'(<span class="ticker-part ticker-part-(?:site|meteo|change|agenda|chiffres|khassida)">)'

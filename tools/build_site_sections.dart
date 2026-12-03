@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio92';
+const String version = 'biblio93';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -195,7 +195,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 pistes audio · recherche par interprète · filtres par événement</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
+        <span class="ticker-part ticker-part-khassida"><a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a></span>
       </div>      <div class="ticker-group" aria-hidden="true">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -207,7 +207,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 pistes audio · recherche par interprète · filtres par événement</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
+        <span class="ticker-part ticker-part-khassida"><a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a></span>
       </div>
     </div>
   </div>
