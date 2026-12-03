@@ -3337,11 +3337,12 @@ input[type="search"]::placeholder {
 /* ---------- Portrait de Serigne Sam Mbaye en fond de sa page audio ---------- */
 .conf-sam-mbaye .conf-intro { grid-template-columns: 1fr; }
 .conf-sam-mbaye .conf-header {
+  min-height: clamp(250px, 36vw, 380px);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .32), rgba(5, 10, 28, .82)),
+    linear-gradient(90deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .18)),
     url("../conferences/serigne-sam-mbaye.png");
-  background-size: cover;
-  background-position: center 30%;
+  background-size: auto, auto 100%;
+  background-position: center, right center;
   background-repeat: no-repeat;
 }
 .conf-sam-mbaye .conf-stage {
