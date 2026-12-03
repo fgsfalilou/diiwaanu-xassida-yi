@@ -31,7 +31,7 @@ const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
 
 const chiffresInfo = '236 conférences en ligne · '
     '<a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · '
-    '<a class="ticker-link" href="audio.html">590 pistes audio · recherche par interprète · filtres par événement</a> '
+    '<a class="ticker-link" href="audio.html">706 pistes audio · recherche par titre et interprète · événements et collection</a> '
     '· 40 intervenants · 1468 entrées dans la recherche locale, '
     'lecture en ligne, aucun téléchargement';
 
