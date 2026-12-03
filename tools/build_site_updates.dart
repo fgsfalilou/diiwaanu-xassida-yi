@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio93';
+const String version = 'biblio94';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
