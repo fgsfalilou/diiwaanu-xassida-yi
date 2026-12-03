@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio104';
+const String version = 'biblio105';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -190,7 +190,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 pistes générales · 116 audios de Serigne Abdou Rahmane</a> · 40 intervenants · 1469 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> · 40 intervenants · 1470 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida"><a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a></span>
       </div>      <div class="ticker-group" aria-hidden="true">
@@ -202,7 +202,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 pistes générales · 116 audios de Serigne Abdou Rahmane</a> · 40 intervenants · 1469 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> · 40 intervenants · 1470 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida"><a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a></span>
       </div>
@@ -1033,6 +1033,14 @@ void updateSitemap() {
     'serigne-abdou-rahmane-mbacke.html': '''
   <url>
     <loc>$base/serigne-abdou-rahmane-mbacke.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+''',
+    'serigne-sam-mbaye.html': '''
+  <url>
+    <loc>$base/serigne-sam-mbaye.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

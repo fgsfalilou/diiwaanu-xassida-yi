@@ -508,8 +508,8 @@ void patchMemo(Map<String, Object> data) {
   }
   if (!md.contains('préfixe R2 `RAJAZ/`')) {
     md = md.replaceFirst(
-      'Audio : 706 pistes (590 sur R2 et 116 en direct depuis Xassaid)',
-      'Audio : 706 pistes (590 sur R2 et 116 en direct depuis Xassaid), plus $tracks MP3 Rajaz',
+      'Audio : 974 pistes (590 générales, 116 Serigne Abdou Rahmane et 268 Serigne Sam Mbaye)',
+      'Audio : 974 pistes (590 générales, 116 Serigne Abdou Rahmane et 268 Serigne Sam Mbaye), plus $tracks MP3 Rajaz',
     );
   }
   write('DEMARRAGE.md', md);

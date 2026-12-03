@@ -5,7 +5,7 @@
 //
 //   dart run tools/update_ticker.dart
 //
-// Le script remplace le texte dans les 36 pages, les générateurs et le miroir
+// Le script remplace le texte dans les 38 pages, les générateurs et le miroir
 // `store/site/` de l’application, puis fait passer le cache à la version
 // suivante. Les données de la bande restent statiques pour les visiteurs. GoatCounter est le seul service externe appelé pour les visites agrégées.
 
@@ -31,8 +31,8 @@ const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
 
 const chiffresInfo = '236 conférences en ligne · '
     '<a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · '
-    '<a class="ticker-link" href="audio.html">590 pistes générales · 116 audios de Serigne Abdou Rahmane</a> '
-    '· 40 intervenants · 1469 entrées dans la recherche locale, '
+    '<a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> '
+    '· 40 intervenants · 1470 entrées dans la recherche locale, '
     'lecture en ligne, aucun téléchargement';
 
 const khassidaInfo = '<a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a>';

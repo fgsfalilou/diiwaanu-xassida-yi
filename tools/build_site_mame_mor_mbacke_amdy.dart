@@ -488,7 +488,7 @@ void patchIntervenantsCards() {
     var html = read(path);
     html = html.replaceAll(
       'Six séries déjà publiées, de 8 à 130 conférences.',
-      'Sept séries de conférences, plus la page audio dédiée de Serigne Abdou Rahmane Mbacké.',
+      'Sept séries de conférences et deux pages audio dédiées à Serigne Abdou Rahmane Mbacké et Serigne Sam Mbaye.',
     );
     if (!html.contains('aria-label="Voir les 16 conférences de $speaker"')) {
       html = html.replaceAll(
@@ -502,6 +502,13 @@ void patchIntervenantsCards() {
         '<a href="$newPage" aria-label="Voir les 16 conférences de $speaker">$speaker · 16</a>',
         '<a href="$newPage" aria-label="Voir les 16 conférences de $speaker">$speaker · 16</a>\n'
         '        <a href="serigne-abdou-rahmane-mbacke.html" aria-label="Voir les 116 audios de Serigne Abdou Rahmane Mbacké">Serigne Abdou Rahmane Mbacké · 116 audios</a>',
+      );
+    }
+    if (!html.contains('href="serigne-sam-mbaye.html"')) {
+      html = html.replaceFirst(
+        '<a href="serigne-abdou-rahmane-mbacke.html" aria-label="Voir les 116 audios de Serigne Abdou Rahmane Mbacké">Serigne Abdou Rahmane Mbacké · 116 audios</a>',
+        '<a href="serigne-abdou-rahmane-mbacke.html" aria-label="Voir les 116 audios de Serigne Abdou Rahmane Mbacké">Serigne Abdou Rahmane Mbacké · 116 audios</a>\n'
+        '        <a href="serigne-sam-mbaye.html" aria-label="Voir les 268 audios de Serigne Sam Mbaye">Serigne Sam Mbaye · 268 audios</a>',
       );
     }
     write(path, html);
