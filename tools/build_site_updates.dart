@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio86';
+const String version = 'biblio87';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -938,7 +938,7 @@ void generateSearchIndex() {
         'title': title,
         'text': compact('$lang $arabic khassaïde PDF'),
         'url': url,
-        'external': true,
+        'external': url.startsWith('http'),
       });
       books++;
     }

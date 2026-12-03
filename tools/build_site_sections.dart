@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio86';
+const String version = 'biblio87';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -317,7 +317,7 @@ const String livres = '''
       <div class="section-head">
         <span class="kicker">Livres et PDF</span>
         <h2>La bibliothèque des khassaïdes</h2>
-        <p>760 khassaïdes répartis en quatre langues, avec recherche, index A → Z et lien direct vers chaque PDF. Aucune création de compte, aucune publicité : les listes sont ouvertes à tous.</p>
+        <p>761 khassaïdes répartis en quatre langues, avec recherche, index A → Z et lien direct vers chaque PDF. Aucune création de compte, aucune publicité : les listes sont ouvertes à tous.</p>
       </div>
       <div class="lang-hub">
         <article class="lang-card"><h2>Arabe</h2><p class="lang-count">671 khassaïdes classés par ordre alphabétique</p><a class="btn btn-gold" href="bibliotheque-arabe.html">Ouvrir la liste →</a></article>
@@ -529,10 +529,10 @@ void main() {
   writePage(
     file: 'livres.html',
     title: 'Livres et PDF de khassaïdes — Diiwaanu Xassida Yi',
-    description: '760 khassaïdes en arabe, français, wolof et anglais : recherche, index A → Z et PDF en accès direct, sans compte ni publicité.',
+    description: '761 khassaïdes en arabe, français, wolof et anglais : recherche, index A → Z et PDF en accès direct, sans compte ni publicité.',
     eyebrow: 'Livres',
     heading: 'Les livres de la bibliothèque',
-    lead: 'Quatre langues, 760 khassaïdes, une recherche simple et des PDF accessibles directement depuis le site.',
+    lead: 'Quatre langues, 761 khassaïdes, une recherche simple et des PDF accessibles directement depuis le site.',
     body: livres,
   );
   writePage(
@@ -608,7 +608,7 @@ void main() {
       if (start != -1 && end != -1) {
         const cards = '''
         <article class="card"><div class="mark" aria-hidden="true">01</div><h3>La Voie Mouride</h3><p>Serigne Touba, Touba, Khalifes et fondements, à travers les textes de XAM YOONWI.</p><p><a class="btn btn-gold-outline" href="voie-mouride.html">Découvrir la voie →</a></p></article>
-        <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Livres</h3><p>760 khassaïdes en quatre langues, avec recherche, index A → Z et PDF en accès direct.</p><p><a class="btn btn-gold-outline" href="livres.html">Ouvrir les livres →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Livres</h3><p>761 khassaïdes en quatre langues, avec recherche, index A → Z et PDF en accès direct.</p><p><a class="btn btn-gold-outline" href="livres.html">Ouvrir les livres →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">03</div><h3>Enseignements</h3><p>Nafilas, nafila du jour, 99 Noms, dhikr et chapitres de XAM YOONWI.</p><p><a class="btn btn-gold-outline" href="enseignements.html">Lire les enseignements →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">04</div><h3>Fondements</h3><p>Cinq prières, intention, purification, calendrier et Qibla sans GPS.</p><p><a class="btn btn-gold-outline" href="voie-mouride.html#fondements">Voir les fondements →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">05</div><h3>La Lumière de Touba</h3><p>La vie de Serigne Touba en trente chapitres, avec portraits et repères du Grand Magal.</p><p><a class="btn btn-gold-outline" href="voie-mouride.html#lumiere">Découvrir Touba →</a></p></article>
