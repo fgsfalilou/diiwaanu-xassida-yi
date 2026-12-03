@@ -3261,3 +3261,22 @@ body.ticker-hidden .ticker { display: none; }
 #fonctionnalites {
   background: var(--paper);
 }
+@media (max-width: 719px) {
+  .page-accueil .hero { padding: 10px 0 30px; }
+  .page-accueil .hero-grid { gap: 12px; }
+  .page-accueil .portrait-frame { width: clamp(148px, 38vw, 200px); }
+  .page-accueil .portrait-caption {
+    margin-top: 4px;
+    font-size: .86rem;
+    text-align: center;
+  }
+  .page-accueil .hero .eyebrow {
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    font-size: .9rem;
+  }
+  .page-accueil .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  .page-accueil .hero .lead { margin: 8px 0 6px; font-size: 1rem; }
+  .page-accueil .hero .nonprofit { margin-bottom: 12px; font-size: .95rem; }
+  .page-accueil .hero-actions { gap: 8px; margin-top: 12px; }
+}

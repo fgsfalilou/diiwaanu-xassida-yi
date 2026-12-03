@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio94';
+const String version = 'biblio95';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
