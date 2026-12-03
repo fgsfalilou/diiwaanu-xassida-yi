@@ -2976,11 +2976,16 @@ footer a { color: var(--gold-light); }
 .ticker-icon-play { display: none; }
 .ticker-toggle:checked ~ .ticker-button .ticker-icon-pause { display: none; }
 .ticker-toggle:checked ~ .ticker-button .ticker-icon-play { display: inline; }
-.ticker-window { flex: 1 1 auto; overflow: hidden; }
+.ticker-window {
+  flex: 1 1 auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 60s linear infinite;
+  animation: ticker-scroll 84s linear infinite;
 }
 .ticker-group {
   flex: 0 0 auto;
