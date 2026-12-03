@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio91';
+const String version = 'biblio92';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -190,7 +190,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 enregistrements audio</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 pistes audio · recherche par interprète · filtres par événement</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>      <div class="ticker-group" aria-hidden="true">
@@ -202,7 +202,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 enregistrements audio</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 pistes audio · recherche par interprète · filtres par événement</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>

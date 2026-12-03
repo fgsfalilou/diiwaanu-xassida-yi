@@ -508,8 +508,8 @@ void patchMemo(Map<String, Object> data) {
   }
   if (!md.contains('préfixe R2 `RAJAZ/`')) {
     md = md.replaceFirst(
-      'Audio : 23 MP3',
-      'Audio : 23 MP3 de khassaïdes collectives et $tracks MP3 Rajaz',
+      'Audio : 590 MP3',
+      'Audio : 590 MP3 de khassaïdes collectives et $tracks MP3 Rajaz',
     );
   }
   write('DEMARRAGE.md', md);
