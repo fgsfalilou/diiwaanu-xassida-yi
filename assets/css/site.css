@@ -133,7 +133,7 @@ h1, h2, h3, h4, .serif {
 .page-accueil .site-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.20), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .62), rgba(5, 10, 28, .88)),
+    linear-gradient(180deg, rgba(5, 10, 28, .67), rgba(5, 10, 28, .91)),
     url("../home_background.jpg"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
 }
