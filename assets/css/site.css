@@ -3305,3 +3305,10 @@ body.ticker-hidden .ticker { display: none; }
 .site-visitor-counter[hidden] { display: none; }
 .site-visitor-counter strong { color: #FFF7E2; font-variant-numeric: tabular-nums; }
 .site-visitor-credit { color: var(--muted); font-size: .82rem; }
+/* ---------- Portrait en tête de la page de Serigne Abdou Rahmane ---------- */
+.conf-abdou-rahmane .conf-hero .conf-portrait-top { margin: 0 auto 16px; }
+.conf-abdou-rahmane .conf-intro { grid-template-columns: 1fr; }
+.conf-abdou-rahmane .conf-header,
+.conf-abdou-rahmane .conf-stage {
+  background-image: linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .86));
+}
