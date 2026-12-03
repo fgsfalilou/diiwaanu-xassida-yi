@@ -5,7 +5,7 @@
 //
 //   dart run tools/update_ticker.dart
 //
-// Le script remplace le texte dans les 31 pages, les générateurs et le miroir
+// Le script remplace le texte dans les 36 pages, les générateurs et le miroir
 // `store/site/` de l’application, puis fait passer le cache à la version
 // suivante. Le site reste statique : aucun appel réseau pour les visiteurs.
 

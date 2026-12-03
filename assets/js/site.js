@@ -368,6 +368,7 @@
       : '';
     const showTrack = isConference ? initTrackDetails(player) : null;
     const titleOf = (row) => row.dataset.title || 'cet enregistrement';
+    const artistOf = (row) => row.dataset.artist || '';
     const normalise = (value) => String(value || '')
       .toLocaleLowerCase('fr')
       .normalize('NFD')
@@ -441,7 +442,7 @@
       const query = normalise(search ? search.value : '');
       let matches = 0;
       rows.forEach((row) => {
-        const match = !query || normalise(titleOf(row)).includes(query);
+        const match = !query || normalise(titleOf(row) + ' ' + artistOf(row)).includes(query);
         row.hidden = !match;
         if (match) matches++;
       });

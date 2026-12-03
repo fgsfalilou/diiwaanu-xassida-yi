@@ -1918,6 +1918,7 @@ footer a { color: var(--gold-light); }
   overflow-wrap: anywhere;
 }
 .playlist-num { margin-right: 8px; color: var(--gold-light); font-size: 1rem; font-weight: 800; }
+.playlist-artist { margin: 0 0 3px; color: var(--gold-light); font-size: .92rem; overflow-wrap: anywhere; }
 .playlist-duration { margin: 0; color: #E7F0E6; font-size: 1rem; }
 .audio-status { min-height: 1.5em; margin: 10px 0 0; color: var(--gold-light); font-size: 1rem; }
 .player-track:not([hidden]) {

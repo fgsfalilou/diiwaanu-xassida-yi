@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio89';
+const String version = 'biblio90';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -568,6 +568,7 @@ const String cssInsert = r'''
   overflow-wrap: anywhere;
 }
 .playlist-num { margin-right: 8px; color: var(--gold-light); font-size: 1rem; font-weight: 800; }
+.playlist-artist { margin: 0 0 3px; color: var(--gold-light); font-size: .92rem; overflow-wrap: anywhere; }
 .playlist-duration { margin: 0; color: #E7F0E6; font-size: 1rem; }
 .audio-status { min-height: 1.5em; margin: 10px 0 0; color: var(--gold-light); font-size: 1rem; }
 .audio-note { margin-top: 18px; }
@@ -654,6 +655,7 @@ const String jsInsert = r'''
     if (!rows.length) return;
     let current = -1;
     const titleOf = (row) => row.dataset.title || 'cet enregistrement';
+    const artistOf = (row) => row.dataset.artist || '';
     const normalise = (value) => String(value || '')
       .toLocaleLowerCase('fr')
       .normalize('NFD')
@@ -705,7 +707,7 @@ const String jsInsert = r'''
       const query = normalise(search ? search.value : '');
       let matches = 0;
       rows.forEach((row) => {
-        const match = !query || normalise(titleOf(row)).includes(query);
+        const match = !query || normalise(titleOf(row) + ' ' + artistOf(row)).includes(query);
         row.hidden = !match;
         if (match) matches++;
       });
@@ -850,14 +852,17 @@ void generateAudioPage() {
   for (var i = 0; i < tracks.length; i++) {
     final track = tracks[i] as Map<String, dynamic>;
     final title = (track['title'] ?? track['file'] ?? 'Enregistrement ${i + 1}').toString();
+    final artist = (track['artist'] ?? '').toString().trim();
+    final artistLine = artist.isEmpty ? '' : '<p class="playlist-artist">Interprète : ${h(artist)}</p>';
     final url = (track['url'] ?? '').toString();
     final seconds = track['duration'] is int ? track['duration'] as int : 0;
     final duration = formatDuration(seconds);
     rows.writeln('''        <li class="playlist-row" id="piste-${i + 1}"
-            data-title="${h(title)}" data-src="${h(url)}" data-duration="${h(duration)}">
+            data-title="${h(title)}" data-artist="${h(artist)}" data-src="${h(url)}" data-duration="${h(duration)}">
           <button class="playlist-play" type="button" aria-label="Lire : ${h(title)}"><span aria-hidden="true">▶</span></button>
           <div class="playlist-copy">
             <h3><span class="playlist-num" aria-hidden="true">${(i + 1).toString().padLeft(2, '0')}</span>${h(title)}</h3>
+            ${artistLine}
             <p class="playlist-duration">Durée : ${h(duration)}</p>
           </div>
         </li>''');
@@ -880,8 +885,8 @@ void generateAudioPage() {
         <p class="audio-status" id="audio-status" role="status" aria-live="polite">Choisissez une piste pour commencer l’écoute.</p>
       </div>
       <div class="search-wrap audio-search-wrap">
-        <label class="sr-only" for="audio-search">Rechercher un enregistrement audio</label>
-        <input id="audio-search" type="search" placeholder="Rechercher une piste…" autocomplete="off">
+        <label class="sr-only" for="audio-search">Rechercher par titre ou interprète</label>
+        <input id="audio-search" type="search" placeholder="Titre ou interprète…" autocomplete="off">
       </div>
       <p class="result-count" id="audio-count" role="status" aria-live="polite"></p>
       <ol class="playlist" id="playlist" aria-label="Playlist des khassaïdes">
@@ -934,7 +939,7 @@ void generateSearchIndex() {
     entries.add(<String, dynamic>{
       'kind': 'Page',
       'title': title.isEmpty ? name : title,
-      'text': text,
+      'text': compact(description.toString()),
       'url': name,
       'external': false,
     });
@@ -976,16 +981,19 @@ void generateSearchIndex() {
   for (var i = 0; i < manifest.length; i++) {
     final track = manifest[i] as Map<String, dynamic>;
     final title = (track['title'] ?? track['file'] ?? 'Enregistrement ${i + 1}').toString();
+    final artist = (track['artist'] ?? '').toString().trim();
     final seconds = track['duration'] is int ? track['duration'] as int : 0;
+    final description = StringBuffer('Enregistrement audio des khassaïdes.');
+    if (artist.isNotEmpty) description.write(' Interprète : $artist.');
+    description.write(' Durée : ${formatDuration(seconds)}.');
     entries.add(<String, dynamic>{
       'kind': 'Audio',
       'title': title,
-      'text': compact('Enregistrement audio des khassaïdes. Durée : ${formatDuration(seconds)}.'),
+      'text': compact(description.toString()),
       'url': 'audio.html#piste-${i + 1}',
       'external': false,
     });
   }
-
   final output = 'window.DIIWAANU_SEARCH_INDEX = ${json.encode(entries)};\n';
   File('$siteDir/assets/js/search-data.js').writeAsStringSync(output, flush: true);
   stdout.writeln('Index de recherche : ${entries.length} entrées (dont $books livres et ${manifest.length} audio).');
