@@ -1918,7 +1918,11 @@ footer a { color: var(--gold-light); }
   overflow-wrap: anywhere;
 }
 .playlist-num { margin-right: 8px; color: var(--gold-light); font-size: 1rem; font-weight: 800; }
+.audio-filter { display: grid; gap: 6px; margin-top: 14px; }
+.audio-filter label { color: var(--gold-light); font-weight: 700; }
+.audio-filter select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--gold); border-radius: 12px; background: #092D1D; color: #FFF7E2; font: inherit; }
 .playlist-artist { margin: 0 0 3px; color: var(--gold-light); font-size: .92rem; overflow-wrap: anywhere; }
+.playlist-tags { margin: 0 0 3px; color: #D9E7D8; font-size: .9rem; }
 .playlist-duration { margin: 0; color: #E7F0E6; font-size: 1rem; }
 .audio-status { min-height: 1.5em; margin: 10px 0 0; color: var(--gold-light); font-size: 1rem; }
 .player-track:not([hidden]) {

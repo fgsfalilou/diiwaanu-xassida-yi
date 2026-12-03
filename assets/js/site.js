@@ -356,6 +356,7 @@
     const list = $('#playlist');
     const status = $('#audio-status');
     const search = $('#audio-search');
+    const eventFilter = $('#audio-event-filter');
     const count = $('#audio-count');
     if (!player || !list) return;
     const rows = $$('.playlist-row', list);
@@ -440,23 +441,23 @@
     };
     const filterRows = () => {
       const query = normalise(search ? search.value : '');
+      const selected = eventFilter ? eventFilter.value : '';
       let matches = 0;
       rows.forEach((row) => {
-        const match = !query || normalise(titleOf(row) + ' ' + artistOf(row)).includes(query);
-        row.hidden = !match;
-        if (match) matches++;
+        const categories = (row.dataset.categories || '').split(/\s+/).filter(Boolean);
+        const matchesText = !query || normalise(titleOf(row) + ' ' + artistOf(row)).includes(query);
+        const matchesEvent = !selected || (selected === 'autres' ? categories.length === 0 : categories.includes(selected));
+        row.hidden = !(matchesText && matchesEvent);
+        if (!row.hidden) matches++;
       });
       if (count) {
-        count.textContent = query
-          ? matches + ' résultat' + (matches === 1 ? '' : 's') + ' sur ' + rows.length + '.'
-          : rows.length + ' enregistrements audio disponibles.';
+        count.textContent = matches + (matches === 1 ? ' résultat' : ' résultats') + ' sur ' + rows.length + '.';
       }
       if (current >= 0 && rows[current].hidden) {
         current = -1;
         player.pause();
         player.removeAttribute('src');
         player.load();
-        if (showTrack) showTrack(null);
         announce('Choisissez une piste pour commencer l’écoute.');
       }
       reflect();
@@ -489,6 +490,7 @@
       search.addEventListener('input', filterRows);
       search.addEventListener('search', filterRows);
     }
+    if (eventFilter) eventFilter.addEventListener('change', filterRows);
     filterRows();
   }
   /* ---------- Recherche globale : index local, aucun envoi ---------- */

@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio90';
+const String version = 'biblio91';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -568,7 +568,11 @@ const String cssInsert = r'''
   overflow-wrap: anywhere;
 }
 .playlist-num { margin-right: 8px; color: var(--gold-light); font-size: 1rem; font-weight: 800; }
+.audio-filter { display: grid; gap: 6px; margin-top: 14px; }
+.audio-filter label { color: var(--gold-light); font-weight: 700; }
+.audio-filter select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--gold); border-radius: 12px; background: #092D1D; color: #FFF7E2; font: inherit; }
 .playlist-artist { margin: 0 0 3px; color: var(--gold-light); font-size: .92rem; overflow-wrap: anywhere; }
+.playlist-tags { margin: 0 0 3px; color: #D9E7D8; font-size: .9rem; }
 .playlist-duration { margin: 0; color: #E7F0E6; font-size: 1rem; }
 .audio-status { min-height: 1.5em; margin: 10px 0 0; color: var(--gold-light); font-size: 1rem; }
 .audio-note { margin-top: 18px; }
@@ -649,6 +653,7 @@ const String jsInsert = r'''
     const list = $('#playlist');
     const status = $('#audio-status');
     const search = $('#audio-search');
+    const eventFilter = $('#audio-event-filter');
     const count = $('#audio-count');
     if (!player || !list) return;
     const rows = $$('.playlist-row', list);
@@ -705,18 +710,18 @@ const String jsInsert = r'''
     };
     const filterRows = () => {
       const query = normalise(search ? search.value : '');
+      const selected = eventFilter ? eventFilter.value : '';
       let matches = 0;
       rows.forEach((row) => {
-        const match = !query || normalise(titleOf(row) + ' ' + artistOf(row)).includes(query);
-        row.hidden = !match;
-        if (match) matches++;
+        const categories = (row.dataset.categories || '').split(/\s+/).filter(Boolean);
+        const matchesText = !query || normalise(titleOf(row) + ' ' + artistOf(row)).includes(query);
+        const matchesEvent = !selected || (selected === 'autres' ? categories.length === 0 : categories.includes(selected));
+        row.hidden = !(matchesText && matchesEvent);
+        if (!row.hidden) matches++;
       });
-      if (count) count.textContent = query ? matches + ' résultat' + (matches === 1 ? '' : 's') + ' sur ' + rows.length + '.' : rows.length + ' enregistrements audio disponibles.';
+      if (count) count.textContent = matches + (matches === 1 ? ' résultat' : ' résultats') + ' sur ' + rows.length + '.';
       if (current >= 0 && rows[current].hidden) {
-        current = -1;
-        player.pause();
-        player.removeAttribute('src');
-        player.load();
+        current = -1; player.pause(); player.removeAttribute('src'); player.load();
         announce('Choisissez une piste pour commencer l’écoute.');
       }
       reflect();
@@ -745,6 +750,7 @@ const String jsInsert = r'''
       search.addEventListener('input', filterRows);
       search.addEventListener('search', filterRows);
     }
+    if (eventFilter) eventFilter.addEventListener('change', filterRows);
     filterRows();
   }
   /* ---------- Recherche globale : index local, aucun envoi ---------- */
@@ -854,11 +860,15 @@ void generateAudioPage() {
     final title = (track['title'] ?? track['file'] ?? 'Enregistrement ${i + 1}').toString();
     final artist = (track['artist'] ?? '').toString().trim();
     final artistLine = artist.isEmpty ? '' : '<p class="playlist-artist">Interprète : ${h(artist)}</p>';
+    final categories = (track['categories'] as List<dynamic>? ?? const <dynamic>[])
+        .map((value) => value.toString()).toList();
+    final categorySlugs = categories.map((value) => value.toLowerCase()).join(' ');
+    final eventLine = categories.isEmpty ? '' : '<p class="playlist-tags">Événements : ${categories.map(h).join(', ')}</p>';
     final url = (track['url'] ?? '').toString();
     final seconds = track['duration'] is int ? track['duration'] as int : 0;
     final duration = formatDuration(seconds);
     rows.writeln('''        <li class="playlist-row" id="piste-${i + 1}"
-            data-title="${h(title)}" data-artist="${h(artist)}" data-src="${h(url)}" data-duration="${h(duration)}">
+            data-title="${h(title)}" data-artist="${h(artist)}" data-categories="${h(categorySlugs)}" data-src="${h(url)}" data-duration="${h(duration)}">
           <button class="playlist-play" type="button" aria-label="Lire : ${h(title)}"><span aria-hidden="true">▶</span></button>
           <div class="playlist-copy">
             <h3><span class="playlist-num" aria-hidden="true">${(i + 1).toString().padLeft(2, '0')}</span>${h(title)}</h3>
@@ -888,7 +898,7 @@ void generateAudioPage() {
         <label class="sr-only" for="audio-search">Rechercher par titre ou interprète</label>
         <input id="audio-search" type="search" placeholder="Titre ou interprète…" autocomplete="off">
       </div>
-      <p class="result-count" id="audio-count" role="status" aria-live="polite"></p>
+      <div class="audio-filter">\n        <label for="audio-event-filter">Filtrer par événement</label>\n        <select id="audio-event-filter">\n          <option value="">Tous les événements</option>\n          <option value="autres">Autres titres</option>\n          <option value="magal">Magal</option>\n          <option value="ramadan">Ramadan</option>\n          <option value="gamou">Gamou</option>\n          <option value="ziar">Ziar</option>\n          <option value="thiant">Thiant</option>\n          <option value="porokhane">Porokhane</option>\n        </select>\n      </div>\n      <p class="result-count" id="audio-count" role="status" aria-live="polite"></p>
       <ol class="playlist" id="playlist" aria-label="Playlist des khassaïdes">
 ${rows.toString()}
       </ol>
@@ -985,6 +995,7 @@ void generateSearchIndex() {
     final seconds = track['duration'] is int ? track['duration'] as int : 0;
     final description = StringBuffer('Enregistrement audio des khassaïdes.');
     if (artist.isNotEmpty) description.write(' Interprète : $artist.');
+    if (categories.isNotEmpty) description.write(' Événements : ${categories.join(', ')}.');
     description.write(' Durée : ${formatDuration(seconds)}.');
     entries.add(<String, dynamic>{
       'kind': 'Audio',
