@@ -355,6 +355,8 @@
     const player = $('#audio-player');
     const list = $('#playlist');
     const status = $('#audio-status');
+    const search = $('#audio-search');
+    const count = $('#audio-count');
     if (!player || !list) return;
     const rows = $$('.playlist-row', list);
     if (!rows.length) return;
@@ -365,9 +367,16 @@
       ? (list.getAttribute('aria-label') || '').replace(/^Playlist des conférences de /, '')
       : '';
     const showTrack = isConference ? initTrackDetails(player) : null;
-
     const titleOf = (row) => row.dataset.title || 'cet enregistrement';
-
+    const normalise = (value) => String(value || '')
+      .toLocaleLowerCase('fr')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .replace(/ـ/g, '')
+      .trim();
+    const visibleIndices = () => rows
+      .map((row, index) => row.hidden ? -1 : index)
+      .filter((index) => index >= 0);
     const reflect = () => {
       rows.forEach((row, index) => {
         const playing = index === current && !player.paused;
@@ -379,13 +388,11 @@
         }
       });
     };
-
     const announce = (message) => {
       if (status) status.textContent = message;
     };
-
     const setTrack = (index, play) => {
-      if (index < 0 || index >= rows.length) return;
+      if (index < 0 || index >= rows.length || rows[index].hidden) return;
       current = index;
       player.src = rows[index].dataset.src;
       player.load();
@@ -400,14 +407,13 @@
         const pending = player.play();
         if (pending && pending.catch) {
           pending.catch((error) => {
-            if (current === index && error.name !== 'AbortError') {
+            if (current === index && error.name !== 'AbortError' && !player.error) {
               announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.');
             }
           });
         }
       }
     };
-
     const toggle = (index) => {
       if (index !== current) {
         setTrack(index, true);
@@ -416,39 +422,74 @@
       if (player.paused) {
         const pending = player.play();
         if (pending && pending.catch) pending.catch((error) => {
-          if (current === index && error.name !== 'AbortError') announce('Lecture indisponible.');
+          if (current === index && error.name !== 'AbortError' && !player.error) announce('Lecture indisponible.');
         });
       } else {
         player.pause();
       }
     };
-
+    const step = (offset) => {
+      const visible = visibleIndices();
+      if (!visible.length) return;
+      const position = visible.indexOf(current);
+      const next = position < 0
+        ? (offset > 0 ? 0 : visible.length - 1)
+        : (position + offset + visible.length) % visible.length;
+      setTrack(visible[next], true);
+    };
+    const filterRows = () => {
+      const query = normalise(search ? search.value : '');
+      let matches = 0;
+      rows.forEach((row) => {
+        const match = !query || normalise(titleOf(row)).includes(query);
+        row.hidden = !match;
+        if (match) matches++;
+      });
+      if (count) {
+        count.textContent = query
+          ? matches + ' résultat' + (matches === 1 ? '' : 's') + ' sur ' + rows.length + '.'
+          : rows.length + ' enregistrements audio disponibles.';
+      }
+      if (current >= 0 && rows[current].hidden) {
+        current = -1;
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+        if (showTrack) showTrack(null);
+        announce('Choisissez une piste pour commencer l’écoute.');
+      }
+      reflect();
+    };
     rows.forEach((row, index) => {
       const button = $('.playlist-play', row);
       if (button) button.addEventListener('click', () => toggle(index));
     });
-
     const previous = $('[data-audio-prev]');
     const next = $('[data-audio-next]');
-    if (previous) previous.addEventListener('click', () => {
-      setTrack(current <= 0 ? rows.length - 1 : current - 1, true);
-    });
-    if (next) next.addEventListener('click', () => {
-      setTrack(current >= rows.length - 1 ? 0 : current + 1, true);
-    });
-
+    if (previous) previous.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
     player.addEventListener('play', reflect);
     player.addEventListener('pause', reflect);
+    player.addEventListener('error', () => {
+      if (current < 0 || !player.error || player.error.code === 1) return;
+      announce('Impossible de charger cette piste. Vérifiez votre connexion ou essayez une autre piste.');
+    });
     player.addEventListener('ended', () => {
-      if (current < rows.length - 1) {
-        setTrack(current + 1, true);
+      const visible = visibleIndices();
+      const position = visible.indexOf(current);
+      if (position >= 0 && position < visible.length - 1) {
+        setTrack(visible[position + 1], true);
       } else {
         announce('Fin de la playlist.');
         reflect();
       }
     });
+    if (search) {
+      search.addEventListener('input', filterRows);
+      search.addEventListener('search', filterRows);
+    }
+    filterRows();
   }
-
   /* ---------- Recherche globale : index local, aucun envoi ---------- */
   function initGlobalSearch() {
     const input = $('#global-search');

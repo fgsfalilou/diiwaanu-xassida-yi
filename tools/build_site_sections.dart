@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio87';
+const String version = 'biblio89';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -193,7 +193,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 898 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 enregistrements audio</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>      <div class="ticker-group" aria-hidden="true">
@@ -205,7 +205,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 898 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 enregistrements audio</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>
@@ -416,8 +416,8 @@ const String guides = '''
       </div>
       <div class="card-grid">
         <article class="card"><div class="mark" aria-hidden="true">01</div><h3>Choisir une ville pour les prières</h3><p>Dans l’application, ouvrez « Prières » et choisissez la ville dans la liste. Les horaires sont calculés sur le téléphone, sans GPS et sans connexion.</p></article>
-        <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Lire un khassaïde</h3><p>Choisissez une langue dans « Livres », utilisez la recherche ou une lettre de l’index, puis ouvrez le PDF. Sur téléphone, les boutons de l’index défilent horizontalement.</p><p><a class="btn btn-gold" href="livres.html">Ouvrir les livres →</a></p></article>
-        <article class="card"><div class="mark" aria-hidden="true">03</div><h3>Écouter un enregistrement</h3><p>Ouvrez « Audio » sur le site et lancez un khassaïde. L’écoute se fait en ligne ; aucun MP3 n’est enregistré sur l’appareil.</p><p><a class="btn btn-gold" href="audio.html">Ouvrir l’audio →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">02</div><h3>Lire une khassaïde</h3><p>Choisissez une langue dans « Livres », utilisez la recherche ou une lettre de l’index, puis ouvrez le PDF. Sur téléphone, les boutons de l’index défilent horizontalement.</p><p><a class="btn btn-gold" href="livres.html">Ouvrir les livres →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">03</div><h3>Écouter un enregistrement</h3><p>Ouvrez « Audio » sur le site et lancez une khassaïde. L’écoute se fait en ligne ; aucun MP3 n’est enregistré sur l’appareil.</p><p><a class="btn btn-gold" href="audio.html">Ouvrir l’audio →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">04</div><h3>Garder ses PDF hors ligne</h3><p>Dans l’application, « Mes PDF » regroupe les fichiers téléchargés volontairement. Leur lecture ne nécessite pas de réseau et aucun historique n’est envoyé.</p><p><a class="btn btn-gold" href="rubriques.html#mes-pdf">Lire l’aperçu →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">05</div><h3>Comprendre le widget</h3><p>Le widget affiche les cinq prières et la prochaine sur le fond de la Grande Mosquée de Touba. Lecture, pause, arrêt, précédent et suivant restent accessibles, y compris avec les touches du casque ou Bluetooth.</p></article>
         <article class="card"><div class="mark" aria-hidden="true">06</div><h3>Confidentialité</h3><p>Site et application ne contiennent ni publicité, ni analytics, ni télémétrie. Les préférences restent sur l’appareil. La politique de confidentialité est publique.</p><p><a class="btn btn-gold" href="https://fgsfalilou.github.io/khassida-privacy/" target="_blank" rel="noopener">Lire la politique →</a></p></article>
@@ -556,7 +556,7 @@ void main() {
   writePage(
     file: 'guides.html',
     title: 'Guides pratiques — Diiwaanu Xassida Yi',
-    description: 'Guides pour choisir une ville, lire un PDF, écouter un khassaïde, utiliser le widget des prières et protéger sa vie privée.',
+    description: 'Guides pour choisir une ville, lire un PDF, écouter une khassaïde, utiliser le widget des prières et protéger sa vie privée.',
     eyebrow: 'Guides',
     heading: 'Les guides pratiques',
     lead: 'Étapes courtes et vérifiées pour utiliser le site et l’application Android, sans compte ni position.',

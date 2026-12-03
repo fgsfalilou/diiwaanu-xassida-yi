@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio87';
+const String version = 'biblio89';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -190,7 +190,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 898 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 enregistrements audio</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>      <div class="ticker-group" aria-hidden="true">
@@ -202,7 +202,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">23 enregistrements audio</a> · 40 intervenants · 898 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
+        <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">590 enregistrements audio</a> · 40 intervenants · 1468 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-khassida">Khassida du jour : voir l’accueil</span>
       </div>
@@ -642,35 +642,37 @@ const String cssInsert = r'''
 const String jsInsert = r'''
 
   /* ---------- Playlist audio : lecture en ligne, aucun téléchargement ---------- */
+
   function initAudioPlaylist() {
     const player = $('#audio-player');
     const list = $('#playlist');
     const status = $('#audio-status');
+    const search = $('#audio-search');
+    const count = $('#audio-count');
     if (!player || !list) return;
     const rows = $$('.playlist-row', list);
     if (!rows.length) return;
     let current = -1;
-
     const titleOf = (row) => row.dataset.title || 'cet enregistrement';
-
-    const reflect = () => {
-      rows.forEach((row, index) => {
-        const playing = index === current && !player.paused;
-        row.classList.toggle('is-current', index === current);
-        const button = $('.playlist-play', row);
-        if (button) {
-          button.textContent = playing ? '❚❚' : '▶';
-          button.setAttribute('aria-label', (playing ? 'Mettre en pause : ' : 'Lire : ') + titleOf(row));
-        }
-      });
-    };
-
-    const announce = (message) => {
-      if (status) status.textContent = message;
-    };
-
+    const normalise = (value) => String(value || '')
+      .toLocaleLowerCase('fr')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .replace(/ـ/g, '')
+      .trim();
+    const visibleIndices = () => rows.map((row, index) => row.hidden ? -1 : index).filter((index) => index >= 0);
+    const reflect = () => rows.forEach((row, index) => {
+      const playing = index === current && !player.paused;
+      row.classList.toggle('is-current', index === current);
+      const button = $('.playlist-play', row);
+      if (button) {
+        button.textContent = playing ? '❚❚' : '▶';
+        button.setAttribute('aria-label', (playing ? 'Mettre en pause : ' : 'Lire : ') + titleOf(row));
+      }
+    });
+    const announce = (message) => { if (status) status.textContent = message; };
     const setTrack = (index, play) => {
-      if (index < 0 || index >= rows.length) return;
+      if (index < 0 || index >= rows.length || rows[index].hidden) return;
       current = index;
       player.src = rows[index].dataset.src;
       player.load();
@@ -678,51 +680,71 @@ const String jsInsert = r'''
       reflect();
       if (play) {
         const pending = player.play();
-        if (pending && pending.catch) {
-          pending.catch(() => announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.'));
-        }
+        if (pending && pending.catch) pending.catch((error) => {
+          if (current === index && error.name !== 'AbortError' && !player.error) announce('Lecture bloquée par le navigateur : utilisez le bouton du lecteur.');
+        });
       }
     };
-
     const toggle = (index) => {
-      if (index !== current) {
-        setTrack(index, true);
-        return;
-      }
+      if (index !== current) { setTrack(index, true); return; }
       if (player.paused) {
         const pending = player.play();
-        if (pending && pending.catch) pending.catch(() => announce('Lecture indisponible.'));
-      } else {
-        player.pause();
-      }
+        if (pending && pending.catch) pending.catch((error) => {
+          if (current === index && error.name !== 'AbortError' && !player.error) announce('Lecture indisponible.');
+        });
+      } else player.pause();
     };
-
+    const step = (offset) => {
+      const visible = visibleIndices();
+      if (!visible.length) return;
+      const position = visible.indexOf(current);
+      const next = position < 0 ? (offset > 0 ? 0 : visible.length - 1) : (position + offset + visible.length) % visible.length;
+      setTrack(visible[next], true);
+    };
+    const filterRows = () => {
+      const query = normalise(search ? search.value : '');
+      let matches = 0;
+      rows.forEach((row) => {
+        const match = !query || normalise(titleOf(row)).includes(query);
+        row.hidden = !match;
+        if (match) matches++;
+      });
+      if (count) count.textContent = query ? matches + ' résultat' + (matches === 1 ? '' : 's') + ' sur ' + rows.length + '.' : rows.length + ' enregistrements audio disponibles.';
+      if (current >= 0 && rows[current].hidden) {
+        current = -1;
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+        announce('Choisissez une piste pour commencer l’écoute.');
+      }
+      reflect();
+    };
     rows.forEach((row, index) => {
       const button = $('.playlist-play', row);
       if (button) button.addEventListener('click', () => toggle(index));
     });
-
     const previous = $('[data-audio-prev]');
     const next = $('[data-audio-next]');
-    if (previous) previous.addEventListener('click', () => {
-      setTrack(current <= 0 ? rows.length - 1 : current - 1, true);
-    });
-    if (next) next.addEventListener('click', () => {
-      setTrack(current >= rows.length - 1 ? 0 : current + 1, true);
-    });
-
+    if (previous) previous.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
     player.addEventListener('play', reflect);
     player.addEventListener('pause', reflect);
-    player.addEventListener('ended', () => {
-      if (current < rows.length - 1) {
-        setTrack(current + 1, true);
-      } else {
-        announce('Fin de la playlist.');
-        reflect();
-      }
+    player.addEventListener('error', () => {
+      if (current < 0 || !player.error || player.error.code === 1) return;
+      announce('Impossible de charger cette piste. Vérifiez votre connexion ou essayez une autre piste.');
     });
+    player.addEventListener('ended', () => {
+      const visible = visibleIndices();
+      const position = visible.indexOf(current);
+      if (position >= 0 && position < visible.length - 1) setTrack(visible[position + 1], true);
+      else { announce('Fin de la playlist.'); reflect(); }
+    });
+    if (search) {
+      search.addEventListener('input', filterRows);
+      search.addEventListener('search', filterRows);
+    }
+    filterRows();
   }
-
   /* ---------- Recherche globale : index local, aucun envoi ---------- */
   function initGlobalSearch() {
     const input = $('#global-search');
@@ -855,8 +877,13 @@ void generateAudioPage() {
           <button type="button" data-audio-prev aria-label="Piste précédente">‹ Précédent</button>
           <button type="button" data-audio-next aria-label="Piste suivante">Suivant ›</button>
         </div>
-        <p class="audio-status" id="audio-status" role="status" aria-live="polite">Choissez une piste pour commencer l’écoute.</p>
+        <p class="audio-status" id="audio-status" role="status" aria-live="polite">Choisissez une piste pour commencer l’écoute.</p>
       </div>
+      <div class="search-wrap audio-search-wrap">
+        <label class="sr-only" for="audio-search">Rechercher un enregistrement audio</label>
+        <input id="audio-search" type="search" placeholder="Rechercher une piste…" autocomplete="off">
+      </div>
+      <p class="result-count" id="audio-count" role="status" aria-live="polite"></p>
       <ol class="playlist" id="playlist" aria-label="Playlist des khassaïdes">
 ${rows.toString()}
       </ol>
@@ -878,7 +905,7 @@ ${rows.toString()}
       description: 'Écoutez les khassaïdes en ligne au format MP3, directement sur le site, sans compte ni publicité ni enregistrement sur l’appareil.',
       eyebrow: 'Audio',
       heading: 'Les khassaïdes<br><span>à écouter</span>',
-      lead: 'Vingt-trois enregistrements dans une seule playlist, avec lecture en ligne, sans inscription ni suivi.',
+      lead: '${tracks.length} enregistrements dans une seule playlist, avec lecture en ligne, sans inscription ni suivi.',
       body: body,
     ),
   );
