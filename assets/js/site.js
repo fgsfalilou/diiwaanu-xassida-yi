@@ -1,10 +1,40 @@
-/* Diiwaanu Xassida Yi — JavaScript vanilla, aucune dépendance, aucun suivi. */
+/* Diiwaanu Xassida Yi — JavaScript vanilla, compteur agrégé facultatif. */
 (() => {
   'use strict';
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+  const GOATCOUNTER_SITE_CODE = 'diiwaanuxassidayi';
+
+  function initVisitorCounter() {
+    const code = GOATCOUNTER_SITE_CODE;
+    if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(code)) return;
+    if (!['www.diiwaanu-xassida-yi.com', 'diiwaanu-xassida-yi.com'].includes(location.hostname)) return;
+
+    const tracker = document.createElement('script');
+    tracker.async = true;
+    tracker.src = 'https://gc.zgo.at/count.js';
+    tracker.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    tracker.dataset.goatcounterSettings = JSON.stringify({ path: '/site-total', title: 'Visite globale', referrer: '' });
+    document.head.appendChild(tracker);
+
+    const wrapper = $('[data-visitor-counter]');
+    const output = $('[data-visitor-count]', wrapper || document);
+    if (!wrapper || !output) return;
+
+    fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error('Counter unavailable');
+        return response.json();
+      })
+      .then((data) => {
+        if (data.count == null) throw new Error('Counter unavailable');
+        output.textContent = String(data.count);
+        wrapper.hidden = false;
+      })
+      .catch(() => {});
+  }
   /* ---------- Menu hamburger ---------- */
   function initMenu() {
     const toggle = $('[data-menu-toggle]');
@@ -1108,6 +1138,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initVisitorCounter();
     initTickerLight();
     initMenu();
     initNotifyForm();

@@ -6,7 +6,7 @@ import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
-const String version = 'biblio97';
+const String version = 'biblio99';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 final HtmlEscape _esc = HtmlEscape();
@@ -250,7 +250,7 @@ $body
       <div><strong>Diiwaanu Xassida Yi</strong><br>Application Android gratuite, sans publicité — audio en ligne.</div>
 ${footerBlock()}
     </div>
-    <p class="privacy"><a href="https://fgsfalilou.github.io/khassida-privacy/">Politique de confidentialité</a> — aucune donnée personnelle collectée.</p>
+    <p class="privacy"><a href="https://fgsfalilou.github.io/khassida-privacy/">Politique de confidentialité</a> — visites du site comptées de façon agrégée via GoatCounter, sans cookie ni identifiant persistant.</p>
     <div class="line">Réalisé par Mouhamadou Falilou Seye. Les traductions et transcriptions restent la propriété de leurs auteurs respectifs ; retrait sur simple demande.</div>
   </div>
 </footer>

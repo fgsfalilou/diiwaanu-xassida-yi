@@ -5,7 +5,7 @@
 import 'dart:io';
 
 const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
-const String version = 'biblio97';
+const String version = 'biblio99';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
 class Item {
@@ -149,7 +149,7 @@ String footerHtml() => '''
       <div><strong>Diiwaanu Xassida Yi</strong><br>Application Android gratuite, sans publicité — audio en ligne.</div>
 ${footerBlock()}
     </div>
-    <p class="privacy"><a href="https://fgsfalilou.github.io/khassida-privacy/">Politique de confidentialité</a> — aucune donnée personnelle collectée.</p>
+    <p class="privacy"><a href="https://fgsfalilou.github.io/khassida-privacy/">Politique de confidentialité</a> — visites du site comptées de façon agrégée via GoatCounter, sans cookie ni identifiant persistant.</p>
     <div class="line">Réalisé par Mouhamadou Falilou Seye. Les traductions et transcriptions restent la propriété de leurs auteurs respectifs ; retrait sur simple demande.</div>
   </div>
 </footer>
@@ -420,7 +420,7 @@ const String guides = '''
         <article class="card"><div class="mark" aria-hidden="true">03</div><h3>Écouter un enregistrement</h3><p>Ouvrez « Audio » sur le site et lancez une khassaïde. L’écoute se fait en ligne ; aucun MP3 n’est enregistré sur l’appareil.</p><p><a class="btn btn-gold" href="audio.html">Ouvrir l’audio →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">04</div><h3>Garder ses PDF hors ligne</h3><p>Dans l’application, « Mes PDF » regroupe les fichiers téléchargés volontairement. Leur lecture ne nécessite pas de réseau et aucun historique n’est envoyé.</p><p><a class="btn btn-gold" href="rubriques.html#mes-pdf">Lire l’aperçu →</a></p></article>
         <article class="card"><div class="mark" aria-hidden="true">05</div><h3>Comprendre le widget</h3><p>Le widget affiche les cinq prières et la prochaine sur le fond de la Grande Mosquée de Touba. Lecture, pause, arrêt, précédent et suivant restent accessibles, y compris avec les touches du casque ou Bluetooth.</p></article>
-        <article class="card"><div class="mark" aria-hidden="true">06</div><h3>Confidentialité</h3><p>Site et application ne contiennent ni publicité, ni analytics, ni télémétrie. Les préférences restent sur l’appareil. La politique de confidentialité est publique.</p><p><a class="btn btn-gold" href="https://fgsfalilou.github.io/khassida-privacy/" target="_blank" rel="noopener">Lire la politique →</a></p></article>
+        <article class="card"><div class="mark" aria-hidden="true">06</div><h3>Confidentialité</h3><p>Le site compte les visites de façon agrégée avec GoatCounter, sans cookie ni identifiant persistant. Côté application, aucune publicité, analytics ou télémétrie. Les préférences restent enregistrées sur le téléphone. La politique de confidentialité est publique.</p><p><a class="btn btn-gold" href="https://fgsfalilou.github.io/khassida-privacy/" target="_blank" rel="noopener">Lire la politique →</a></p></article>
       </div>
     </section>
 
@@ -476,7 +476,7 @@ const String contact = '''
         </div>
         <div class="panel">
           <h3>Confidentialité</h3>
-          <p>Aucune donnée personnelle n’est collectée par le site ou l’application. Les formulaires ouvrent uniquement votre messagerie.</p>
+          <p>Les visites du site sont comptées sous forme agrégée avec GoatCounter. Le site ne demande pas de compte. Les formulaires ouvrent votre messagerie.</p>
           <ul><li><a href="https://fgsfalilou.github.io/khassida-privacy/" target="_blank" rel="noopener">Politique de confidentialité →</a></li></ul>
         </div>
         <div class="panel">

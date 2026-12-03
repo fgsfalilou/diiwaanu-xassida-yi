@@ -3,7 +3,7 @@
 // Cette tâche s’exécute côté serveur (automatisation toutes les 15 minutes).
 // Elle récupère deux sources ouvertes sans clé, remplace les constantes de
 // `tools/update_ticker.dart`, synchronise les pages et le miroir, puis publie
-// les dépôts. Les visiteurs du site ne contactent aucun service externe.
+// les dépôts. Les visiteurs ne contactent aucun service météo ou de change. GoatCounter sert uniquement au compteur agrégé.
 //
 //   dart run tools/refresh_live_info.dart
 //

@@ -7,7 +7,7 @@
 //
 // Le script remplace le texte dans les 36 pages, les générateurs et le miroir
 // `store/site/` de l’application, puis fait passer le cache à la version
-// suivante. Le site reste statique : aucun appel réseau pour les visiteurs.
+// suivante. Les données de la bande restent statiques pour les visiteurs. GoatCounter est le seul service externe appelé pour les visites agrégées.
 
 import 'dart:convert';
 import 'dart:io';
