@@ -168,6 +168,20 @@ h1, h2, h3, h4, .serif {
   color: #FFF7E2;
 }
 
+.brand-home {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.brand .brand-home-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #F0D37A;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
 .menu-toggle {
   display: inline-flex;
   align-items: center;
