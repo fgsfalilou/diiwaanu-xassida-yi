@@ -587,6 +587,24 @@
         : text;
     };
 
+    const safeSearchUrl = (raw) => {
+      const value = String(raw || '').trim();
+      if (!value) return null;
+      let url;
+      try {
+        url = new URL(value, window.location.origin);
+      } catch {
+        return null;
+      }
+      if (url.protocol === 'https:') return url.href;
+      if (url.protocol === 'http:') {
+        const local = ['localhost', '127.0.0.1', '::1'].includes(url.hostname);
+        if (url.origin === window.location.origin && local) return url.href;
+        return null;
+      }
+      return null;
+    };
+
     const render = () => {
       const query = canonical(input.value);
       status.textContent = query
@@ -596,7 +614,7 @@
           : index.length + ' entrées disponibles — tapez un mot pour chercher.';
       if (!query) {
         more.hidden = true;
-        results.innerHTML = '';
+        results.replaceChildren();
         return;
       }
       const words = [...new Set(query.split(' '))];
@@ -612,19 +630,37 @@
         : 'Aucun résultat pour cette recherche.';
 
       if (!found.length) {
-        results.innerHTML = '<p class="search-empty">Essayez un autre mot : un titre, une langue, un nom ou un chapitre.</p>';
+        results.replaceChildren();
+        const empty = document.createElement('p');
+        empty.className = 'search-empty';
+        empty.textContent = 'Essayez un autre mot : un titre, une langue, un nom ou un chapitre.';
+        results.appendChild(empty);
         return;
       }
-      results.innerHTML = found.map((item) => {
-        const target = item.external ? ' target="_blank" rel="noopener"' : '';
-        return '<a class="search-item" href="' + escapeHtml(item.url) + '"' + target + '>'
-          + '<span class="search-kind">' + escapeHtml(item.kind) + '</span>'
-          + '<span class="search-title">' + escapeHtml(item.title) + '</span>'
-          + '<span class="search-snippet">' + escapeHtml(snippetOf(item.text)) + '</span>'
-          + '</a>';
-      }).join('');
+      results.replaceChildren();
+      found.forEach((item) => {
+        const href = safeSearchUrl(item.url);
+        if (!href) return;
+        const link = document.createElement('a');
+        link.className = 'search-item';
+        link.href = href;
+        if (item.external) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        const kind = document.createElement('span');
+        kind.className = 'search-kind';
+        kind.textContent = item.kind || '';
+        const title = document.createElement('span');
+        title.className = 'search-title';
+        title.textContent = item.title || '';
+        const snippet = document.createElement('span');
+        snippet.className = 'search-snippet';
+        snippet.textContent = snippetOf(item.text);
+        link.append(kind, title, snippet);
+        results.appendChild(link);
+      });
     };
-
     const reset = () => {
       limit = pageSize;
       render();
