@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coran - Al-Fatiha | Diiwaanu Xassida Yi</title>
-  <meta name="description" content="Lire Al-Fatiha en arabe (texte Uthmani) et écouter la récitation de Saud Al-Shuraim. Texte disponible hors ligne sur le site.">
+  <title>Coran | Diiwaanu Xassida Yi</title>
+  <meta name="description" content="Lire les 114 sourates du Coran en arabe (Uthmani) et écouter Saud Al-Shuraim ou Abdel Basset Abdessamad.">
   <link rel="canonical" href="https://www.diiwaanu-xassida-yi.com/coran.html">
   <meta property="og:url" content="https://www.diiwaanu-xassida-yi.com/coran.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Coran - Al-Fatiha | Diiwaanu Xassida Yi">
-  <meta property="og:description" content="Al-Fatiha en arabe avec récitation de Saud Al-Shuraim.">
+  <meta property="og:title" content="Coran | Diiwaanu Xassida Yi">
+  <meta property="og:description" content="Les 114 sourates du Coran en arabe avec récitation en ligne.">
   <meta property="og:image" content="https://www.diiwaanu-xassida-yi.com/assets/app-icon.png">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0B1E15">
@@ -29,12 +29,15 @@
     .q-ayah{display:flex;gap:14px;align-items:flex-start;padding:14px 10px;border-radius:12px;direction:rtl;border-bottom:1px solid #efe9dc;transition:background-color .2s ease}
     .q-ayah:last-child{border-bottom:none}
     .q-ayah.active{background:#f6eed6;box-shadow:inset 0 0 0 1px #d8c27a}
-    .q-ayah-text{margin:0;flex:1;font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:2rem;line-height:2.2;text-align:right;color:#18241d}
+    .q-ayah-text{margin:0;flex:1;font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:calc(2rem * var(--q-font-scale, 1));line-height:2.2;text-align:right;color:#18241d}
     .q-ayah-num{min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #d8c27a;background:#fbf7ea;color:#6a5618;font-size:.85rem;font-weight:700;flex:0 0 auto}
+    .q-select{display:grid;gap:4px;flex:1 1 240px;min-width:0;color:#124b35}
+    .q-select select{min-width:0;width:100%;padding:8px;border:1px solid #caa24a;border-radius:8px;background:#fff;color:inherit;font:inherit}
+    .q-check{display:flex;align-items:center;gap:7px;color:#124b35}
     .q-audio{width:100%;margin-top:10px}
     .q-note{font-size:.92rem;color:#55615a;line-height:1.6}
     .q-links a{color:#124b35}
-    @media (max-width:640px){.q-ayah-text{font-size:1.65rem;line-height:2}.q-title-ar{font-size:2rem}}
+    @media (max-width:640px){.q-ayah-text{font-size:calc(1.65rem * var(--q-font-scale, 1));line-height:2}.q-title-ar{font-size:2rem}}
   </style>
 </head>
 <body id="haut">
@@ -229,23 +232,150 @@
 <main id="contenu" class="page-main">
   <div class="wrap q-wrap">
     <p class="eyebrow">Coran</p>
-    <h1>Al-Fātiḥa</h1>
-    <p class="lead">La sourate ouvrante, en texte arabe (Uthmani) avec récitation en streaming.</p>
+    <h1 id="qTitle">Al-Fātiḥa</h1>
+    <p class="lead">Lis les 114 sourates en arabe et écoute la récitation en ligne.</p>
 
     <section class="q-card" aria-label="Lecteur audio">
-      <p class="q-sub"><strong>Récitant :</strong> Saud Al-Shuraim — <span class="q-note">Quran Foundation / QuranicAudio (streaming)</span></p>
+      <div class="q-controls">
+        <label class="q-select">Sourate
+          <select id="qChapter">
+        <option value="1">1. Al-Fātiḥa — الفاتحة</option>
+        <option value="2">2. Al-Baqara — البقرة</option>
+        <option value="3">3. Aal-i-Imraan — آل عمران</option>
+        <option value="4">4. An-Nisaa — النساء</option>
+        <option value="5">5. Al-Maaida — المائدة</option>
+        <option value="6">6. Al-An&#x27;aam — الأنعام</option>
+        <option value="7">7. Al-A&#x27;raaf — الأعراف</option>
+        <option value="8">8. Al-Anfaal — الأنفال</option>
+        <option value="9">9. At-Tawba — التوبة</option>
+        <option value="10">10. Yunus — يونس</option>
+        <option value="11">11. Hud — هود</option>
+        <option value="12">12. Yusuf — يوسف</option>
+        <option value="13">13. Ar-Ra&#x27;d — الرعد</option>
+        <option value="14">14. Ibrahim — ابراهيم</option>
+        <option value="15">15. Al-Hijr — الحجر</option>
+        <option value="16">16. An-Nahl — النحل</option>
+        <option value="17">17. Al-Israa — الإسراء</option>
+        <option value="18">18. Al-Kahf — الكهف</option>
+        <option value="19">19. Maryam — مريم</option>
+        <option value="20">20. Taa-Haa — طه</option>
+        <option value="21">21. Al-Anbiyaa — الأنبياء</option>
+        <option value="22">22. Al-Hajj — الحج</option>
+        <option value="23">23. Al-Muminoon — المؤمنون</option>
+        <option value="24">24. An-Noor — النور</option>
+        <option value="25">25. Al-Furqaan — الفرقان</option>
+        <option value="26">26. Ash-Shu&#x27;araa — الشعراء</option>
+        <option value="27">27. An-Naml — النمل</option>
+        <option value="28">28. Al-Qasas — القصص</option>
+        <option value="29">29. Al-Ankaboot — العنكبوت</option>
+        <option value="30">30. Ar-Room — الروم</option>
+        <option value="31">31. Luqman — لقمان</option>
+        <option value="32">32. As-Sajda — السجدة</option>
+        <option value="33">33. Al-Ahzaab — الأحزاب</option>
+        <option value="34">34. Saba — سبإ</option>
+        <option value="35">35. Faatir — فاطر</option>
+        <option value="36">36. Yaseen — يس</option>
+        <option value="37">37. As-Saaffaat — الصافات</option>
+        <option value="38">38. Saad — ص</option>
+        <option value="39">39. Az-Zumar — الزمر</option>
+        <option value="40">40. Al-Ghaafir — غافر</option>
+        <option value="41">41. Fussilat — فصلت</option>
+        <option value="42">42. Ash-Shura — الشورى</option>
+        <option value="43">43. Az-Zukhruf — الزخرف</option>
+        <option value="44">44. Ad-Dukhaan — الدخان</option>
+        <option value="45">45. Al-Jaathiya — الجاثية</option>
+        <option value="46">46. Al-Ahqaf — الأحقاف</option>
+        <option value="47">47. Muhammad — محمد</option>
+        <option value="48">48. Al-Fath — الفتح</option>
+        <option value="49">49. Al-Hujuraat — الحجرات</option>
+        <option value="50">50. Qaaf — ق</option>
+        <option value="51">51. Adh-Dhaariyat — الذاريات</option>
+        <option value="52">52. At-Tur — الطور</option>
+        <option value="53">53. An-Najm — النجم</option>
+        <option value="54">54. Al-Qamar — القمر</option>
+        <option value="55">55. Ar-Rahmaan — الرحمن</option>
+        <option value="56">56. Al-Waaqia — الواقعة</option>
+        <option value="57">57. Al-Hadid — الحديد</option>
+        <option value="58">58. Al-Mujaadila — المجادلة</option>
+        <option value="59">59. Al-Hashr — الحشر</option>
+        <option value="60">60. Al-Mumtahana — الممتحنة</option>
+        <option value="61">61. As-Saff — الصف</option>
+        <option value="62">62. Al-Jumu&#x27;a — الجمعة</option>
+        <option value="63">63. Al-Munaafiqoon — المنافقون</option>
+        <option value="64">64. At-Taghaabun — التغابن</option>
+        <option value="65">65. At-Talaaq — الطلاق</option>
+        <option value="66">66. At-Tahrim — التحريم</option>
+        <option value="67">67. Al-Mulk — الملك</option>
+        <option value="68">68. Al-Qalam — القلم</option>
+        <option value="69">69. Al-Haaqqa — الحاقة</option>
+        <option value="70">70. Al-Ma&#x27;aarij — المعارج</option>
+        <option value="71">71. Nooh — نوح</option>
+        <option value="72">72. Al-Jinn — الجن</option>
+        <option value="73">73. Al-Muzzammil — المزمل</option>
+        <option value="74">74. Al-Muddaththir — المدثر</option>
+        <option value="75">75. Al-Qiyaama — القيامة</option>
+        <option value="76">76. Al-Insaan — الانسان</option>
+        <option value="77">77. Al-Mursalaat — المرسلات</option>
+        <option value="78">78. An-Naba — النبإ</option>
+        <option value="79">79. An-Naazi&#x27;aat — النازعات</option>
+        <option value="80">80. Abasa — عبس</option>
+        <option value="81">81. At-Takwir — التكوير</option>
+        <option value="82">82. Al-Infitaar — الإنفطار</option>
+        <option value="83">83. Al-Mutaffifin — المطففين</option>
+        <option value="84">84. Al-Inshiqaaq — الإنشقاق</option>
+        <option value="85">85. Al-Burooj — البروج</option>
+        <option value="86">86. At-Taariq — الطارق</option>
+        <option value="87">87. Al-A&#x27;laa — الأعلى</option>
+        <option value="88">88. Al-Ghaashiya — الغاشية</option>
+        <option value="89">89. Al-Fajr — الفجر</option>
+        <option value="90">90. Al-Balad — البلد</option>
+        <option value="91">91. Ash-Shams — الشمس</option>
+        <option value="92">92. Al-Lail — الليل</option>
+        <option value="93">93. Ad-Dhuhaa — الضحى</option>
+        <option value="94">94. Ash-Sharh — الشرح</option>
+        <option value="95">95. At-Tin — التين</option>
+        <option value="96">96. Al-Alaq — العلق</option>
+        <option value="97">97. Al-Qadr — القدر</option>
+        <option value="98">98. Al-Bayyina — البينة</option>
+        <option value="99">99. Az-Zalzala — الزلزلة</option>
+        <option value="100">100. Al-Aadiyaat — العاديات</option>
+        <option value="101">101. Al-Qaari&#x27;a — القارعة</option>
+        <option value="102">102. At-Takaathur — التكاثر</option>
+        <option value="103">103. Al-Asr — العصر</option>
+        <option value="104">104. Al-Humaza — الهمزة</option>
+        <option value="105">105. Al-Fil — الفيل</option>
+        <option value="106">106. Quraish — قريش</option>
+        <option value="107">107. Al-Maa&#x27;un — الماعون</option>
+        <option value="108">108. Al-Kawthar — الكوثر</option>
+        <option value="109">109. Al-Kaafiroon — الكافرون</option>
+        <option value="110">110. An-Nasr — النصر</option>
+        <option value="111">111. Al-Masad — المسد</option>
+        <option value="112">112. Al-Ikhlaas — الإخلاص</option>
+        <option value="113">113. Al-Falaq — الفلق</option>
+        <option value="114">114. An-Naas — الناس</option>
+          </select>
+        </label>
+        <label class="q-select">Récitant
+          <select id="qReciter">
+            <option value="shuraim">Saud Al-Shuraim</option>
+            <option value="basit">Abdel Basset Abdessamad — Murattal</option>
+          </select>
+        </label>
+      </div>
       <audio id="qAudio" class="q-audio" controls preload="none" src="https://download.quranicaudio.com/quran/sa3ood_al-shuraym/001.mp3"></audio>
       <div class="q-controls">
         <button type="button" class="q-btn primary" id="qPlay">Lecture</button>
         <button type="button" class="q-btn" id="qFollow" aria-pressed="false">Suivre la récitation : non</button>
-        <button type="button" class="q-btn" id="qFont">Aa</button>
+        <button type="button" class="q-btn" id="qFont" aria-label="Taille du texte">Aa</button>
+        <label class="q-check"><input type="checkbox" id="qContinuous"> Lecture en continu</label>
       </div>
-      <p class="q-status" id="qStatus">Texte arabe disponible hors ligne sur cette page. La récitation nécessite une connexion internet.</p>
+      <p class="q-sub" id="qTrack"></p>
+      <p class="q-status" id="qStatus" role="status">La récitation nécessite une connexion internet.</p>
     </section>
 
-    <section class="q-card" aria-label="Texte arabe d'Al-Fatiha">
-      <h2 class="q-title-ar">الفاتحة</h2>
-      <p class="q-sub">7 versets</p>
+    <section class="q-card" aria-label="Texte arabe de la sourate">
+      <h2 class="q-title-ar" id="qArabicTitle" lang="ar">الفاتحة</h2>
+      <p class="q-sub" id="qCount">7 versets</p>
       <div id="qAyahs" style="margin-top:14px">
           <article class="q-ayah" data-ayah="1">
             <p class="q-ayah-text" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
@@ -282,79 +412,13 @@
       <h2>Sources et licences</h2>
       <p class="q-note">Texte arabe : Tanzil Project (Uthmani), version 1.1. Texte conservé tel que fourni par la source.</p>
       <p class="q-note"><a href="https://tanzil.net/docs/text_license" target="_blank" rel="noopener noreferrer">Licence du texte Tanzil</a> — <a href="https://tanzil.net/download/" target="_blank" rel="noopener noreferrer">Source Tanzil</a></p>
-      <p class="q-note">Récitation : Saud Al-Shuraim — Quran Foundation / QuranicAudio (streaming, aucun fichier audio réhébergé par Diiwaanu).</p>
-      <p class="q-note"><a href="https://www.quranicaudio.com/quran/4" target="_blank" rel="noopener noreferrer">Page du récitant (QuranicAudio)</a></p>
+      <p class="q-note">Récitations : Saud Al-Shuraim et Abdel Basset Abdessamad (Murattal) — Quran Foundation / QuranicAudio, en streaming.</p>
+      <p class="q-note"><a href="https://www.quranicaudio.com/quran/4" target="_blank" rel="noopener noreferrer">Saud Al-Shuraim</a> — <a href="https://quranicaudio.com/quran/37" target="_blank" rel="noopener noreferrer">Abdel Basset Abdessamad</a></p>
     </section>
   </div>
 </main>
 <div id="site-footer"></div>
-<script>
-(() => {
-  const audio = document.getElementById('qAudio');
-  const playBtn = document.getElementById('qPlay');
-  const followBtn = document.getElementById('qFollow');
-  const fontBtn = document.getElementById('qFont');
-  const status = document.getElementById('qStatus');
-  const ayahEls = Array.from(document.querySelectorAll('.q-ayah'));
-  const timings = [
-    {n:1, from:2.843, to:5.564},
-    {n:2, from:5.564, to:9.014},
-    {n:3, from:9.014, to:12.245},
-    {n:4, from:12.245, to:14.986},
-    {n:5, from:14.986, to:19.917},
-    {n:6, from:19.917, to:23.378},
-    {n:7, from:23.378, to:37.747}
-  ];
-  let follow = false;
-  let fontScale = 1;
-  let active = null;
-
-  function setStatus(msg) { status.textContent = msg; }
-  function setActive(n, scroll) {
-    if (active === n) return;
-    active = n;
-    ayahEls.forEach(el => {
-      const on = Number(el.dataset.ayah) === n;
-      el.classList.toggle('active', on);
-      if (on && scroll && follow) el.scrollIntoView({block:'center', behavior:'smooth'});
-    });
-  }
-  function clearActive() { active = null; ayahEls.forEach(el => el.classList.remove('active')); }
-  function sync() {
-    const t = audio.currentTime;
-    if (t < timings[0].from) { clearActive(); return; }
-    const v = timings.find(x => t >= x.from && t < x.to) || timings[timings.length - 1];
-    setActive(v.n, true);
-  }
-
-  playBtn.addEventListener('click', async () => {
-    if (audio.paused) {
-      try { await audio.play(); } catch { setStatus('Lecture impossible. Vérifie ta connexion internet puis réessaie.'); }
-    } else {
-      audio.pause();
-    }
-  });
-  audio.addEventListener('play', () => { playBtn.textContent = 'Pause'; setStatus('Récitation en cours (streaming).'); });
-  audio.addEventListener('pause', () => { playBtn.textContent = 'Lecture'; });
-  audio.addEventListener('waiting', () => { setStatus('Chargement de la récitation...'); });
-  audio.addEventListener('error', () => { setStatus('Lecture impossible. Vérifie ta connexion internet puis réessaie.'); });
-  audio.addEventListener('timeupdate', () => { if (follow) sync(); });
-  audio.addEventListener('seeked', () => { if (follow) sync(); });
-
-  followBtn.addEventListener('click', () => {
-    follow = !follow;
-    followBtn.textContent = 'Suivre la récitation : ' + (follow ? 'oui' : 'non');
-    followBtn.setAttribute('aria-pressed', String(follow));
-    if (follow) { sync(); setStatus('Suivi de la récitation activé.'); }
-    else { setStatus('Suivi de la récitation désactivé.'); }
-  });
-
-  fontBtn.addEventListener('click', () => {
-    fontScale = fontScale >= 1.5 ? 1 : +(fontScale + 0.15).toFixed(2);
-    document.querySelectorAll('.q-ayah-text').forEach(el => { el.style.fontSize = (2 * fontScale) + 'rem'; });
-  });
-})();
-</script>
+<script src="assets/js/coran-v1.js" defer></script>
 
 <footer>
   <div class="wrap">
