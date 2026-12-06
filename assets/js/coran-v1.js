@@ -8,10 +8,7 @@
   const followButton = byId('qFollow');
   const ayahs = byId('qAyahs');
   const status = byId('qStatus');
-  const reciters = { shuraim: 'Shuraym', basit: 'AbdulBaset/Murattal' };
-  const fatihaAudio = audio.getAttribute('src');
-  // Al-Fatiha/Shuraim: starts already validated on this exact recording.
-  const fatihaStarts = [2.843, 5.564, 9.014, 12.245, 14.986, 19.917, 23.378];
+  const reciters = { minshawi: 'Minshawi/Murattal', basit: 'AbdulBaset/Murattal' };
   let chapter = 1;
   let verse = 1;
   let verseCount = 7;
@@ -22,17 +19,11 @@
   let requestId = 0;
   let chapters;
 
-  const isOriginalFatiha = () => chapter === 1 && reciter.value === 'shuraim';
   const setStatus = message => { status.textContent = message; };
   const pad = number => String(number).padStart(3, '0');
 
   function sync() {
-    let next = null;
-    if (follow) {
-      next = isOriginalFatiha()
-        ? fatihaStarts.findLastIndex(start => audio.currentTime >= start) + 1 || null
-        : verse;
-    }
+    const next = follow ? verse : null;
     if (active === next) return;
     if (active !== null) ayahs.children[active - 1]?.classList.remove('active');
     active = next;
@@ -49,10 +40,8 @@
 
   function setTrack(number) {
     verse = number;
-    audio.src = isOriginalFatiha()
-      ? fatihaAudio
-      : `https://verses.quran.foundation/${reciters[reciter.value]}/mp3/${pad(chapter)}${pad(number)}.mp3`;
-    byId('qTrack').textContent = isOriginalFatiha() ? '' : `Verset ${number} sur ${verseCount}`;
+    audio.src = `https://verses.quran.foundation/${reciters[reciter.value]}/mp3/${pad(chapter)}${pad(number)}.mp3`;
+    byId('qTrack').textContent = `Verset ${number} sur ${verseCount}`;
   }
 
   async function startAudio() {
@@ -152,7 +141,7 @@
   audio.addEventListener('error', () => setStatus('Lecture impossible. Vérifie la connexion puis réessaie.'));
   audio.addEventListener('ended', () => {
     if (busy || !audio.ended) return;
-    if (!isOriginalFatiha() && verse < verseCount) {
+    if (verse < verseCount) {
       setTrack(verse + 1);
       void startAudio();
     } else if (continuous.checked && chapter < 114) {

@@ -1111,7 +1111,7 @@
       link.href = 'coran.html';
       link.textContent = 'Coran';
       if (group.getAttribute('aria-hidden') === 'true') link.tabIndex = -1;
-      item.append(link, ' : 114 sourates en arabe · Saud Al-Shuraim et Abdel Basset Abdessamad (Murattal) · Taille du texte, suivi des versets et lecture en continu');
+      item.append(link, ' : 114 sourates en arabe · Mohamed Siddiq Al-Minshawi et Abdel Basset Abdessamad (Murattal) · Taille du texte, suivi des versets et lecture en continu');
       const dot = document.createElement('span');
       dot.className = 'ticker-dot';
       dot.setAttribute('aria-hidden', 'true');
