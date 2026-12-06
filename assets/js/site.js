@@ -1101,6 +1101,23 @@
   function initTickerLight() {
     const tickers = $$('.ticker');
     if (!tickers.length) return;
+    $$('.ticker .ticker-group').forEach((group) => {
+      if ($('[data-quran-ticker]', group)) return;
+      const item = document.createElement('span');
+      item.className = 'ticker-part ticker-part-site';
+      item.setAttribute('data-quran-ticker', '');
+      const link = document.createElement('a');
+      link.className = 'ticker-link';
+      link.href = 'coran.html';
+      link.textContent = 'Coran';
+      if (group.getAttribute('aria-hidden') === 'true') link.tabIndex = -1;
+      item.append(link, ' : 114 sourates en arabe · Saud Al-Shuraim et Abdel Basset Abdessamad (Murattal) · Taille du texte, suivi des versets et lecture en continu');
+      const dot = document.createElement('span');
+      dot.className = 'ticker-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      dot.textContent = '◆';
+      group.prepend(item, dot);
+    });
     const read = (key) => {
       try { return localStorage.getItem(key); } catch (_) { return null; }
     };
