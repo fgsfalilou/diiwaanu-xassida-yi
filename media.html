@@ -260,7 +260,7 @@
       <section class="youtube-inline-player" aria-labelledby="youtube-player-title" hidden>
         <h3 id="youtube-player-title" tabindex="-1"></h3>
         <div class="youtube-player-frame"></div>
-        <p><button class="btn btn-gold" type="button">Fermer le lecteur</button></p>
+        <p><button class="btn btn-gold" type="button">Fermer le lecteur</button> <a class="btn btn-gold" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a></p>
       </section>
       <article class="youtube-card youtube-featured">
         <h3>Khassaïdes de Serigne Touba en direct</h3>
@@ -405,6 +405,7 @@
     const player = section.querySelector('.youtube-inline-player');
     const title = player.querySelector('h3');
     const frame = player.querySelector('.youtube-player-frame');
+    const externalLink = player.querySelector('a');
     let activeButton;
 
     for (const button of section.querySelectorAll('[data-youtube-playlist], [data-youtube-video]')) {
@@ -423,6 +424,9 @@
         }
         source.searchParams.set('playsinline', '1');
         iframe.src = source.href;
+        const external = new URL(youtubeVideo ? 'https://www.youtube.com/watch' : 'https://www.youtube.com/playlist');
+        external.searchParams.set(youtubeVideo ? 'v' : 'list', youtubeVideo || youtubePlaylist);
+        externalLink.href = external.href;
         iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
