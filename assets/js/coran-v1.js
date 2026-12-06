@@ -8,7 +8,11 @@
   const followButton = byId('qFollow');
   const ayahs = byId('qAyahs');
   const status = byId('qStatus');
-  const reciters = { minshawi: 'Minshawi/Murattal', basit: 'AbdulBaset/Murattal' };
+  const reciters = {
+    minshawi: 'https://verses.quran.foundation/Minshawi/Murattal/mp3',
+    basit: 'https://verses.quran.foundation/AbdulBaset/Murattal/mp3',
+    husary: 'https://mirrors.quranicaudio.com/everyayah/Husary_64kbps',
+  };
   let chapter = 1;
   let verse = 1;
   let verseCount = 7;
@@ -40,7 +44,7 @@
 
   function setTrack(number) {
     verse = number;
-    audio.src = `https://verses.quran.foundation/${reciters[reciter.value]}/mp3/${pad(chapter)}${pad(number)}.mp3`;
+    audio.src = `${reciters[reciter.value]}/${pad(chapter)}${pad(number)}.mp3`;
     byId('qTrack').textContent = `Verset ${number} sur ${verseCount}`;
   }
 
