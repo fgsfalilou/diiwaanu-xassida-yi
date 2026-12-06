@@ -332,7 +332,7 @@
           </a>
           <div class="youtube-card-head"><span class="card-index">05</span><h3>Al Khadimiyyah TV</h3></div>
           <p>Chaîne dédiée au patrimoine mouride : khassaïdes en continu, enseignements et directs depuis Touba.</p>
-          <p class="youtube-actions"><button class="btn btn-gold" type="button" data-youtube-playlist="UUqbQTS505CVDNNmPI0KwoYA" hidden>Regarder ici</button> <a class="btn btn-gold" href="https://www.youtube.com/watch?v=JeQVEEdA9Mo" target="_blank" rel="noopener noreferrer">Ouvrir le direct sur YouTube ↗</a> <a class="btn btn-gold" href="https://www.youtube.com/channel/UCqbQTS505CVDNNmPI0KwoYA/streams" target="_blank" rel="noopener noreferrer">Directs sur YouTube ↗</a></p>
+          <p class="youtube-actions"><button class="btn btn-gold" type="button" data-youtube-playlist="UUqbQTS505CVDNNmPI0KwoYA" hidden>Regarder ici</button> <a class="btn btn-gold" href="https://www.youtube.com/watch?v=JeQVEEdA9Mo" target="_blank" rel="noopener noreferrer">Ouvrir le direct sur YouTube ↗</a> <button class="btn btn-gold-outline" type="button" data-youtube-video="JeQVEEdA9Mo" hidden>Tester le lecteur intégré</button> <a class="btn btn-gold" href="https://www.youtube.com/channel/UCqbQTS505CVDNNmPI0KwoYA/streams" target="_blank" rel="noopener noreferrer">Directs sur YouTube ↗</a></p>
         </article>
         <article class="youtube-card">
           <a class="youtube-preview" href="https://www.youtube.com/@Almouridiyyah_Tv_Officiel/streams" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir les directs de Al Mouridiyyah TV sur YouTube">
@@ -405,20 +405,24 @@
     const externalLink = player.querySelector('a');
     let activeButton;
 
-    for (const button of section.querySelectorAll('[data-youtube-playlist]')) {
+    for (const button of section.querySelectorAll('[data-youtube-playlist], [data-youtube-video]')) {
       button.hidden = false;
       button.addEventListener('click', () => {
         const name = button.closest('.youtube-card').querySelector('h3').textContent;
-        const playlist = button.dataset.youtubePlaylist;
+        const { youtubePlaylist: playlist, youtubeVideo: video } = button.dataset;
         const iframe = document.createElement('iframe');
         iframe.title = 'Vidéos YouTube — ' + name;
-        const source = new URL('https://www.youtube-nocookie.com/embed');
-        source.searchParams.set('listType', 'playlist');
-        source.searchParams.set('list', playlist);
+        const source = video
+          ? new URL('https://www.youtube.com/embed/' + video)
+          : new URL('https://www.youtube-nocookie.com/embed');
+        if (!video) {
+          source.searchParams.set('listType', 'playlist');
+          source.searchParams.set('list', playlist);
+        }
         source.searchParams.set('playsinline', '1');
         iframe.src = source.href;
-        const external = new URL('https://www.youtube.com/playlist');
-        external.searchParams.set('list', playlist);
+        const external = new URL(video ? 'https://www.youtube.com/watch' : 'https://www.youtube.com/playlist');
+        external.searchParams.set(video ? 'v' : 'list', video || playlist);
         externalLink.href = external.href;
         iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
