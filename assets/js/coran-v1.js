@@ -12,6 +12,7 @@
     minshawi: 'https://verses.quran.foundation/Minshawi/Murattal/mp3',
     basit: 'https://verses.quran.foundation/AbdulBaset/Murattal/mp3',
     husary: 'https://mirrors.quranicaudio.com/everyayah/Husary_64kbps',
+    sudais: 'https://verses.quran.foundation/Sudais/mp3',
   };
   let chapter = 1;
   let verse = 1;
