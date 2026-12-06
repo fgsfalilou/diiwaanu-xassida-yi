@@ -21,6 +21,7 @@
     .youtube-inline-player h3 { scroll-margin-top: 6rem; }
     .youtube-player-frame iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; }
     .youtube-card > .youtube-actions:last-child { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 1 / -1; }
+    .youtube-featured { display: flex; flex-direction: column; margin-bottom: 1rem; }
     .youtube-actions button[hidden] { display: none; }
   </style>
 </head>
@@ -259,6 +260,14 @@
         <div class="youtube-player-frame"></div>
         <p><button class="btn btn-gold" type="button">Fermer le lecteur</button></p>
       </section>
+      <article class="youtube-card youtube-featured">
+        <h3>Khassaïdes de Serigne Touba en direct</h3>
+        <p>Liyane Qaada TV</p>
+        <p class="youtube-actions">
+          <button class="btn btn-gold" type="button" data-youtube-video="zTxn9l9I6rs" hidden>Regarder le direct ici</button>
+          <a class="btn btn-gold" href="https://www.youtube.com/watch?v=zTxn9l9I6rs" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
+        </p>
+      </article>
       <div class="youtube-grid">
         <article class="youtube-card">
           <a class="youtube-preview" href="https://www.youtube.com/@GMTTv/streams" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir les directs de GMT -Tv — Grande Mosquée de Touba sur YouTube">
@@ -380,14 +389,22 @@
     const frame = player.querySelector('.youtube-player-frame');
     let activeButton;
 
-    for (const button of section.querySelectorAll('[data-youtube-playlist]')) {
+    for (const button of section.querySelectorAll('[data-youtube-playlist], [data-youtube-video]')) {
       button.hidden = false;
       button.addEventListener('click', () => {
         const name = button.closest('.youtube-card').querySelector('h3').textContent;
-        const playlist = button.dataset.youtubePlaylist;
+        const { youtubePlaylist, youtubeVideo } = button.dataset;
         const iframe = document.createElement('iframe');
         iframe.title = 'Vidéos YouTube — ' + name;
-        iframe.src = 'https://www.youtube-nocookie.com/embed?listType=playlist&list=' + encodeURIComponent(playlist) + '&playsinline=1';
+        const source = new URL('https://www.youtube-nocookie.com/embed');
+        if (youtubeVideo) {
+          source.pathname += '/' + youtubeVideo;
+        } else {
+          source.searchParams.set('listType', 'playlist');
+          source.searchParams.set('list', youtubePlaylist);
+        }
+        source.searchParams.set('playsinline', '1');
+        iframe.src = source.href;
         iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
