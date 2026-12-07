@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.diiwaanu-xassida-yi.com/</loc>
@@ -200,12 +200,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.diiwaanu-xassida-yi.com/xassida-lyrics.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.diiwaanu-xassida-yi.com/etudes-khassaides.html</loc>
   </url>
   <url>
@@ -217,3 +211,4 @@
     <loc>https://www.diiwaanu-xassida-yi.com/coran.html</loc>
   </url>
 </urlset>
+
