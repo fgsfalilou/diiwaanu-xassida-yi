@@ -378,45 +378,72 @@
     const player = section.querySelector('.youtube-inline-player');
     const title = player.querySelector('h3');
     const frame = player.querySelector('.youtube-player-frame');
-    const externalLink = player.querySelector('a');
     let activeButton;
+
+    function openPlayer(name, src, button) {
+      const iframe = document.createElement('iframe');
+      iframe.title = 'YouTube - ' + name;
+      iframe.src = src;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      title.textContent = name;
+      frame.replaceChildren(iframe);
+      player.hidden = false;
+      activeButton = button;
+      title.focus();
+      title.scrollIntoView({ block: 'start' });
+    }
+
+    for (const button of section.querySelectorAll('[data-youtube-video]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const name = button.closest('.youtube-card').querySelector('h3').textContent;
+        const id = button.dataset.youtubeVideo;
+        openPlayer(name, 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1', button);
+      });
+    }
 
     for (const button of section.querySelectorAll('[data-youtube-playlist]')) {
       button.hidden = false;
       button.addEventListener('click', () => {
         const name = button.closest('.youtube-card').querySelector('h3').textContent;
         const playlist = button.dataset.youtubePlaylist;
-        const iframe = document.createElement('iframe');
-        iframe.title = 'Vidéos YouTube — ' + name;
-        const source = new URL('https://www.youtube-nocookie.com/embed');
-        source.searchParams.set('listType', 'playlist');
+        const source = new URL('https://www.youtube-nocookie.com/embed/videoseries');
         source.searchParams.set('list', playlist);
+        source.searchParams.set('autoplay', '1');
+        source.searchParams.set('rel', '0');
         source.searchParams.set('playsinline', '1');
-        iframe.src = source.href;
-        const external = new URL('https://www.youtube.com/playlist');
-        external.searchParams.set('list', playlist);
-        externalLink.href = external.href;
-        iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        title.textContent = name;
-        frame.replaceChildren(iframe);
-        player.hidden = false;
-        activeButton = button;
-        title.focus();
-        title.scrollIntoView({ block: 'start' });
+        openPlayer(name, source.href, button);
       });
     }
 
-    player.querySelector('button').addEventListener('click', () => {
-      frame.replaceChildren();
-      player.hidden = true;
-      activeButton.focus();
-    });
+    for (const preview of section.querySelectorAll('.youtube-preview')) {
+      preview.addEventListener('click', (e) => {
+        const card = preview.closest('.youtube-card');
+        const btn = card && card.querySelector('[data-youtube-video], [data-youtube-playlist]');
+        if (btn) {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    }
+
+    const closeBtn = player.querySelector('button');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        frame.replaceChildren();
+        player.hidden = true;
+        if (activeButton) activeButton.focus();
+      });
+    }
   })();
 </script>
 </body>
 </html>
+
+
+
 
 
 
