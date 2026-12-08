@@ -29,7 +29,9 @@
     .q-ayah{display:flex;gap:14px;align-items:flex-start;padding:14px 10px;border-radius:12px;direction:rtl;border-bottom:1px solid #efe9dc;transition:background-color .2s ease}
     .q-ayah:last-child{border-bottom:none}
     .q-ayah.active{background:#f6eed6;box-shadow:inset 0 0 0 1px #d8c27a}
-    .q-ayah-text{margin:0;flex:1;font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:calc(2rem * var(--q-font-scale, 1));line-height:2.2;text-align:right;color:#18241d}
+    .q-ayah-main{flex:1;min-width:0}
+    .q-ayah-text{margin:0;font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:calc(2rem * var(--q-font-scale, 1));line-height:2.2;text-align:right;color:#18241d}
+    .q-ayah-tr{margin:8px 0 0;font-size:1rem;line-height:1.6;color:#4f5a52;direction:ltr;text-align:left}
     .q-ayah-num{min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #d8c27a;background:#fbf7ea;color:#6a5618;font-size:.85rem;font-weight:700;flex:0 0 auto}
     .q-select{display:grid;gap:4px;flex:1 1 240px;min-width:0;color:#124b35}
     .q-select select{min-width:0;width:100%;padding:8px;border:1px solid #caa24a;border-radius:8px;background:#fff;color:inherit;font:inherit}
@@ -352,6 +354,7 @@
         <button type="button" class="q-btn primary" id="qPlay">Lecture</button>
         <button type="button" class="q-btn" id="qFollow" aria-pressed="false">Suivre la récitation : non</button>
         <button type="button" class="q-btn" id="qFont" aria-label="Taille du texte">Aa</button>
+        <button type="button" class="q-btn" id="qTranslation" aria-pressed="true">Traduction : oui</button>
         <label class="q-check"><input type="checkbox" id="qContinuous"> Lecture en continu</label>
       </div>
       <p class="q-sub" id="qTrack">Verset 1 sur 7</p>
@@ -361,44 +364,61 @@
     <section class="q-card" aria-label="Texte arabe de la sourate">
       <h2 class="q-title-ar" id="qArabicTitle" lang="ar">الفاتحة</h2>
       <p class="q-sub" id="qCount">7 versets</p>
-      <div id="qAyahs" style="margin-top:14px">
+            <div id="qAyahs" style="margin-top:14px">
           <article class="q-ayah" data-ayah="1">
-            <p class="q-ayah-text" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+              <p class="q-ayah-tr" lang="fr">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 1">1</span>
           </article>
           <article class="q-ayah" data-ayah="2">
-            <p class="q-ayah-text" dir="rtl" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</p>
+              <p class="q-ayah-tr" lang="fr">Louange à Allah, Seigneur de l'univers</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 2">2</span>
           </article>
           <article class="q-ayah" data-ayah="3">
-            <p class="q-ayah-text" dir="rtl" lang="ar">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+              <p class="q-ayah-tr" lang="fr">Le Tout Miséricordieux, le Très Miséricordieux</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 3">3</span>
           </article>
           <article class="q-ayah" data-ayah="4">
-            <p class="q-ayah-text" dir="rtl" lang="ar">مَٰلِكِ يَوْمِ ٱلدِّينِ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">مَٰلِكِ يَوْمِ ٱلدِّينِ</p>
+              <p class="q-ayah-tr" lang="fr">Maître du Jour de la rétribution</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 4">4</span>
           </article>
           <article class="q-ayah" data-ayah="5">
-            <p class="q-ayah-text" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+              <p class="q-ayah-tr" lang="fr">C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 5">5</span>
           </article>
           <article class="q-ayah" data-ayah="6">
-            <p class="q-ayah-text" dir="rtl" lang="ar">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</p>
+              <p class="q-ayah-tr" lang="fr">Guide-nous dans le droit chemin</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 6">6</span>
           </article>
           <article class="q-ayah" data-ayah="7">
-            <p class="q-ayah-text" dir="rtl" lang="ar">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</p>
+            <div class="q-ayah-main">
+              <p class="q-ayah-text" dir="rtl" lang="ar">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</p>
+              <p class="q-ayah-tr" lang="fr">le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés</p>
+            </div>
             <span class="q-ayah-num" aria-label="Verset 7">7</span>
           </article>
       </div>
     </section>
 
-    <section class="q-card q-links" aria-label="Sources et licences">
-      <h2>Sources et licences</h2>
-      <p class="q-note">Texte arabe : Tanzil Project (Uthmani), version 1.1. Texte conservé tel que fourni par la source.</p>
-      <p class="q-note"><a href="https://tanzil.net/docs/text_license" target="_blank" rel="noopener noreferrer">Licence du texte Tanzil</a> — <a href="https://tanzil.net/download/" target="_blank" rel="noopener noreferrer">Source Tanzil</a></p>
-      <p class="q-note">Récitations : Mohamed Siddiq Al-Minshawi (Murattal), Abdel Basset Abdessamad, Mahmoud Khalil Al-Husary (Murattal) et Abdur-Rahman As-Sudais — Quran Foundation / QuranicAudio, en streaming.</p>
-      <p class="q-note"><a href="https://quranicaudio.com/quran/6" target="_blank" rel="noopener noreferrer">Mohamed Siddiq Al-Minshawi</a> — <a href="https://quranicaudio.com/quran/37" target="_blank" rel="noopener noreferrer">Abdel Basset Abdessamad</a> — <a href="https://quranicaudio.com/quran/16" target="_blank" rel="noopener noreferrer">Mahmoud Khalil Al-Husary</a> — <a href="https://quranicaudio.com/quran/7" target="_blank" rel="noopener noreferrer">Abdur-Rahman As-Sudais</a></p>
+        <section class="q-card q-links" aria-label="Sources et licences">
+      <p class="q-note" style="margin:0">Texte : Tanzil (Uthmani) · Traduction : Hamidullah (fr) · Audio : QuranicAudio. <a href="faq.html#sources-coran">Sources &amp; licences</a></p>
     </section>
   </div>
 </main>
@@ -439,6 +459,10 @@
 
 </body>
 </html>
+
+
+
+
 
 
 

@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const byId = id => document.getElementById(id);
   const audio = byId('qAudio');
   const chapterSelect = byId('qChapter');
@@ -6,6 +6,7 @@
   const continuous = byId('qContinuous');
   const play = byId('qPlay');
   const followButton = byId('qFollow');
+  const trButton = byId('qTranslation');
   const ayahs = byId('qAyahs');
   const status = byId('qStatus');
   const reciters = {
@@ -19,10 +20,12 @@
   let verseCount = 7;
   let active = null;
   let follow = false;
+  let showTranslation = true;
   let fontScale = 1;
   let busy = false;
   let requestId = 0;
   let chapters;
+  let translations = [];
 
   const setStatus = message => { status.textContent = message; };
   const pad = number => String(number).padStart(3, '0');
@@ -34,8 +37,10 @@
     active = next;
     if (next === null) return;
     const row = ayahs.children[next - 1];
-    row.classList.add('active');
-    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (row) {
+      row.classList.add('active');
+      row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
   }
 
   function resetHighlight() {
@@ -68,20 +73,40 @@
     return chapters;
   }
 
+  function readTranslation(number) {
+    return fetch(`assets/quran/fr/${pad(number)}.json`).then(response => {
+      if (!response.ok) throw new Error('Traduction indisponible');
+      return response.json();
+    }).then(data => (data.ayahs || []).map(item => item.text || ''))
+      .catch(() => []);
+  }
+
   function renderVerses(texts) {
     const rows = texts.map((text, index) => {
       const row = document.createElement('article');
       row.className = 'q-ayah';
+      row.dataset.ayah = String(index + 1);
+      const main = document.createElement('div');
+      main.className = 'q-ayah-main';
       const paragraph = document.createElement('p');
       paragraph.className = 'q-ayah-text';
       paragraph.dir = 'rtl';
       paragraph.lang = 'ar';
       paragraph.textContent = text;
+      main.append(paragraph);
+      const tr = translations[index];
+      if (showTranslation && tr) {
+        const trp = document.createElement('p');
+        trp.className = 'q-ayah-tr';
+        trp.lang = 'fr';
+        trp.textContent = tr;
+        main.append(trp);
+      }
       const number = document.createElement('span');
       number.className = 'q-ayah-num';
       number.textContent = String(index + 1);
       number.setAttribute('aria-label', `Verset ${index + 1}`);
-      row.append(paragraph, number);
+      row.append(main, number);
       return row;
     });
     ayahs.replaceChildren(...rows);
@@ -95,16 +120,20 @@
     reciter.disabled = true;
     setStatus('Chargement de la sourate…');
     try {
-      const { ar, name, verses } = (await readChapters())[number - 1];
+      const [chapterData, tr] = await Promise.all([
+        readChapters().then(list => list[number - 1]),
+        readTranslation(number),
+      ]);
       if (id !== requestId) return;
       resetHighlight();
       chapter = number;
-      verseCount = verses.length;
+      verseCount = chapterData.verses.length;
+      translations = tr;
       chapterSelect.value = String(number);
-      byId('qTitle').textContent = name;
-      byId('qArabicTitle').textContent = ar;
+      byId('qTitle').textContent = chapterData.name;
+      byId('qArabicTitle').textContent = chapterData.ar;
       byId('qCount').textContent = `${verseCount} versets`;
-      renderVerses(verses);
+      renderVerses(chapterData.verses);
       setTrack(1);
       setStatus('Sourate prête à lire.');
       if (autoplay && continuous.checked) {
@@ -169,4 +198,12 @@
     fontScale = fontScale >= 1.5 ? 1 : +(fontScale + 0.15).toFixed(2);
     ayahs.style.setProperty('--q-font-scale', String(fontScale));
   });
+  if (trButton) {
+    trButton.addEventListener('click', () => {
+      showTranslation = !showTranslation;
+      trButton.textContent = `Traduction : ${showTranslation ? 'oui' : 'non'}`;
+      trButton.setAttribute('aria-pressed', String(showTranslation));
+      renderVerses((chapters && chapters[chapter - 1] && chapters[chapter - 1].verses) || Array.from(ayahs.querySelectorAll('.q-ayah-text')).map(p => p.textContent || ''));
+    });
+  }
 })();
