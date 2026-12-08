@@ -21,6 +21,7 @@ class NavItem {
 
 const List<NavItem> navItems = <NavItem>[
   NavItem('Accueil', 'index.html'),
+  NavItem('Centenaire', 'centenaire.html'),
   NavItem('La Voie Mouride', 'voie-mouride.html', <NavItem>[
     NavItem('Fondements', 'voie-mouride.html#fondements'),
     NavItem('La Lumière de Touba', 'voie-mouride.html#lumiere'),

@@ -3,25 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centenaire 1927–2027 — Diiwaanu Xassida Yi</title>
+<title>Centenaire international Cheikh A. Bamba – Xarnubi 2027 — Diiwaanu Xassida Yi</title>
 <style>
-/* Écran ouvert depuis l'accueil. Pour retrouver exactement le décor du site,
-   remplacer le fond de body par la même image/ornements que l'accueil. */
+/* Remplacer le fond du body par celui de l'accueil (image + ornements). */
 :root{--fond:#0f1218;--fond2:#1b2030;--or1:#f0dc98;--or2:#b8923a;--texte:#f5efe0;--sourdine:#b9b3a3}
 *{box-sizing:border-box}
-body{margin:0;color:var(--texte);color-scheme:dark;line-height:1.65;
-  font-family:Georgia,"Times New Roman",serif;
+body{margin:0;color:var(--texte);color-scheme:dark;line-height:1.65;font-family:Georgia,"Times New Roman",serif;
   background:
     linear-gradient(180deg, rgba(10,18,15,.62), rgba(10,18,15,.82)),
     radial-gradient(110% 70% at 50% 0%, rgba(27,32,48,.55), rgba(15,18,24,.72) 70%),
     url("assets/home_background.jpg") center 42% / cover no-repeat fixed;
   background-color: var(--fond)}
 .page{max-width:56rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
-
+a{color:var(--or1);text-underline-offset:.2em}
 .retour{display:inline-block;padding:.55rem 1.1rem;border:1px solid rgba(240,220,152,.45);border-radius:999px;
   background:rgba(15,18,24,.7);color:var(--texte);text-decoration:none;font-weight:700}
-
-.annees{display:flex;align-items:flex-end;gap:clamp(.75rem,3vw,2rem);margin:3rem 0 1.75rem}
+.annees{display:flex;align-items:flex-end;gap:clamp(.75rem,3vw,2rem);margin:2.5rem 0 1.5rem}
 .an{margin:0;font-size:clamp(2.6rem,11vw,6rem);font-weight:700;line-height:1;
   background:linear-gradient(180deg,var(--or1),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .regle{position:relative;flex:1;height:2.2rem;margin-bottom:.5rem;border-bottom:1px solid var(--or2);animation:trace 1.8s ease-out both}
@@ -29,20 +26,23 @@ body{margin:0;color:var(--texte);color-scheme:dark;line-height:1.65;
 .regle::before{height:40%;background:repeating-linear-gradient(90deg,var(--or2) 0 1px,transparent 1px 1%)}
 .regle::after{height:100%;background:repeating-linear-gradient(90deg,var(--or1) 0 2px,transparent 2px 10%)}
 @keyframes trace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-
-h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.25;margin:0 0 1rem;max-width:36rem}
-.intro{color:var(--sourdine);font-size:1.1rem;max-width:38rem;margin:0 0 2rem}
-
-.boutons{display:flex;flex-wrap:wrap;gap:1rem}
-.bouton{display:inline-block;padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;font-weight:700;
-  color:#2a2110;background:linear-gradient(180deg,var(--or1),var(--or2));box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.bouton:focus-visible,.retour:focus-visible{outline:3px solid var(--texte);outline-offset:3px}
-
-section{margin-top:3.5rem;max-width:44rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.25;margin:0 0 .75rem;max-width:38rem}
+.sous{color:var(--sourdine);margin:0 0 .35rem}
+.lancement{margin:2rem 0;padding:1.1rem 1.4rem;border:1.5px solid var(--or2);border-radius:18px;background:rgba(15,18,24,.7);max-width:40rem}
+.lancement b{display:block;font-size:1.3rem;color:var(--or1)}
+.lancement span{color:var(--sourdine)}
+#cent-j{display:inline-block;margin-top:.4rem;padding:.2rem .9rem;border-radius:999px;font-weight:700;color:#2a2110;background:linear-gradient(180deg,var(--or1),var(--or2))}
+.boutons{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.25rem}
+.bouton{display:inline-block;padding:.85rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:700;color:#2a2110;
+  background:linear-gradient(180deg,var(--or1),var(--or2));box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bouton:focus-visible,.retour:focus-visible,a:focus-visible{outline:3px solid var(--texte);outline-offset:3px}
+section{margin-top:3rem;max-width:44rem}
 h2{font-size:1.5rem;margin:0 0 1rem}
-section p{margin:0 0 1.25rem}
-.chrono{list-style:none;margin:1.75rem 0;padding:0;border-left:2px solid var(--or2)}
-.chrono li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:0 0 1.4rem 1.25rem}
+h3{font-size:1.15rem;margin:1.5rem 0 .4rem;color:var(--or1)}
+section p,section li{margin:0 0 .9rem}
+.prog{border-left:2px solid var(--or2);padding-left:1.1rem;margin:1.25rem 0}
+.chrono{list-style:none;margin:1.5rem 0;padding:0;border-left:2px solid var(--or2)}
+.chrono li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:0 0 1.2rem 1.25rem;margin:0}
 .chrono b{color:var(--or1)}
 .note{color:var(--sourdine);font-size:.95rem;border-top:1px solid rgba(184,146,58,.4);padding-top:1.25rem}
 @media (max-width:30rem){.chrono li{grid-template-columns:1fr;gap:.1rem}}
@@ -52,31 +52,76 @@ section p{margin:0 0 1.25rem}
 <body>
 <main class="page">
   <a class="retour" href="index.html">Accueil</a>
+  <div class="annees" aria-hidden="true"><p class="an">1927</p><div class="regle"></div><p class="an">2027</p></div>
 
-  <div class="annees" aria-hidden="true">
-    <p class="an">1927</p><div class="regle"></div><p class="an">2027</p>
+  <!-- Logo officiel : à ajouter uniquement avec le fichier fourni par MAJALIS. -->
+  <h1>Centenaire international Cheikh A. Bamba – Xarnubi 2027</h1>
+  <p class="sous">Célébration internationale du rappel à Dieu de Cheikh Ahmadou Bamba.</p>
+  <p class="sous">Sous le Ndigël de Serigne Mountakha Mbacké, Khalife général des mourides. Organisé par MAJALIS.</p>
+
+  <div class="lancement">
+    <b>Lancement du Centenaire : samedi 2 janvier 2027</b>
+    <span>Stade Amadou Barry de Guédiawaye</span><br>
+    <span id="cent-j"></span>
   </div>
-
-  <h1>Centenaire du rappel à Dieu de Cheikh Ahmadou Bamba</h1>
-  <p class="intro">Khadimou Rassoul, cent ans après. Diiwaanu Xassida Yi accompagne la commémoration avec ses khassaïdes, ses audios et ses enseignements.</p>
   <div class="boutons">
-    <a class="bouton" href="bibliotheque.html">Lire les khassaïdes</a>
-    <a class="bouton" href="index.html">Retour à l’accueil</a>
+    <a class="bouton" href="https://bamba2027.com/fr" rel="noopener">Site officiel du Centenaire</a>
+    <a class="bouton" href="https://bamba2027.com/fr/participer" rel="noopener">Participer</a>
   </div>
 
   <section id="centenaire">
-    <h2>Le Centenaire en bref</h2>
-    <p>En 2027, la communauté mouride commémore les cent ans du rappel à Dieu de Cheikh Ahmadou Bamba. Un programme international est annoncé par le comité d’organisation. Le programme détaillé sera publié ici dès qu’il sera communiqué officiellement.</p>
+    <h2>Pourquoi ce Centenaire</h2>
+    <p>Le 19 juillet 1927, à Diourbel, Cheikh Ahmadou Bamba (1853–1927), fondateur du mouridisme, était rappelé à Dieu. Cent ans plus tard, MAJALIS organise, sous le Ndigël du Khalife général des mourides, une célébration qui dure toute l’année 2027, de janvier à décembre.</p>
+    <p>Elle se déroule au Sénégal (Dakar, Touba et les autres régions) et dans plus de 28 pays sur les cinq continents. Son but : rappeler les principes de la mission de rénovation de Serigne Touba et faire connaître l’héritage spirituel qu’il laisse à l’humanité : adoration de Dieu, service du Prophète, travail, paix, non-violence, éducation et quête de la science.</p>
+
+    <h2>Trois axes, trois recommandations du Khalife</h2>
+    <!-- Ajouter ici les formules en wolof du Khalife, telles que validées par MAJALIS. -->
+    <p><b>Scientifique (science utile).</b> Conférences, colloques, expositions, publications et recherches sur l’œuvre de Cheikh Ahmadou Bamba, au Sénégal et dans le monde.</p>
+    <p><b>Initiatives (action vertueuse).</b> Projets concrets au service de la communauté : éducation, santé, économie, numérique, ville de Touba, portés par les dahiras, les jeunes et les femmes.</p>
+    <p><b>Éthique et culturel (conduite exemplaire).</b> Transmission des valeurs et de la culture mourides : khassaïdes, expositions, rencontres avec les jeunes générations et le grand public.</p>
+
+    <h2>Programmes</h2>
+    <div class="prog">
+      <h3>Yaatal Centenaire 2027</h3>
+      <p>Des rassemblements populaires organisés pendant les week-ends dans des zones de Dakar, autour de Touba, dans les régions du Sénégal et dans des pays voisins. Ils réunissent les dahiras et la jeunesse mouride autour des valeurs enseignées par Cheikh Ahmadou Bamba : exposés, kourels de khassaïdes, expositions, bibliothèque, caravane scolaire, ainsi que des activités sociales et médicales comme les dons de sang et les consultations gratuites.</p>
+      <p><a href="https://bamba2027.com/fr/programmes/yaatal" rel="noopener">Voir le programme Yaatal</a></p>
+    </div>
+    <div class="prog">
+      <h3>Waajal Centenaire : bourses d’études</h3>
+      <p>50 bourses d’études, en licence et en master, pour les participants de Yaatal Centenaire.</p>
+      <p><a href="https://bamba2027.com/fr/bourses" rel="noopener">Déposer une demande</a></p>
+    </div>
+    <div class="prog">
+      <h3>Plateforme SOXNA</h3>
+      <p>Elle fédère les femmes mourides du Sénégal et de la diaspora et lance « 100 ans, 100 actions pour les Soxnas » : solidarité, santé, éducation, entrepreneuriat et leadership féminin.</p>
+      <p><a href="https://bamba2027.com/fr/programmes/soxna" rel="noopener">Découvrir la Plateforme SOXNA</a></p>
+    </div>
+    <div class="prog">
+      <h3>Expositions</h3>
+      <p>« Cheikh A. Bamba : un Artisan musulman de la paix » et « Xarnu bi : Les Grandes Réalisations du Mouridisme ».</p>
+      <p><a href="https://bamba2027.com/fr/expositions" rel="noopener">Voir les expositions</a></p>
+    </div>
+
+    <h2>Participer</h2>
+    <p>MAJALIS invite les dahiras, les organisations mourides, les collectivités, les entreprises et toutes les bonnes volontés à contribuer. Vous pouvez <a href="https://bamba2027.com/fr/participer#inscrire-dahira" rel="noopener">inscrire un dahira</a>, <a href="https://bamba2027.com/fr/participer/partenaire" rel="noopener">devenir partenaire</a> ou <a href="https://bamba2027.com/fr/participer/organiser" rel="noopener">organiser un événement</a>.</p>
+    <p>Contact officiel : <a href="mailto:contact@bamba2027.com">contact@bamba2027.com</a></p>
+
+    <h2>Repères</h2>
     <ol class="chrono">
       <li><b>Vers 1853</b><span>Naissance de Cheikh Ahmadou Bamba.</span></li>
       <li><b>1895–1902</b><span>Exil au Gabon.</span></li>
       <li><b>19 juillet 1927</b><span>Rappel à Dieu à Diourbel. Il est inhumé à Touba.</span></li>
-      <li><b>2027</b><span>Centenaire : commémoration internationale. Dates et programme à venir.</span></li>
+      <li><b>2 janvier 2027</b><span>Lancement du Centenaire à Guédiawaye.</span></li>
+      <li><b>Janvier–décembre 2027</b><span>Activités au Sénégal et dans le monde.</span></li>
     </ol>
-    <!-- À AJOUTER après confirmation du comité : nom officiel exact, date, lien du programme, logo (avec autorisation). -->
-    <p class="note">Cette page relaie la commémoration. Elle n’est pas le site officiel du comité d’organisation : pour le programme et les annonces, référez-vous à ses publications.</p>
+
+    <p class="note">Cette page relaie, avec l’autorisation de MAJALIS, des informations du site officiel <a href="https://bamba2027.com/fr" rel="noopener">bamba2027.com</a>, qui fait foi pour le programme et les dates. Dernière vérification : 7 décembre 2026.</p>
   </section>
 </main>
+<script>
+try{var j=document.getElementById('cent-j'),d=Math.ceil((Date.UTC(2027,0,2)-Date.now())/864e5);
+j.textContent=d>1?'Dans '+d+' jours':d===1?'Demain':d===0?'Aujourd’hui':'Le Centenaire est lancé';}catch(e){}
+</script>
 </body>
 </html>
 

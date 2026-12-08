@@ -17,6 +17,7 @@ class Item {
 
 const List<Item> navItems = <Item>[
   Item('Accueil', 'index.html'),
+  Item('Centenaire', 'centenaire.html'),
   Item('La Voie Mouride', 'voie-mouride.html', <Item>[
     Item('Fondements', 'voie-mouride.html#fondements'),
     Item('La Lumière de Touba', 'voie-mouride.html#lumiere'),
