@@ -1,4 +1,4 @@
-/* Diiwaanu Xassida Yi — feuille unique, mobile first, sans dépendance externe. */
+﻿/* Diiwaanu Xassida Yi — feuille unique, mobile first, sans dépendance externe. */
 
 /* Amiri sert uniquement à l’arabe : le français utilise une police système
    qui gère correctement è, é, ï, â, ç… sans sous-ensemble latin-ext fragile. */
@@ -3010,6 +3010,7 @@ footer a { color: var(--gold-light); }
   white-space: nowrap;
 }
 .ticker-part { font-weight: 600; }
+.ticker-logo { width: 18px; height: 18px; border-radius: 50%; vertical-align: middle; margin: 0 .55rem; flex: 0 0 auto; object-fit: cover; }
 .ticker-part-site { color: #0A1029; }
 .ticker-part-meteo { color: var(--ticker-blue); }
 .ticker-part-change { color: var(--ticker-red); }
@@ -3367,3 +3368,5 @@ input[type="search"]::placeholder {
   background-position: center, center 35%;
   background-repeat: no-repeat;
 }
+
+
