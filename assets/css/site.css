@@ -3469,3 +3469,13 @@ input[type="search"]::placeholder {
 @media (max-width: 760px) {
   .youtube-direct { grid-template-columns: 1fr; }
 }
+
+/* Index des intervenants : texte foncé lisible quand le bouton est survolé, touché ou actif. */
+.card .index-grid a:not(.btn):hover,
+.card .index-grid a:not(.btn):focus-visible,
+.card .index-grid a:not(.btn):active,
+.card .index-grid a:not(.btn)[aria-current="page"] {
+  color: #081127;
+  background: var(--gold-light);
+  border-color: var(--gold);
+}

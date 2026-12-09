@@ -112,6 +112,105 @@ section p,section li{margin:0 0 .9rem}
     <p class="note">Informations issues du site officiel du Centenaire. Dernière vérification : 7 décembre 2026.</p>
   </section>
 </main>
+
+<!-- Menu du site (autonome) -->
+<style>
+#dx-menu-btn{position:fixed;top:12px;right:12px;z-index:10000;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid #C9A227;border-radius:999px;background:#0B3D2E;color:#F7E6A8;font:700 16px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#dx-menu-back{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.5);display:none}
+#dx-menu{position:fixed;top:0;right:0;bottom:0;z-index:10001;width:min(320px,88vw);overflow-y:auto;padding:16px 18px 28px;background:#06261C;border-left:1px solid #C9A227;transform:translateX(105%);transition:transform .25s;font:16px/1.4 Georgia,serif;box-sizing:border-box}
+#dx-menu.open{transform:none}#dx-menu-back.open{display:block}
+#dx-menu .dx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#F7E6A8}
+#dx-menu .dx-close{min-width:44px;min-height:44px;border:0;background:none;color:#F7E6A8;font-size:30px;cursor:pointer}
+#dx-menu ul{list-style:none;margin:0;padding:0}#dx-menu ul ul{padding-left:14px}
+#dx-menu a{display:block;padding:9px 10px;border-radius:10px;color:#FFF7E2;text-decoration:none}
+#dx-menu a:hover,#dx-menu a:focus-visible,#dx-menu a[aria-current="page"]{background:#F7E6A8;color:#081127}
+#dx-menu .menu-sub a{font-size:15px;color:#E7F0E6}
+#dx-menu nav,#dx-menu ul,#dx-menu li{display:block!important;position:static!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;flex:none!important}
+#dx-menu ul{padding:0!important}#dx-menu ul ul{padding-left:14px!important}
+#dx-menu a{display:block!important;margin:0!important;padding:9px 10px!important;border:0!important;border-radius:10px!important;background:none!important;color:#FFF7E2!important;text-decoration:none!important;font:16px/1.4 Georgia,serif!important;text-align:left!important;box-shadow:none!important}
+#dx-menu ul ul a{font-size:15px!important;color:#E7F0E6!important}
+#dx-menu a:hover,#dx-menu a:focus-visible,#dx-menu a[aria-current="page"]{background:#F7E6A8!important;color:#081127!important}
+</style>
+<button id="dx-menu-btn" type="button" aria-expanded="false" aria-controls="dx-menu"><span aria-hidden="true">☰</span>Menu</button>
+<div id="dx-menu-back" aria-hidden="true"></div>
+<aside id="dx-menu" aria-label="Menu du site" aria-hidden="true">
+  <div class="dx-head"><strong>Diiwaanu Xassida Yi</strong><button class="dx-close" type="button" aria-label="Fermer le menu">×</button></div>
+  <nav aria-label="Liens du site">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li class="menu-group"><a href="actualites.html">Actualités</a>
+        <ul class="menu-sub">
+          <li><a href="agenda.html">Agenda mouride</a></li>
+          <li><a href="actualites.html">Journal</a></li>
+        </ul>
+      </li>
+      <li><a href="centenaire.html" aria-current="page">Centenaire</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="coran.html">Coran</a></li>
+      <li class="menu-group"><a href="enseignements.html">Enseignements</a>
+        <ul class="menu-sub">
+          <li><a href="99-noms.html">99 Noms</a></li>
+          <li><a href="mahfoz-2.html">Mahfoz 2</a></li>
+          <li><a href="nafila-du-jour.html">Nafila du jour</a></li>
+          <li><a href="nafilas.html">Nafilas</a></li>
+          <li><a href="taalif.html">Taalif — Xarnubi</a></li>
+          <li><a href="wird-mahfoz.html">Wird Mahfoz</a></li>
+        </ul>
+      </li>
+      <li><a href="etudes-khassaides.html">Études et recherches sur les Khassaïdes</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li class="menu-group"><a href="guides.html">Guides</a>
+        <ul class="menu-sub">
+        </ul>
+      </li>
+      <li><a href="intervenants.html">Intervenants</a></li>
+      <li class="menu-group"><a href="voie-mouride.html">La Voie Mouride</a>
+        <ul class="menu-sub">
+          <li><a href="voie-mouride.html#fondements">Fondements</a></li>
+          <li><a href="voie-mouride.html#lumiere">La Lumière de Touba</a></li>
+          <li><a href="voie-mouride.html#sous-rubriques">Sous-rubriques mourides</a></li>
+        </ul>
+      </li>
+      <li class="menu-group"><a href="livres.html">Livres</a>
+        <ul class="menu-sub">
+          <li><a href="bibliotheque.html">Bibliothèque</a></li>
+          <li><a href="bibliotheque-anglais.html">Anglais</a></li>
+          <li><a href="bibliotheque-arabe.html">Arabe</a></li>
+          <li><a href="bibliotheque-francais.html">Français</a></li>
+          <li><a href="bibliotheque-wolof.html">Wolof</a></li>
+        </ul>
+      </li>
+      <li class="menu-group"><a href="media.html">Média</a>
+        <ul class="menu-sub">
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="intervenants.html">Conférences</a></li>
+          <li><a href="conferences-bassirou-mbacke.html">Conférences — S. Bassirou Mbacke</a></li>
+          <li><a href="conferences-bousso-seck.html">Conférences — S. Bousso Seck</a></li>
+          <li><a href="conferences-djily-mbacke.html">Conférences — S. Djily Mbacke</a></li>
+          <li><a href="conferences-serigne-el-hadji-mbacke.html">Conférences — S. El Hadji Mbacké</a></li>
+          <li><a href="conferences-mame-mor-mbacke-amdy.html">Conférences — S. Mame Mor Amdy</a></li>
+          <li><a href="conferences-moustapha-fatma.html">Conférences — S. Moustapha Fatma</a></li>
+          <li><a href="conferences.html">Conférences — S. Moustapha Saliou</a></li>
+          <li><a href="conferences-saliou-sow.html">Conférences — S. Saliou Sow</a></li>
+          <li><a href="serigne-sam-mbaye.html">Conférences — S. Sam Mbaye</a></li>
+          <li><a href="fatwa.html">FATWA</a></li>
+          <li><a href="serigne-abdou-rahmane-mbacke.html">Les preches de Serigne Abdou Rahmane Mbacke</a></li>
+          <li><a href="rajaz.html">Rajaz</a></li>
+        </ul>
+      </li>
+      <li class="menu-group"><a href="rubriques.html">Plan du site</a>
+        <ul class="menu-sub">
+          <li><a href="recherche.html">Recherche globale</a></li>
+        </ul>
+      </li>
+      <li><a href="media.html#direct-youtube">YouTube</a></li>
+    </ul>
+  </nav>
+</aside>
+<script>(function(){var b=document.getElementById('dx-menu-btn'),m=document.getElementById('dx-menu'),k=document.getElementById('dx-menu-back');
+function t(o){m.classList.toggle('open',o);k.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);}
+b.onclick=function(){t(!m.classList.contains('open'))};k.onclick=function(){t(false)};m.querySelector('.dx-close').onclick=function(){t(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});})();</script>
 </body>
 </html>
 
