@@ -138,15 +138,27 @@
       .replace(/\p{M}/gu, '')
       .replace(/ـ/g, '');
 
+    /* Recherche tolérante : kh = x, dj = j, ou = u, lettres doublées, espaces
+       et tirets ignorés ; en arabe, formes de l’alif, ta marbouta et alif maqsoura unifiées. */
+    const fold = (value) => normalise(value)
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/kh/g, 'x')
+      .replace(/dj/g, 'j')
+      .replace(/ou/g, 'u')
+      .replace(/[\s'’`´\-_.,()]/g, '')
+      .replace(/(.)\1+/g, '$1');
+
     const apply = () => {
-      const query = normalise(state.query);
+      const query = fold(state.query);
       const visibleLimit = query ? rows.length : limit;
       let matching = 0;
       let shown = 0;
 
       rows.forEach((row) => {
-        const title = normalise(row.dataset.title);
-        const arabic = normalise(row.dataset.arabic);
+        const title = fold(row.dataset.title);
+        const arabic = fold(row.dataset.arabic);
         const lang = row.dataset.lang || '';
         const letter = (row.dataset.letter || '#').toUpperCase();
         const matchesQuery = !query || title.includes(query) || arabic.includes(query);
