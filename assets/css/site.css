@@ -3421,3 +3421,32 @@ input[type="search"]::placeholder {
 .btn.btn-gold-outline { background: #0B3324; color: #F8EBC0; }
 .btn.btn-gold-outline:hover { background: #FFD84D; color: #2B2105; }
 .hero-copy .note-links a { color: #FFD84D; }
+
+/* Page Média / YouTube : même largeur, vignettes régulières, actions claires (2026-12) */
+.youtube-direct {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+.youtube-direct > .section-head,
+.youtube-direct > .youtube-inline-player,
+.youtube-direct > .youtube-grid { grid-column: 1 / -1; }
+.youtube-direct .section-head { max-width: none; margin-bottom: 0; }
+.youtube-card {
+  background: linear-gradient(180deg, rgba(14, 58, 43, .96), rgba(8, 40, 29, .96));
+}
+.youtube-preview img { aspect-ratio: 16 / 9; object-fit: cover; }
+.preview-cta { display: none; }
+.youtube-actions a.btn,
+.youtube-card a.btn.btn-gold {
+  background: transparent;
+  color: #F8EBC0;
+  border: 1px solid rgba(201, 154, 46, .85);
+  box-shadow: none;
+}
+.youtube-actions a.btn:hover,
+.youtube-card a.btn.btn-gold:hover { background: rgba(255, 216, 77, .16); }
+@media (max-width: 760px) {
+  .youtube-direct { grid-template-columns: 1fr; }
+}
