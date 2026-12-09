@@ -2777,6 +2777,8 @@ footer a { color: var(--gold-light); }
 .fatwa-filters label {
   display: flex;
   flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
   flex-direction: column;
   gap: 6px;
   font-size: 14px;
@@ -2793,6 +2795,11 @@ footer a { color: var(--gold-light); }
   color: #FFF7E2;
   font: inherit;
   font-size: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
 }
 .fatwa-filters p {
   flex-basis: 100%;
@@ -2814,8 +2821,20 @@ footer a { color: var(--gold-light); }
   align-items: center;
   gap: 12px;
   margin: 0;
-  min-width: 260px;
+  min-width: min(260px, 100%);
 }
+.fatwa-author-link {
+  display: block;
+  max-width: 100%;
+  padding: 6px 10px 6px 6px;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: background .2s;
+}
+.fatwa-author-link:hover,
+.fatwa-author-link:focus-visible { background: rgba(201, 154, 46, 0.16); }
+.fatwa-author-link figcaption { overflow-wrap: anywhere; }
 .fatwa-authors img {
   width: 64px;
   height: 64px;
