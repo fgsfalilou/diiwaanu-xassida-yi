@@ -1,10 +1,10 @@
-// Ajout des rubriques mourides au site Diiwaanu Xassida Yi.
+﻿// Ajout des rubriques mourides au site Diiwaanu Xassida Yi.
 // Script local, sans dépendance : génère les nouvelles pages et met à jour
 // la navigation, le pied de page, l'accueil et le cache de toutes les pages.
 
 import 'dart:io';
 
-const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
+const String siteDir = r'C:\Users\akman\OneDrive\Documents\ChatGPT\New project\site-seo-publish';
 const String version = 'biblio105';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
 
@@ -34,6 +34,7 @@ const List<Item> navItems = <Item>[
     Item('Nafilas', 'nafilas.html'),
     Item('Nafila du jour', 'nafila-du-jour.html'),
     Item('99 Noms', '99-noms.html'),
+    Item('Wird Mahfoz', 'wird-mahfoz.html'),
   ]),
   Item('Média', 'media.html', <Item>[
     Item('Audio', 'audio.html'),
@@ -188,8 +189,6 @@ ${headBlock(slug, title, description)}
       <div class="ticker-group">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 21 h GMT) : 24,3 °C, couvert, vent 8,3 km/h, humidité 67 % (Open-Meteo)</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
@@ -199,8 +198,6 @@ ${headBlock(slug, title, description)}
         <span class="ticker-part ticker-part-khassida"><a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a></span>
       </div>      <div class="ticker-group" aria-hidden="true">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 21 h GMT) : 24,3 °C, couvert, vent 8,3 km/h, humidité 67 % (Open-Meteo)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -675,3 +672,6 @@ void main() {
   sitemapFile.writeAsStringSync(sitemap);
   stdout.writeln('Sitemap mis à jour : ${additions.length + 13} URL');
 }
+
+
+

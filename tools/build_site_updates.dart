@@ -1,10 +1,10 @@
-// Ajouts à la demande : à la une, agenda, sous-rubriques mourides,
+﻿// Ajouts à la demande : à la une, agenda, sous-rubriques mourides,
 // playlist audio et recherche globale statique. Aucune dépendance externe.
 
 import 'dart:convert';
 import 'dart:io';
 
-const String siteDir = r'C:\Users\akman\AppData\Local\Temp\opencode\diiwaanu-site';
+const String siteDir = r'C:\Users\akman\OneDrive\Documents\ChatGPT\New project\site-seo-publish';
 const String generatorDir = r'C:\Users\akman\Documents\khassida_app';
 const String version = 'biblio107';
 const String base = 'https://www.diiwaanu-xassida-yi.com';
@@ -39,6 +39,7 @@ const List<NavItem> navItems = <NavItem>[
     NavItem('Nafilas', 'nafilas.html'),
     NavItem('Nafila du jour', 'nafila-du-jour.html'),
     NavItem('99 Noms', '99-noms.html'),
+    NavItem('Wird Mahfoz', 'wird-mahfoz.html'),
   ]),
   NavItem('Média', 'media.html', <NavItem>[
     NavItem('Audio', 'audio.html'),
@@ -185,8 +186,6 @@ $scripts
       <div class="ticker-group">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 21 h GMT) : 24,3 °C, couvert, vent 8,3 km/h, humidité 67 % (Open-Meteo)</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
@@ -196,8 +195,6 @@ $scripts
         <span class="ticker-part ticker-part-khassida"><a class="ticker-link" href="index.html#khassida-du-jour">Khassida du jour : voir l’accueil</a></span>
       </div>      <div class="ticker-group" aria-hidden="true">
         <span class="ticker-part ticker-part-site"><a class="ticker-link" href="intervenants.html">Intervenants</a> : index Rajaz, conférences, FATWA et audio · 230 khassaïdes Rajaz à écouter en ligne · 61 questions-réponses FATWA, deux auteurs · 8 questions dans la FAQ</span>
-        <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-meteo">Météo Touba (29/11/2026, 21 h GMT) : 24,3 °C, couvert, vent 8,3 km/h, humidité 67 % (Open-Meteo)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -1075,6 +1072,30 @@ void updateSitemap() {
     <priority>0.8</priority>
   </url>
 ''',
+    'centenaire.html': '''
+  <url>
+    <loc>$base/centenaire.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+''',
+    'wird-mahfoz.html': '''
+  <url>
+    <loc>$base/wird-mahfoz.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+''',
+    'mahfoz-2.html': '''
+  <url>
+    <loc>$base/mahfoz-2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+''',
     'serigne-sam-mbaye.html': '''
   <url>
     <loc>$base/serigne-sam-mbaye.html</loc>
@@ -1178,6 +1199,7 @@ const String generatorMenu = r'''const List<MenuItem> kMenuItems = [
     MenuItem('Nafilas', 'nafilas.html'),
     MenuItem('Nafila du jour', 'nafila-du-jour.html'),
     MenuItem('99 Noms', '99-noms.html'),
+    MenuItem('Wird Mahfoz', 'wird-mahfoz.html'),
   ]),
   MenuItem('Média', 'media.html', [
     MenuItem('Audio', 'audio.html'),
@@ -1306,3 +1328,6 @@ void main() {
 
   stdout.writeln('Terminé : $version');
 }
+
+
+

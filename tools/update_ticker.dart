@@ -1,4 +1,4 @@
-// Met à jour le texte de la bande d’informations du site.
+﻿// Met à jour le texte de la bande d’informations du site.
 //
 // Pour changer les informations affichées : modifier les constantes ci-dessous,
 // puis lancer depuis la racine du dépôt du site :
@@ -150,3 +150,4 @@ void main(List<String> args) {
   stdout.writeln('Cache : $current -> $next ($bumps fichiers).');
   stdout.writeln('Prochaine valeur : $nextNext.');
 }
+

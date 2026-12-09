@@ -114,7 +114,7 @@ h1, h2, h3, h4, .serif {
   background-color: var(--night);
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.20), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .62), rgba(5, 10, 28, .88)),
+    linear-gradient(180deg, rgba(5, 28, 20, .62), rgba(5, 28, 20, .88)),
     url("../prayer_background.jpg"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-size: auto, auto, cover, auto;
@@ -133,7 +133,7 @@ h1, h2, h3, h4, .serif {
 .page-accueil .site-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.20), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .67), rgba(5, 10, 28, .91)),
+    linear-gradient(180deg, rgba(5, 28, 20, .67), rgba(5, 28, 20, .91)),
     url("../home_background.jpg"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
 }
@@ -621,7 +621,7 @@ section { padding: 28px 0; }
   border-color: rgba(201, 154, 46, .72);
   background-color: var(--ink);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .48) 0%, rgba(5, 10, 28, .88) 78%),
+    linear-gradient(180deg, rgba(5, 28, 20, .48) 0%, rgba(5, 28, 20, .88) 78%),
     url("../Fondecrandespallettes.jpg");
   background-position: center, center 42%;
   background-size: cover;
@@ -873,7 +873,7 @@ footer a { color: var(--gold-light); }
   border-radius: 10px;
   background-color: #0B1738;
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .86)),
+    linear-gradient(180deg, rgba(5, 28, 20, .72), rgba(5, 28, 20, .86)),
     url("../prayer_background.jpg"),
     linear-gradient(135deg, #0B1738 0%, #163A70 58%, #0B1738 100%);
   background-size: auto, cover, auto;
@@ -1254,7 +1254,7 @@ footer a { color: var(--gold-light); }
     radial-gradient(circle at var(--fx, 100%) var(--fy, 8%), rgba(201, 154, 46, .24), transparent 44%),
     repeating-linear-gradient(45deg, transparent 0 21px, rgba(201, 154, 46, .055) 21px 22px, transparent 22px 43px),
     repeating-linear-gradient(-45deg, transparent 0 21px, rgba(201, 154, 46, .055) 21px 22px, transparent 22px 43px),
-    linear-gradient(180deg, rgba(5, 10, 28, .60), rgba(5, 10, 28, .86)),
+    linear-gradient(180deg, rgba(5, 28, 20, .60), rgba(5, 28, 20, .86)),
     url("../prayer_background.jpg"),
     linear-gradient(150deg, var(--tile-a, #10265A), var(--tile-b, #0B1738));
   background-size: auto, 44px 44px, 44px 44px, auto, cover, auto;
@@ -1448,7 +1448,7 @@ footer a { color: var(--gold-light); }
   border-color: rgba(201, 154, 46, .62);
   background-color: var(--ink);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .72), rgba(5, 28, 20, .90)),
     url("../prayer_background.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1474,7 +1474,7 @@ footer a { color: var(--gold-light); }
 .menu-panel {
   background-color: #050A1C;
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .60), rgba(5, 10, 28, .84)),
+    linear-gradient(180deg, rgba(5, 28, 20, .60), rgba(5, 28, 20, .84)),
     url("../prayer_background.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1490,7 +1490,7 @@ footer a { color: var(--gold-light); }
   background-image: none;
 }
 .menu-toggle {
-  background-color: rgba(5, 10, 28, .52);
+  background-color: rgba(5, 28, 20, .52);
   background-image: none;
 }
 .menu-panel a:hover,
@@ -1513,7 +1513,7 @@ footer a { color: var(--gold-light); }
   border-radius: var(--radius);
   background-color: var(--ink);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .92)),
+    linear-gradient(180deg, rgba(5, 28, 20, .72), rgba(5, 28, 20, .92)),
     url("../Fondecrandespallettes.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1539,9 +1539,9 @@ footer a { color: var(--gold-light); }
   padding: clamp(14px, 2.5vw, 22px);
   border: 1px solid rgba(201, 154, 46, .48);
   border-radius: var(--radius);
-  background-color: rgba(5, 10, 28, .88);
+  background-color: rgba(5, 28, 20, .88);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .92), rgba(5, 10, 28, .96)),
+    linear-gradient(180deg, rgba(5, 28, 20, .92), rgba(5, 28, 20, .96)),
     url("../Fondecrandespallettes.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1555,7 +1555,7 @@ footer a { color: var(--gold-light); }
   border-radius: 16px;
   background-color: rgba(10, 20, 50, .86);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .48) 0%, rgba(5, 10, 28, .88) 78%),
+    linear-gradient(180deg, rgba(5, 28, 20, .48) 0%, rgba(5, 28, 20, .88) 78%),
     url("../Fondecrandespallettes.jpg");
   background-size: cover;
   background-position: center, center 42%;
@@ -1615,9 +1615,9 @@ footer a { color: var(--gold-light); }
   padding: clamp(14px, 2.4vw, 20px);
   border: 1px solid rgba(201, 154, 46, .42);
   border-radius: var(--radius);
-  background-color: rgba(5, 10, 28, .82);
+  background-color: rgba(5, 28, 20, .82);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .90), rgba(5, 10, 28, .95)),
+    linear-gradient(180deg, rgba(5, 28, 20, .90), rgba(5, 28, 20, .95)),
     url("../prayer_background.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1644,7 +1644,7 @@ footer a { color: var(--gold-light); }
 .notify-form label, .form-status { color: #E7F0E6; }
 .notify-form input {
   border-color: rgba(201, 154, 46, .45);
-  background: rgba(5, 10, 28, .65);
+  background: rgba(5, 28, 20, .65);
   color: #FFF7E2;
 }
 .notify-form input::placeholder { color: rgba(231, 240, 230, .65); }
@@ -1655,7 +1655,7 @@ footer a { color: var(--gold-light); }
   padding: clamp(12px, 2vw, 18px);
   border: 1px solid rgba(201, 154, 46, .32);
   border-radius: var(--radius);
-  background: rgba(5, 10, 28, .32);
+  background: rgba(5, 28, 20, .32);
 }
 .rubrique {
   padding: clamp(12px, 2vw, 18px);
@@ -1678,7 +1678,7 @@ footer a { color: var(--gold-light); }
   position: relative;
   background-color: var(--ink);
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .88), rgba(5, 10, 28, .96)),
+    linear-gradient(180deg, rgba(5, 28, 20, .88), rgba(5, 28, 20, .96)),
     url("../prayer_background.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1688,7 +1688,7 @@ footer a { color: var(--gold-light); }
   padding: clamp(14px, 2.4vw, 26px);
   border: 1px solid rgba(201, 154, 46, .58);
   border-radius: 24px;
-  background: rgba(5, 10, 28, .62);
+  background: rgba(5, 28, 20, .62);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .30);
 }
 #rubriques-site .wrap::before, #apercus .wrap::before {
@@ -1856,7 +1856,7 @@ footer a { color: var(--gold-light); }
   padding: 14px;
   border: 1px solid rgba(201, 154, 46, .42);
   border-radius: 16px;
-  background: rgba(5, 10, 28, .62);
+  background: rgba(5, 28, 20, .62);
 }
 .agenda-past summary {
   display: flex;
@@ -1880,7 +1880,7 @@ footer a { color: var(--gold-light); }
   padding: clamp(16px, 2.4vw, 22px);
   border: 1px solid rgba(201, 154, 46, .62);
   border-radius: 18px;
-  background: rgba(5, 10, 28, .94);
+  background: rgba(5, 28, 20, .94);
   box-shadow: 0 16px 36px rgba(0, 0, 0, .30);
 }
 .player-panel h2 { margin: 0 0 10px; color: #FFF7E2; font-size: 1.22rem; }
@@ -1967,7 +1967,7 @@ footer a { color: var(--gold-light); }
   padding: clamp(18px, 3vw, 28px);
   border: 1px solid rgba(201, 154, 46, .58);
   border-radius: 20px;
-  background: rgba(5, 10, 28, .86);
+  background: rgba(5, 28, 20, .86);
 }
 .search-panel label { display: block; margin-bottom: 8px; color: #FFF7E2; font-weight: 800; }
 .search-panel input {
@@ -1976,7 +1976,7 @@ footer a { color: var(--gold-light); }
   padding: 12px 14px;
   border: 1px solid rgba(201, 154, 46, .55);
   border-radius: 12px;
-  background: rgba(5, 10, 28, .70);
+  background: rgba(5, 28, 20, .70);
   color: #FFF7E2;
   font-size: 1rem;
 }
@@ -2042,7 +2042,7 @@ footer a { color: var(--gold-light); }
   padding: 10px 14px;
   border: 1px solid rgba(201, 154, 46, .62);
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(10, 20, 50, .94), rgba(5, 10, 28, .94));
+  background: linear-gradient(135deg, rgba(10, 20, 50, .94), rgba(5, 28, 20, .94));
   box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
   color: #FFF7E2;
   font-size: 1rem;
@@ -2072,7 +2072,7 @@ footer a { color: var(--gold-light); }
   overflow: hidden;
   background:
     radial-gradient(circle at 100% 8%, rgba(247, 230, 168, .24), transparent 54%),
-    linear-gradient(135deg, rgba(10, 20, 50, .96), rgba(5, 10, 28, .96));
+    linear-gradient(135deg, rgba(10, 20, 50, .96), rgba(5, 28, 20, .96));
 }
 .mouride-btn-taalif > span:not(.mouride-btn-num):not(.mouride-btn-call) {
   position: relative;
@@ -2140,7 +2140,7 @@ footer a { color: var(--gold-light); }
   padding: 8px 10px;
   border: 1px solid var(--gold-line);
   border-radius: 12px;
-  background: rgba(5, 10, 28, .9);
+  background: rgba(5, 28, 20, .9);
   color: #FFF7E2;
   font-size: 1rem;
   font-weight: 700;
@@ -2247,7 +2247,7 @@ footer a { color: var(--gold-light); }
   border: 1px solid rgba(201, 154, 46, .44);
   border-top: 3px solid rgba(201, 154, 46, .72);
   border-radius: var(--radius);
-  background: rgba(5, 10, 28, .78);
+  background: rgba(5, 28, 20, .78);
 }
 .info-copy h2 { margin: 8px 0 10px; color: #FFF7E2; font-size: clamp(1.4rem, 4vw, 1.9rem); }
 .info-copy p { margin: 0; color: #E7F0E6; }
@@ -2315,7 +2315,7 @@ footer a { color: var(--gold-light); }
   padding: 28px 20px 20px;
   border: 1px solid var(--gold);
   border-radius: 18px;
-  background: rgba(5, 10, 28, .97);
+  background: rgba(5, 28, 20, .97);
   color: #FFF7E2;
   text-align: center;
 }
@@ -2367,7 +2367,7 @@ footer a { color: var(--gold-light); }
   border: 1px solid rgba(201, 154, 46, .42);
   border-top: 3px solid rgba(201, 154, 46, .72);
   border-radius: var(--radius);
-  background: rgba(5, 10, 28, .78);
+  background: rgba(5, 28, 20, .78);
   scroll-margin-top: 24px;
 }
 .youtube-preview {
@@ -2382,7 +2382,7 @@ footer a { color: var(--gold-light); }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 10, 28, 0) 45%, rgba(5, 10, 28, .82));
+  background: linear-gradient(180deg, rgba(5, 28, 20, 0) 45%, rgba(5, 28, 20, .82));
 }
 .youtube-preview img {
   display: block;
@@ -2402,7 +2402,7 @@ footer a { color: var(--gold-light); }
   transform: translate(-50%, -50%);
   border: 2px solid rgba(201, 154, 46, .95);
   border-radius: 50%;
-  background: rgba(5, 10, 28, .72);
+  background: rgba(5, 28, 20, .72);
   color: var(--gold-light);
   font-size: 1.5rem;
   padding-left: 4px;
@@ -2466,7 +2466,7 @@ footer a { color: var(--gold-light); }
 .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serigne-moustapha-saliou-clair.jpg"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
@@ -2475,7 +2475,7 @@ footer a { color: var(--gold-light); }
 .conf-stage {
   padding: clamp(16px, 2.5vw, 30px) 0 24px;
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serigne-moustapha-saliou-clair.jpg");
   background-size: auto, cover;
   background-position: center, center 30%;
@@ -2489,7 +2489,7 @@ footer a { color: var(--gold-light); }
   padding: clamp(18px, 3vw, 28px);
   border: 1px solid rgba(201, 154, 46, .58);
   border-radius: 20px;
-  background: rgba(5, 10, 28, .86);
+  background: rgba(5, 28, 20, .86);
 }
 .conf-intro h2 { margin: 8px 0 12px; color: #FFF7E2; font-size: clamp(1.35rem, 4vw, 1.9rem); }
 .conf-intro p { margin: 0 0 10px; color: #E7F0E6; }
@@ -2511,7 +2511,7 @@ footer a { color: var(--gold-light); }
   margin: 22px 0 0;
   padding: 14px;
   border-radius: 14px;
-  background: rgba(5, 10, 28, .78);
+  background: rgba(5, 28, 20, .78);
   color: #E7F0E6;
 }
 .conf-note a { color: var(--gold-light); font-weight: 700; }
@@ -2550,7 +2550,7 @@ footer a { color: var(--gold-light); }
   padding: 8px 12px;
   border: 1px solid rgba(201, 154, 46, .38);
   border-radius: 999px;
-  background: rgba(5, 10, 28, .72);
+  background: rgba(5, 28, 20, .72);
   color: #FFF7E2;
   font-size: 1rem;
 }
@@ -2571,7 +2571,7 @@ footer a { color: var(--gold-light); }
   padding: 14px;
   border-left: 3px solid var(--gold);
   border-radius: 12px;
-  background: rgba(5, 10, 28, .72);
+  background: rgba(5, 28, 20, .72);
   color: #E7F0E6;
   font-size: 1rem;
 }
@@ -2579,7 +2579,7 @@ footer a { color: var(--gold-light); }
   margin-bottom: 16px;
   border: 1px solid rgba(201, 154, 46, .42);
   border-radius: 14px;
-  background: rgba(5, 10, 28, .78);
+  background: rgba(5, 28, 20, .78);
 }
 .taalif-jump summary {
   display: flex;
@@ -2622,7 +2622,7 @@ footer a { color: var(--gold-light); }
   border-radius: var(--radius);
   background:
     radial-gradient(circle at 100% 0, rgba(201, 154, 46, .12), transparent 46%),
-    rgba(5, 10, 28, .82);
+    rgba(5, 28, 20, .82);
   box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
 }
 .taalif-sheet header { margin-bottom: 14px; }
@@ -2666,14 +2666,14 @@ footer a { color: var(--gold-light); }
 .conf-saliou .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serigne-saliou-sow.png"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
 }
 .conf-saliou .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serigne-saliou-sow.png");
 }
 
@@ -2681,14 +2681,14 @@ footer a { color: var(--gold-light); }
 .conf-bousso .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serigneboussoseck.png"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
 }
 .conf-bousso .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serigneboussoseck.png");
 }
 
@@ -2696,14 +2696,14 @@ footer a { color: var(--gold-light); }
 .conf-bassirou .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serignebassiroumbackexelcom.png"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
 }
 .conf-bassirou .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serignebassiroumbackexelcom.png");
 }
 
@@ -2711,14 +2711,14 @@ footer a { color: var(--gold-light); }
 .conf-djily .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serignedjilymbacke.png"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
 }
 .conf-djily .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serignedjilymbacke.png");
 }
 
@@ -2732,7 +2732,7 @@ footer a { color: var(--gold-light); }
   padding: 16px;
   border: 1px solid rgba(201, 154, 46, 0.45);
   border-radius: 18px;
-  background: rgba(5, 10, 28, 0.35);
+  background: rgba(5, 28, 20, 0.35);
 }
 .rajaz-filters label {
   display: flex;
@@ -2772,7 +2772,7 @@ footer a { color: var(--gold-light); }
   padding: 16px;
   border: 1px solid rgba(201, 154, 46, 0.45);
   border-radius: 18px;
-  background: rgba(5, 10, 28, 0.35);
+  background: rgba(5, 28, 20, 0.35);
 }
 .fatwa-filters label {
   display: flex;
@@ -2822,7 +2822,7 @@ footer a { color: var(--gold-light); }
   padding: 4px;
   border: 1px solid rgba(201, 154, 46, 0.65);
   border-radius: 14px;
-  background: rgba(5, 10, 28, 0.55);
+  background: rgba(5, 28, 20, 0.55);
   object-fit: contain;
 }
 .fatwa-authors figcaption {
@@ -3097,14 +3097,14 @@ body.ticker-hidden .ticker { display: none; }
 .conf-fatma .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serignemoustaphafatma.png"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
 }
 .conf-fatma .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serignemoustaphafatma.png");
 }
 
@@ -3112,14 +3112,14 @@ body.ticker-hidden .ticker { display: none; }
 .conf-amdy .conf-header {
   background-image:
     radial-gradient(circle at 88% 0%, rgba(201,154,46,.22), transparent 42%),
-    linear-gradient(180deg, rgba(5, 10, 28, .34), rgba(5, 10, 28, .76)),
+    linear-gradient(180deg, rgba(5, 28, 20, .34), rgba(5, 28, 20, .76)),
     url("../conferences/serignemamemoramdy.png"),
     linear-gradient(155deg, var(--night), var(--green-2) 70%, var(--night-2));
   background-position: center, center, center 38%, center;
 }
 .conf-amdy .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .30), rgba(5, 10, 28, .78) 62%, rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .30), rgba(5, 28, 20, .78) 62%, rgba(5, 28, 20, .90)),
     url("../conferences/serignemamemoramdy.png");
 }
 
@@ -3132,7 +3132,7 @@ body.ticker-hidden .ticker { display: none; }
   padding: clamp(16px, 2.4vw, 22px);
   border: 1px solid rgba(201, 154, 46, .62);
   border-radius: 18px;
-  background: rgba(5, 10, 28, .94);
+  background: rgba(5, 28, 20, .94);
   box-shadow: 0 16px 36px rgba(0, 0, 0, .30);
 }
 .lyrics-player h2 { margin: 0 0 10px; color: #FFF7E2; font-size: 1.22rem; }
@@ -3196,7 +3196,7 @@ body.ticker-hidden .ticker { display: none; }
   padding: 16px;
   border: 1px solid rgba(201, 154, 46, .45);
   border-radius: 18px;
-  background: rgba(5, 10, 28, .35);
+  background: rgba(5, 28, 20, .35);
 }
 .lyrics-filters label {
   display: flex;
@@ -3313,7 +3313,7 @@ body.ticker-hidden .ticker { display: none; }
   padding: 8px 14px;
   border: 1px solid var(--gold-line);
   border-radius: 999px;
-  background: rgba(5, 10, 28, .72);
+  background: rgba(5, 28, 20, .72);
   color: var(--gold-light);
   font: 600 .95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -3324,7 +3324,7 @@ body.ticker-hidden .ticker { display: none; }
 .conf-abdou-rahmane .conf-intro { grid-template-columns: 1fr; }
 .conf-abdou-rahmane .conf-header {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .32), rgba(5, 10, 28, .82)),
+    linear-gradient(180deg, rgba(5, 28, 20, .32), rgba(5, 28, 20, .82)),
     url("../conferences/serigne-abdou-rahmane-mbacke.png");
   background-size: cover;
   background-position: center 30%;
@@ -3332,7 +3332,7 @@ body.ticker-hidden .ticker { display: none; }
 }
 .conf-abdou-rahmane .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .44), rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .44), rgba(5, 28, 20, .90)),
     url("../conferences/serigne-abdou-rahmane-mbacke.png");
   background-size: auto, cover;
   background-position: center, center 35%;
@@ -3354,7 +3354,7 @@ input[type="search"]::placeholder {
 .conf-sam-mbaye .conf-header {
   min-height: clamp(250px, 36vw, 380px);
   background-image:
-    linear-gradient(90deg, rgba(5, 10, 28, .72), rgba(5, 10, 28, .18)),
+    linear-gradient(90deg, rgba(5, 28, 20, .72), rgba(5, 28, 20, .18)),
     url("../conferences/serigne-sam-mbaye.png");
   background-size: auto, auto 100%;
   background-position: center, right center;
@@ -3362,11 +3362,62 @@ input[type="search"]::placeholder {
 }
 .conf-sam-mbaye .conf-stage {
   background-image:
-    linear-gradient(180deg, rgba(5, 10, 28, .44), rgba(5, 10, 28, .90)),
+    linear-gradient(180deg, rgba(5, 28, 20, .44), rgba(5, 28, 20, .90)),
     url("../conferences/serigne-sam-mbaye.png");
   background-size: auto, cover;
   background-position: center, center 35%;
   background-repeat: no-repeat;
 }
 
+/* ===== Harmonisation 2026-12 : palette verte et dorée, comme l'application ===== */
+.ticker {
+  background: #0B1F16;
+  color: #F5E6B8;
+  border-bottom-color: rgba(255, 216, 77, .55);
+}
+.ticker-badge { background: #FFD84D; color: #2B2105; }
+.ticker-button { background: #0B1F16; color: #FFD84D; border-color: rgba(255, 216, 77, .45); }
+.ticker-part-site { color: #F5E6B8; }
+.ticker-part-agenda { color: #FFD84D; }
+.ticker-part-chiffres { color: #D3E6DA; }
+.ticker-part-khassida { color: #9BE3B7; }
+.ticker-part-change { color: #F0C9A0; }
 
+.mouride-actions .mouride-btn,
+.menu-raccourcis a {
+  background: linear-gradient(160deg, #14503A, #0B3324);
+  color: #F8EBC0;
+  border: 1px solid rgba(240, 210, 122, .55);
+  box-shadow: inset 0 0 0 1px rgba(255, 216, 77, .08);
+}
+.mouride-actions .mouride-btn:hover,
+.menu-raccourcis a:hover {
+  background: linear-gradient(135deg, #FFD84D, #E2A515);
+  color: #2B2105;
+}
+.mouride-actions .mouride-btn-num { background: rgba(255, 216, 77, .16); color: #FFD84D; }
+
+/* Haut de page : un seul bouton plein, les autres en contour */
+.hero-actions .btn-gold-outline,
+.hero-actions .btn-gold-outline:hover {
+  background: rgba(11, 51, 36, .72);
+  color: #F8EBC0;
+  border: 1.5px solid #E5C25B;
+  box-shadow: none;
+}
+.hero-actions .btn-gold-outline:hover { background: #FFD84D; color: #2B2105; }
+/* « Bientôt sur Google Play » : clairement indisponible */
+#play-store, .btn[aria-disabled="true"] {
+  background: rgba(255, 255, 255, .06);
+  color: #C9C2A4;
+  border: 1.5px dashed rgba(229, 194, 91, .55);
+  box-shadow: none;
+  cursor: default;
+  font-weight: 700;
+}
+#play-store:hover, .btn[aria-disabled="true"]:hover { transform: none; }
+.hero-copy h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1.05; margin-bottom: .5rem; }
+.hero-copy .lead { margin-top: .4rem; }
+.btn.btn-gold-outline { background: #0B3324; color: #F8EBC0; }
+.btn.btn-gold-outline:hover { background: #FFD84D; color: #2B2105; }
+.hero-copy .note-links a { color: #FFD84D; }

@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 // À lancer depuis la racine du dépôt : dart run tools/audit_site.dart
 final dir = Directory.current.path;
@@ -727,3 +727,4 @@ void main() {
   }
   stdout.writeln('Pages : ${files.length} · URLs sitemap : ${locs.length} · Index recherche : $entrees · Problèmes : $problems');
 }
+
