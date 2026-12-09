@@ -149,6 +149,12 @@ const up=$('#up');addEventListener('scroll',()=>up.style.display=scrollY>500?'bl
 #dx-menu ul ul a{padding:8px 4px!important;border:0!important;color:#F7E6A8!important;font-weight:700!important}
 #dx-menu a:hover,#dx-menu a:focus-visible,#dx-menu a[aria-current="page"]{border-color:#C9A227!important;color:#F7E6A8!important;background:rgba(201,154,46,.22)!important}
 #dx-menu-btn{top:auto!important;right:auto!important;left:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+#dx-menu details{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#dx-menu summary{display:flex!important;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px!important;border:1px solid rgba(247,230,168,.22)!important;border-radius:12px!important;color:#F7F4E9!important;font:700 16px/1.3 Georgia,serif!important;cursor:pointer;list-style:none!important;background:transparent!important}
+#dx-menu summary::-webkit-details-marker{display:none}
+#dx-menu summary::after{content:"▾";color:#F7E6A8;transition:transform .2s}
+#dx-menu details:not([open])>summary::after{transform:rotate(-90deg)}
+#dx-menu details[open]>summary,#dx-menu summary:hover{border-color:#C9A227!important;background:rgba(201,154,46,.20)!important;color:#F7E6A8!important}
 </style>
 <button id="dx-menu-btn" type="button" aria-expanded="false" aria-controls="dx-menu"><span aria-hidden="true">☰</span>Menu</button>
 <div id="dx-menu-back" aria-hidden="true"></div>
@@ -157,17 +163,33 @@ const up=$('#up');addEventListener('scroll',()=>up.style.display=scrollY>500?'bl
   <nav aria-label="Liens du site">
     <ul>
       <li><a href="index.html">Accueil</a></li>
-      <li class="menu-group"><a href="actualites.html">Actualités</a>
+      <li class="menu-group"><details><summary>Actualités</summary>
         <ul class="menu-sub">
           <li><a href="agenda.html">Agenda mouride</a></li>
           <li><a href="actualites.html">Journal</a></li>
         </ul>
-      </li>
+      </details></li>
       <li><a href="centenaire.html">Centenaire</a></li>
+      <li class="menu-group"><details><summary>Conférences</summary>
+        <ul class="menu-sub">
+          <li><a href="intervenants.html">Tous les intervenants</a></li>
+          <li><a href="conferences-bassirou-mbacke.html">Serigne Bassirou Mbacke</a></li>
+          <li><a href="conferences-bousso-seck.html">Serigne Bousso Seck</a></li>
+          <li><a href="conferences-djily-mbacke.html">Serigne Djily Mbacke</a></li>
+          <li><a href="conferences-serigne-el-hadji-mbacke.html">Serigne El Hadji Mbacké</a></li>
+          <li><a href="conferences-mame-mor-mbacke-amdy.html">Serigne Mame Mor Mbacke Amdy</a></li>
+          <li><a href="conferences-moustapha-fatma.html">Serigne Moustapha Fatma</a></li>
+          <li><a href="conferences.html">Serigne Moustapha Saliou</a></li>
+          <li><a href="conferences-saliou-sow.html">Serigne Saliou Sow</a></li>
+          <li><a href="serigne-sam-mbaye.html">Serigne Sam Mbaye</a></li>
+          <li><a href="serigne-abdou-rahmane-mbacke.html">Prêches de Serigne Abdou Rahmane Mbacke</a></li>
+        </ul>
+      </details></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="coran.html">Coran</a></li>
-      <li class="menu-group"><a href="enseignements.html">Enseignements</a>
+      <li class="menu-group"><details open><summary>Enseignements</summary>
         <ul class="menu-sub">
+          <li><a href="enseignements.html">Tout voir</a></li>
           <li><a href="99-noms.html">99 Noms</a></li>
           <li><a href="mahfoz-2.html">Mahfoz 2</a></li>
           <li><a href="nafila-du-jour.html">Nafila du jour</a></li>
@@ -175,54 +197,44 @@ const up=$('#up');addEventListener('scroll',()=>up.style.display=scrollY>500?'bl
           <li><a href="taalif.html">Taalif — Xarnubi</a></li>
           <li><a href="wird-mahfoz.html" aria-current="page">Wird Mahfoz</a></li>
         </ul>
-      </li>
+      </details></li>
       <li><a href="etudes-khassaides.html">Études et recherches sur les Khassaïdes</a></li>
       <li><a href="faq.html">FAQ</a></li>
-      <li class="menu-group"><a href="guides.html">Guides</a>
-        <ul class="menu-sub">
-        </ul>
-      </li>
+      <li><a href="guides.html">Guides</a></li>
       <li><a href="intervenants.html">Intervenants</a></li>
-      <li class="menu-group"><a href="voie-mouride.html">La Voie Mouride</a>
+      <li class="menu-group"><details><summary>La Voie Mouride</summary>
         <ul class="menu-sub">
+          <li><a href="voie-mouride.html">Tout voir</a></li>
           <li><a href="voie-mouride.html#fondements">Fondements</a></li>
           <li><a href="voie-mouride.html#lumiere">La Lumière de Touba</a></li>
           <li><a href="voie-mouride.html#sous-rubriques">Sous-rubriques mourides</a></li>
         </ul>
-      </li>
-      <li class="menu-group"><a href="livres.html">Livres</a>
+      </details></li>
+      <li class="menu-group"><details><summary>Livres</summary>
         <ul class="menu-sub">
+          <li><a href="livres.html">Tout voir</a></li>
           <li><a href="bibliotheque.html">Bibliothèque</a></li>
           <li><a href="bibliotheque-anglais.html">Anglais</a></li>
           <li><a href="bibliotheque-arabe.html">Arabe</a></li>
           <li><a href="bibliotheque-francais.html">Français</a></li>
           <li><a href="bibliotheque-wolof.html">Wolof</a></li>
         </ul>
-      </li>
-      <li class="menu-group"><a href="media.html">Média</a>
+      </details></li>
+      <li class="menu-group"><details><summary>Média</summary>
         <ul class="menu-sub">
+          <li><a href="media.html">Tout voir</a></li>
           <li><a href="audio.html">Audio</a></li>
-          <li><a href="intervenants.html">Conférences</a></li>
-          <li><a href="conferences-bassirou-mbacke.html">Conférences — S. Bassirou Mbacke</a></li>
-          <li><a href="conferences-bousso-seck.html">Conférences — S. Bousso Seck</a></li>
-          <li><a href="conferences-djily-mbacke.html">Conférences — S. Djily Mbacke</a></li>
-          <li><a href="conferences-serigne-el-hadji-mbacke.html">Conférences — S. El Hadji Mbacké</a></li>
-          <li><a href="conferences-mame-mor-mbacke-amdy.html">Conférences — S. Mame Mor Amdy</a></li>
-          <li><a href="conferences-moustapha-fatma.html">Conférences — S. Moustapha Fatma</a></li>
-          <li><a href="conferences.html">Conférences — S. Moustapha Saliou</a></li>
-          <li><a href="conferences-saliou-sow.html">Conférences — S. Saliou Sow</a></li>
-          <li><a href="serigne-sam-mbaye.html">Conférences — S. Sam Mbaye</a></li>
           <li><a href="fatwa.html">FATWA</a></li>
-          <li><a href="serigne-abdou-rahmane-mbacke.html">Les preches de Serigne Abdou Rahmane Mbacke</a></li>
           <li><a href="rajaz.html">Rajaz</a></li>
+          <li><a href="media.html#direct-youtube">YouTube</a></li>
         </ul>
-      </li>
-      <li class="menu-group"><a href="rubriques.html">Plan du site</a>
+      </details></li>
+      <li class="menu-group"><details><summary>Plan du site</summary>
         <ul class="menu-sub">
+          <li><a href="rubriques.html">Tout voir</a></li>
           <li><a href="recherche.html">Recherche globale</a></li>
         </ul>
-      </li>
-      <li><a href="media.html#direct-youtube">YouTube</a></li>
+      </details></li>
     </ul>
   </nav>
 </aside>

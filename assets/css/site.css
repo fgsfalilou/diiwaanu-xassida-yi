@@ -3479,3 +3479,33 @@ input[type="search"]::placeholder {
   background: var(--gold-light);
   border-color: var(--gold);
 }
+
+/* Menu déroulant : chaque rubrique s'ouvre d'un appui et montre ses pages. */
+.menu-panel details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border: 1px solid rgba(247,230,168,.22);
+  border-radius: 12px;
+  color: #F7F4E9;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.menu-panel details > summary::-webkit-details-marker { display: none; }
+.menu-panel details > summary::after {
+  content: "▾";
+  color: var(--gold-light);
+  font-size: 1.1em;
+  transition: transform .2s ease;
+}
+.menu-panel details:not([open]) > summary::after { transform: rotate(-90deg); }
+.menu-panel details[open] > summary,
+.menu-panel details > summary:hover {
+  border-color: var(--gold);
+  background-color: rgba(201,154,46,.20);
+  color: var(--gold-light);
+}
