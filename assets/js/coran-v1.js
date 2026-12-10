@@ -20,7 +20,8 @@
   let verseCount = 7;
   let active = null;
   let follow = false;
-  let showTranslation = true;
+  // Par défaut : texte continu comme un mushaf, sans traduction.
+  let showTranslation = false;
   let fontScale = 1;
   let busy = false;
   let requestId = 0;
@@ -232,4 +233,8 @@
       renderVerses((chapters && chapters[chapter - 1] && chapters[chapter - 1].verses) || Array.from(ayahs.querySelectorAll('.q-ayah-text')).map(p => p.textContent || ''));
     });
   }
+  // Au chargement, la sourate affichée (Al-Fatiha) passe en texte continu ;
+  // sa traduction est gardée pour le bouton « Traduction ».
+  translations = Array.from(ayahs.querySelectorAll('.q-ayah-tr')).map(p => p.textContent || '');
+  renderVerses(Array.from(ayahs.querySelectorAll('.q-ayah-text')).map(p => p.textContent || ''));
 })();
