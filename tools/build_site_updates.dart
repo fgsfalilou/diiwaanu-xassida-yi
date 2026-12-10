@@ -39,7 +39,7 @@ const List<NavItem> navItems = <NavItem>[
     NavItem('Nafilas', 'nafilas.html'),
     NavItem('Nafila du jour', 'nafila-du-jour.html'),
     NavItem('99 Noms', '99-noms.html'),
-    NavItem('Wird Mahfoz', 'wird-mahfoz.html'),
+    NavItem('Wird Mahfoz', 'mahfoz-2.html'),
   ]),
   NavItem('Média', 'media.html', <NavItem>[
     NavItem('Audio', 'audio.html'),
@@ -1199,7 +1199,7 @@ const String generatorMenu = r'''const List<MenuItem> kMenuItems = [
     MenuItem('Nafilas', 'nafilas.html'),
     MenuItem('Nafila du jour', 'nafila-du-jour.html'),
     MenuItem('99 Noms', '99-noms.html'),
-    MenuItem('Wird Mahfoz', 'wird-mahfoz.html'),
+    MenuItem('Wird Mahfoz', 'mahfoz-2.html'),
   ]),
   MenuItem('Média', 'media.html', [
     MenuItem('Audio', 'audio.html'),

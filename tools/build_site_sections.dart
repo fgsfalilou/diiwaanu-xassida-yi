@@ -34,7 +34,7 @@ const List<Item> navItems = <Item>[
     Item('Nafilas', 'nafilas.html'),
     Item('Nafila du jour', 'nafila-du-jour.html'),
     Item('99 Noms', '99-noms.html'),
-    Item('Wird Mahfoz', 'wird-mahfoz.html'),
+    Item('Wird Mahfoz', 'mahfoz-2.html'),
   ]),
   Item('Média', 'media.html', <Item>[
     Item('Audio', 'audio.html'),
