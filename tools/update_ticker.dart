@@ -27,7 +27,7 @@ const changeInfo = '1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marc
 // END AUTO CHANGE
 
 const agendaInfo = '<a class="ticker-link" href="agenda.html">Agenda</a> '
-    ': prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab';
+    ': prochain repère calculé le 5 janvier 2027 — Isra et Miraj / Kazu Rajab';
 
 const chiffresInfo = '236 conférences en ligne · '
     '<a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · '

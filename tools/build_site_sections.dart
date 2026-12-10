@@ -191,7 +191,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
+        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 5 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> · 40 intervenants · 1470 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -201,7 +201,7 @@ ${headBlock(slug, title, description)}
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
+        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 5 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> · 40 intervenants · 1470 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>

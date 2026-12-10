@@ -86,7 +86,7 @@ void main() {
     }
     if (!html.contains('humidité ') ||
         !html.contains('XOF') ||
-        !html.contains('6 janvier 2027') ||
+        !html.contains('5 janvier 2027') ||
         !html.contains('236 conférences') ||
         !html.contains('1468 entrées')) {
       stdout.writeln('BANDE $name : informations enrichies absentes');

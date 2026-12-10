@@ -188,7 +188,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
+        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 5 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> · 40 intervenants · 1470 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -198,7 +198,7 @@ $scripts
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-change">1 USD ≈ 599,31 XOF, taux indicatif et non le cours du marché au Sénégal (exchangerate-api, 29/11/2026)</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
-        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 6 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
+        <span class="ticker-part ticker-part-agenda"><a class="ticker-link" href="agenda.html">Agenda</a> : prochain repère calculé le 5 janvier 2027 — Isra et Miraj / Kazu Rajab</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
         <span class="ticker-part ticker-part-chiffres">236 conférences en ligne · <a class="ticker-link" href="xassida-lyrics.html">20 vidéos Xassida Lyrics</a> · <a class="ticker-link" href="audio.html">974 pistes audio · 590 générales · 116 Serigne Abdou Rahmane · 268 Serigne Sam Mbaye</a> · 40 intervenants · 1470 entrées dans la recherche locale, lecture en ligne, aucun téléchargement</span>
         <span class="ticker-dot" aria-hidden="true">◆</span>
@@ -333,7 +333,7 @@ const String agendaBody = '''
         <p>Dates grégoriennes calculées par l’application, avec la date hijri et le nom français utilisé dans l’application.</p>
       </div>
       <ul class="agenda-list">
-        <li class="agenda-row"><span class="agenda-date">6 janvier 2027</span><div><strong>Isra et Miraj</strong><p>27 Rajab</p></div></li>
+        <li class="agenda-row"><span class="agenda-date">5 janvier 2027</span><div><strong>Isra et Miraj</strong><p>27 Rajab</p></div></li>
         <li class="agenda-row"><span class="agenda-date">9 février 2027</span><div><strong>Début du Ramadan</strong><p>1 Ramadan</p></div></li>
         <li class="agenda-row"><span class="agenda-date">7 mars 2027</span><div><strong>Laylat al-Qadr</strong><p>27 Ramadan</p></div></li>
         <li class="agenda-row"><span class="agenda-date">10 mars 2027</span><div><strong>Aïd al-Fitr</strong><p>1 Chawwal</p></div></li>
@@ -416,7 +416,7 @@ const String homeInsert = '''
         <p>Dates calculées par l’application avec le réglage « Sénégal / Touba (+1 jour) ».</p>
       </div>
       <ul class="agenda-list">
-        <li class="agenda-row"><span class="agenda-date">6 janvier 2027</span><div><strong>Isra et Miraj</strong><p>27 Rajab</p></div></li>
+        <li class="agenda-row"><span class="agenda-date">5 janvier 2027</span><div><strong>Isra et Miraj</strong><p>27 Rajab</p></div></li>
         <li class="agenda-row"><span class="agenda-date">9 février 2027</span><div><strong>Début du Ramadan</strong><p>1 Ramadan</p></div></li>
         <li class="agenda-row"><span class="agenda-date">23 juillet 2027</span><div><strong>Grand Magal de Touba</strong><p>18 Safar · repère mouride</p></div></li>
       </ul>
