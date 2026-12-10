@@ -3,6 +3,10 @@
   'use strict';
 
   const $ = (selector, root = document) => root.querySelector(selector);
+  /* Langue de la page (fr, en, ar, it) : textes ajoutés par ce script. */
+  const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+  const T = (fr, en, ar, it) => ({ en, ar, it })[LANG] || fr;
+  const ROOT = LANG === 'fr' ? '' : '../';
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const GOATCOUNTER_SITE_CODE = 'diiwaanuxassidayi';
@@ -88,7 +92,7 @@
       const body = encodeURIComponent(
         `Bonjour,\n\nJe souhaite être informé de la mise en ligne de Diiwaanu Xassida Yi.\n\nAdresse e-mail : ${email}\n\nMerci.`
       );
-      status.textContent = 'Votre messagerie va s’ouvrir avec le message prêt à envoyer.';
+      status.textContent = T('Votre messagerie va s’ouvrir avec le message prêt à envoyer.', 'Your mail app will open with the message ready to send.', 'سيُفتح بريدك برسالة جاهزة للإرسال.', 'La tua posta si aprirà con il messaggio pronto da inviare.');
       window.location.href = `mailto:beguefallou@gmail.com?subject=${subject}&body=${body}`;
     });
   }
@@ -580,7 +584,7 @@
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'btn btn-gold-outline search-more';
-    more.textContent = 'Afficher plus de résultats';
+    more.textContent = T('Afficher plus de résultats', 'Show more results', 'عرض المزيد من النتائج', 'Mostra altri risultati');
     more.hidden = true;
     results.after(more);
 
@@ -622,8 +626,8 @@
       status.textContent = query
         ? ''
         : selected === 'Livre'
-          ? 'Tapez un titre pour chercher un PDF.'
-          : index.length + ' entrées disponibles — tapez un mot pour chercher.';
+          ? T('Tapez un titre pour chercher un PDF.', 'Type a title to search for a PDF.', 'اكتب عنوانًا للبحث عن ملف PDF.', 'Digita un titolo per cercare un PDF.')
+          : index.length + T(' entrées disponibles — tapez un mot pour chercher.', ' entries available — type a word to search.', ' مدخلًا متاحًا — اكتب كلمة للبحث.', ' voci disponibili — digita una parola per cercare.');
       if (!query) {
         more.hidden = true;
         results.replaceChildren();
@@ -639,13 +643,13 @@
 
       status.textContent = found.length
         ? `${found.length} résultat${found.length === 1 ? '' : 's'} sur ${matches.length}.`
-        : 'Aucun résultat pour cette recherche.';
+        : T('Aucun résultat pour cette recherche.', 'No results for this search.', 'لا نتائج لهذا البحث.', 'Nessun risultato per questa ricerca.');
 
       if (!found.length) {
         results.replaceChildren();
         const empty = document.createElement('p');
         empty.className = 'search-empty';
-        empty.textContent = 'Essayez un autre mot : un titre, une langue, un nom ou un chapitre.';
+        empty.textContent = T('Essayez un autre mot : un titre, une langue, un nom ou un chapitre.', 'Try another word: a title, a language, a name or a chapter.', 'جرّب كلمة أخرى: عنوانًا أو لغة أو اسمًا أو فصلًا.', 'Prova un’altra parola: un titolo, una lingua, un nome o un capitolo.');
         results.appendChild(empty);
         return;
       }
@@ -1092,8 +1096,9 @@
     // La bande affiche la même khassida que l’accueil, sur toutes les pages.
     document.querySelectorAll('.ticker-part-khassida').forEach((node) => {
       const link = node.querySelector('a');
-      if (link) link.textContent = 'Khassida du jour : ' + track.title;
-      else node.textContent = 'Khassida du jour : ' + track.title;
+      const dayLabel = T('Khassida du jour : ', 'Qasīda of the day: ', 'قصيدة اليوم: ', 'Qasīda del giorno: ');
+      if (link) link.textContent = dayLabel + track.title;
+      else node.textContent = dayLabel + track.title;
     });
 
     const section = $('#khassida-du-jour');
@@ -1102,9 +1107,9 @@
     const label = $('#khassida-date');
     if (!section || !audio || !title || !label) return;
     audio.src = track.url;
-    audio.setAttribute('aria-label', 'Écouter ' + track.title);
+    audio.setAttribute('aria-label', T('Écouter ', 'Listen to ', 'استمع إلى ', 'Ascolta ') + track.title);
     title.textContent = track.title;
-    label.textContent = new Intl.DateTimeFormat('fr-FR', {
+    label.textContent = new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', ar: 'ar', it: 'it-IT' }[LANG] || 'fr-FR', {
       weekday: 'long', day: 'numeric', month: 'long'
     }).format(now);
   }
@@ -1120,10 +1125,10 @@
       item.setAttribute('data-quran-ticker', '');
       const link = document.createElement('a');
       link.className = 'ticker-link';
-      link.href = 'coran.html';
-      link.textContent = 'Coran';
+      link.href = ROOT + 'coran.html';
+      link.textContent = T('Coran', 'Quran', 'القرآن', 'Corano');
       if (group.getAttribute('aria-hidden') === 'true') link.tabIndex = -1;
-      item.append(link, ' : 114 sourates en arabe · Mohamed Siddiq Al-Minshawi, Abdel Basset Abdessamad, Mahmoud Khalil Al-Husary et Abdur-Rahman As-Sudais · Taille du texte, suivi des versets et lecture en continu');
+      item.append(link, T(' : 114 sourates en arabe · Mohamed Siddiq Al-Minshawi, Abdel Basset Abdessamad, Mahmoud Khalil Al-Husary et Abdur-Rahman As-Sudais · Taille du texte, suivi des versets et lecture en continu', ': 114 surahs in Arabic · Mohamed Siddiq Al-Minshawi, Abdel Basset Abdessamad, Mahmoud Khalil Al-Husary and Abdur-Rahman As-Sudais · Text size, verse tracking and continuous reading', ': 114 سورة بالعربية · Mohamed Siddiq Al-Minshawi وAbdel Basset Abdessamad وMahmoud Khalil Al-Husary وAbdur-Rahman As-Sudais · حجم النص وتتبع الآيات والقراءة المتواصلة', ': 114 sure in arabo · Mohamed Siddiq Al-Minshawi, Abdel Basset Abdessamad, Mahmoud Khalil Al-Husary e Abdur-Rahman As-Sudais · Dimensione del testo, segui i versetti e lettura continua'));
       const dot = document.createElement('span');
       dot.className = 'ticker-dot';
       dot.setAttribute('aria-hidden', 'true');
