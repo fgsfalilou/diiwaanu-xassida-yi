@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mahfoz 2 — Diiwaanu Xassida Yi</title>
-  <meta name="description" content="Les trois formules du Wird Mahfoz en PDF original à lire en ligne : Al Kaamil (complète), Al Hafif (légère) et Hafiif Kamiil.">
+  <title>Mahfoz 2 — Al Wirdul Maaxuuz pas à pas — Diiwaanu Xassida Yi</title>
+  <meta name="description" content="Al Wirdul Maaxuuz (Wird Mahfoz) étape par étape : texte arabe calligraphié, translitération, traduction et compteur de chapelet. Al Xafiif, Al Kaamil, Al Xaatam.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.diiwaanu-xassida-yi.com/mahfoz-2.html">
   <meta property="og:title" content="Mahfoz 2 — Diiwaanu Xassida Yi">
@@ -123,51 +123,210 @@
   <p class="menu-note">Application gratuite, sans publicité — audio en ligne.</p>
 </aside>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<main id="contenu" class="page-main">
-  <section class="page-hero" style="--page-hero-bg:url('../wird-mahfoz-hero.jpg');background:linear-gradient(180deg,#0B3D2E 0%,#123d2f 100%);color:#f6f1df;border-bottom:3px solid #C9A227;">
-    <p class="eyebrow" style="color:#C0C6CE">Enseignements</p>
-    <h1 style="color:#C9A227;font-size:clamp(2rem,5vw,3.6rem);margin-bottom:.2em">Wird Mahfoz</h1>
-    <p style="color:#C0C6CE;font-size:1.2rem;margin:0 0 .4rem">Le Wird Béni Mouride</p>
-    <p class="page-lead" style="color:#efe7cc">Matin &amp; Soir - Après Subh et Asr</p>
-    <p style="margin-top:18px"><a class="btn" href="wird-mahfoz.html" style="background:#C9A227;color:#0B3D2E;font-weight:700;border:1px solid #e3c96a;padding:12px 22px">Lire le Wird en texte</a></p>
-  </section>
-  <section class="page-section" style="background:#f8f4ea">
-    <div class="wrap" style="max-width:980px">
-      <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:10px 0 24px">
-        <a class="card" href="#kaamil" style="display:block;padding:22px 20px;text-decoration:none;color:inherit;border:2px solid #C9A227;background:#FDFBF3">
-          <p style="margin:0 0 6px;color:#0B3D2E;font-size:.8rem;font-weight:700;text-transform:uppercase">Version Complète</p>
-          <strong style="display:block;color:#0b3d2e;font-size:1.35rem">Al Kaamil</strong>
-          <span class="muted">La référence</span>
-        </a>
-        <a class="card" href="#hafif" style="display:block;padding:22px 20px;text-decoration:none;color:inherit;border:2px solid #C9A227;background:#FDFBF3">
-          <p style="margin:0 0 6px;color:#0B3D2E;font-size:.8rem;font-weight:700;text-transform:uppercase">Version Légère</p>
-          <strong style="display:block;color:#0b3d2e;font-size:1.35rem">Al Hafif</strong>
-          <span class="muted">Facile à lire</span>
-        </a>
-        <a class="card" href="#hafiif-kamiil" style="display:block;padding:22px 20px;text-decoration:none;color:inherit;border:2px solid #C9A227;background:#FDFBF3">
-          <p style="margin:0 0 6px;color:#0B3D2E;font-size:.8rem;font-weight:700;text-transform:uppercase">Livre Complet</p>
-          <strong style="display:block;color:#0b3d2e;font-size:1.35rem">Hafiif Kamiil</strong>
-          <span class="muted">Avec explications</span>
-        </a>
-      </div>
+<main id="contenu" class="page-main wm2">
+<style>
+@font-face{font-family:"Ruwudu";src:url("assets/fonts/ruwudu-arabic-700.woff2") format("woff2");font-weight:700;font-display:swap}
+.wm2{--em:#0B3D2E;--em2:#062a1f;--gold:#C9A227;--gold2:#f1d98a;--ink:#5b3a1e;--parch:#fbf3e2;
+  background:radial-gradient(ellipse at 50% -10%,#1b6b4f 0%,var(--em) 45%,var(--em2) 100%);color:#f6efd8;min-height:80vh;position:relative;overflow:hidden}
+.wm2::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 4l9 27 27 9-27 9-9 27-9-27-27-9 27-9z' fill='none' stroke='%23f1d98a' stroke-width='1.2'/%3E%3C/svg%3E")}
+.wm2-home{position:relative;max-width:640px;margin:0 auto;padding:44px 20px 40px;text-align:center}
+.wm2-ar{font-family:"Ruwudu","Amiri",serif;font-weight:700;direction:rtl}
+.wm2-title{font-size:clamp(3.2rem,13vw,5.4rem);line-height:1.35;color:var(--gold2);margin:0;
+  background:linear-gradient(180deg,#fff3c4 0%,#e6c25a 55%,#a97e18 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.wm2-sub{font-family:"Times New Roman",Times,serif;font-size:1.55rem;color:var(--gold);margin:.1em 0 .2em;letter-spacing:.04em}
+.wm2-when{color:#cfd8cf;margin:0 0 30px;font-size:.98rem}
+.wm2-orn{display:block;width:180px;height:14px;margin:6px auto 26px}
+.wm2-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:520px;margin:0 auto 22px;
+  min-height:92px;padding:10px 40px;border:0;cursor:pointer;color:#fff8e6;background:none;font:inherit;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .15s}
+.wm2-btn svg.frame{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.wm2-btn>span{position:relative;z-index:1;white-space:nowrap}
+.wm2-btn:hover:not([disabled]),.wm2-btn:focus-visible{transform:translateY(-2px) scale(1.01)}
+.wm2-btn .ar{font-size:clamp(1.6rem,6.4vw,2.1rem);line-height:1.2}
+.wm2-btn .lt{font-family:"Times New Roman",Times,serif;font-size:1.2rem;color:var(--gold2)}
+.wm2-btn[disabled]{cursor:default;opacity:.55}
+.wm2-btn .soon{position:absolute;z-index:2;top:6px;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--em);background:var(--gold2);border-radius:20px;padding:1px 10px}
+.wm2-pdf{margin:34px auto 0;max-width:520px;border-top:1px solid rgba(201,162,39,.35);padding-top:18px;font-size:.92rem;color:#cfd8cf}
+.wm2-pdf a{color:var(--gold2)}
+/* lecteur */
+.wm2-reader{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 0%,#1b6b4f 0%,var(--em) 50%,var(--em2) 100%);color:#f6efd8}
+.wm2-reader.on{display:flex}
+.wm2-reader.parch{background:linear-gradient(180deg,#f8ecd6,#f1dfc0);color:var(--ink)}
+.wm2-top{display:flex;align-items:center;gap:10px;padding:12px 14px 6px;max-width:760px;width:100%;margin:0 auto}
+.wm2-ic{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,39,.55);background:rgba(0,0,0,.15);color:inherit;font-size:1.25rem;cursor:pointer;display:grid;place-items:center}
+.parch .wm2-ic{background:rgba(255,255,255,.4)}
+.wm2-name{flex:1;font-family:"Times New Roman",Times,serif;font-size:1.15rem;color:var(--gold2);text-align:left}
+.parch .wm2-name{color:#8a5a12}
+.wm2-tabs{display:flex;gap:8px;justify-content:center;padding:6px 12px 4px}
+.wm2-tab{border:1px solid rgba(201,162,39,.6);background:transparent;color:inherit;border-radius:22px;padding:7px 15px;font-weight:700;font-size:.92rem;cursor:pointer}
+.wm2-tab[aria-pressed="true"]{background:linear-gradient(180deg,#e7c75f,#b88d1c);color:#2b1c05;border-color:#f1d98a}
+.wm2-stage{flex:1;overflow:auto;padding:10px 16px 6px;display:flex;justify-content:center;align-items:flex-start}
+.wm2-panel{position:relative;width:100%;max-width:680px;margin:6px auto;background:var(--parch);color:var(--ink);border-radius:18px;padding:30px 24px 26px;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 7px rgba(201,162,39,.18),0 0 0 8px rgba(201,162,39,.6),0 14px 30px rgba(0,0,0,.35)}
+.wm2-panel::before,.wm2-panel::after{content:"✦";position:absolute;top:8px;color:var(--gold);font-size:1rem}
+.wm2-panel::before{left:12px}.wm2-panel::after{right:12px}
+.wm2-label{font-family:"Times New Roman",Times,serif;text-align:center;color:#9a6b12;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin:0 0 10px}
+.wm2-text p{margin:0 0 .55em}
+.wm2-text .wm2-ar{font-size:clamp(1.9rem,6.6vw,2.7rem);line-height:2.05;text-align:center;color:var(--ink)}
+.wm2-text .tr{font-style:italic;font-size:1.12rem;line-height:1.65;text-align:center}
+.wm2-text .fr{font-size:1.08rem;line-height:1.65;text-align:center}
+.wm2-text .opt{opacity:.62}
+.wm2-bottom{max-width:760px;width:100%;margin:0 auto;padding:4px 16px 14px}
+.wm2-dev{display:flex;align-items:center;gap:14px;justify-content:center;margin:2px 0 4px}
+.wm2-count{display:flex;align-items:baseline;justify-content:center;gap:4px;min-width:170px;padding:10px 16px;border-radius:14px;
+  font-family:"Courier New",ui-monospace,monospace;font-weight:700;background:linear-gradient(180deg,#0c2a20,#04170f);color:#9ff0c4;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 0 2px var(--gold),0 0 0 5px rgba(201,162,39,.25);text-shadow:0 0 8px rgba(120,255,180,.55)}
+.wm2-count b{font-size:2.9rem;line-height:1;letter-spacing:.06em}
+.wm2-count i{font-style:normal;font-size:1.4rem;color:#e6c25a;text-shadow:none}
+.wm2-count span{font-size:1.4rem;color:#e6c25a;text-shadow:none}
+.wm2-beads{width:96px;height:96px;flex:0 0 96px;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  display:grid;place-items:center;font:700 .8rem/1.1 "Times New Roman",serif;color:#3a2604;text-align:center;user-select:none;
+  background:radial-gradient(circle at 35% 28%,#fff6d2 0%,#f0cf6c 25%,#c08a1a 62%,#6e4508 100%);
+  box-shadow:inset -6px -8px 14px rgba(60,30,0,.45),0 8px 14px rgba(0,0,0,.4),0 0 0 3px rgba(241,217,138,.5);transition:transform .08s}
+.wm2-beads:active,.wm2-beads.press{transform:scale(.93)}
+.wm2-go[disabled]{opacity:.4;cursor:not-allowed}
+.wm2-hint{text-align:center;font-size:.85rem;opacity:.8;margin:2px 0 0;min-height:1.2em}
+.wm2-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.wm2-step{font-family:"Times New Roman",Times,serif;font-weight:700;font-size:1.1rem}
+.wm2-step i{font-style:normal;color:var(--gold)}
+.wm2-nav{display:flex;gap:8px}
+.wm2-go{border:0;border-radius:30px;padding:12px 22px;font-weight:700;font-size:1rem;cursor:pointer;color:#2b1c05;background:linear-gradient(180deg,#f1d98a,#c39a2a)}
+.wm2-go.ghost{background:transparent;color:inherit;border:1px solid rgba(201,162,39,.6)}
+.wm2-done{animation:wm2pulse .6s ease}
+@keyframes wm2pulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.wm2-done{animation:none}}
+</style>
 
-      <div id="kaamil" class="card" style="padding:0;overflow:hidden;border:2px solid #C9A227;background:#FDFBF3;margin-bottom:20px">
-        <div style="background:#0B3D2E;color:#C9A227;padding:14px 18px;font-weight:700">Al Kaamil — Version Complète</div>
-        <iframe src="assets/wird-mahfoz/al-kamil.pdf" title="Al Kaamil" style="width:100%;height:80vh;border:0;background:#fff" loading="lazy"></iframe>
-      </div>
-      <div id="hafif" class="card" style="padding:0;overflow:hidden;border:2px solid #C9A227;background:#FDFBF3;margin-bottom:20px">
-        <div style="background:#0B3D2E;color:#C9A227;padding:14px 18px;font-weight:700">Al Hafif — Version Légère</div>
-        <iframe src="assets/wird-mahfoz/al-hafif-avec-transcription.pdf" title="Al Hafif" style="width:100%;height:80vh;border:0;background:#fff" loading="lazy"></iframe>
-      </div>
-      <div id="hafiif-kamiil" class="card" style="padding:0;overflow:hidden;border:2px solid #C9A227;background:#FDFBF3;margin-bottom:20px">
-        <div style="background:#0B3D2E;color:#C9A227;padding:14px 18px;font-weight:700">Hafiif Kamiil — Livre Complet</div>
-        <iframe src="assets/wird-mahfoz/hafif-et-kamil.pdf" title="Hafiif Kamiil" style="width:100%;height:80vh;border:0;background:#fff" loading="lazy"></iframe>
-      </div>
+<section class="wm2-home" aria-labelledby="wm2-h">
+  <h1 id="wm2-h" class="wm2-ar wm2-title">اَلْوِرْدُ الْمَأْخُوذُ</h1>
+  <p class="wm2-sub">Al Wirdul Maaxuuz</p>
+  <p class="wm2-when">Wird Mahfoz — matin et soir, après Subh et Asr</p>
+  <svg class="wm2-orn" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7h70M110 7h70" stroke="#C9A227" stroke-width="1.2"/><path d="M90 0l7 7-7 7-7-7z" fill="#C9A227"/><circle cx="76" cy="7" r="2" fill="#C9A227"/><circle cx="104" cy="7" r="2" fill="#C9A227"/></svg>
+
+  <button class="wm2-btn" type="button" data-wird="xafiif" aria-label="Ouvrir Al Xafiif">
+    <svg class="frame" viewBox="0 0 520 92" preserveAspectRatio="none" aria-hidden="true"><use href="#wm2-cart"/></svg>
+    <span class="ar wm2-ar">صِيغَةُ الْخَفِيفِ</span><span class="lt">(Al Xafiif)</span>
+  </button>
+  <button class="wm2-btn" type="button" data-wird="kaamil" aria-label="Ouvrir Al Kaamil">
+    <svg class="frame" viewBox="0 0 520 92" preserveAspectRatio="none" aria-hidden="true"><use href="#wm2-cart"/></svg>
+    <span class="ar wm2-ar">صِيغَةُ الْكَامِلِ</span><span class="lt">(Al Kaamil)</span>
+  </button>
+  <button class="wm2-btn" type="button" data-wird="xaatam" aria-label="Ouvrir Al Xaatam">
+    <svg class="frame" viewBox="0 0 520 92" preserveAspectRatio="none" aria-hidden="true"><use href="#wm2-cart"/></svg>
+    <span class="ar wm2-ar">صِيغَةُ الْخَاتَمِ</span><span class="lt">(Al Xaatam)</span>
+  </button>
+
+  <div class="wm2-pdf">Versions PDF originales :
+    <a href="assets/wird-mahfoz/al-kamil.pdf">Al Kaamil</a> ·
+    <a href="assets/wird-mahfoz/al-hafif-avec-transcription.pdf">Al Hafif</a> ·
+    <a href="assets/wird-mahfoz/hafif-et-kamil.pdf">Hafiif Kamiil</a><br>
+    Texte complet avec explications : <a href="wird-mahfoz.html">Wird Mahfoz</a>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="wm2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14684b"/><stop offset="1" stop-color="#083323"/></linearGradient>
+    <linearGradient id="wm2-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#d4a93a"/><stop offset="1" stop-color="#8a6312"/></linearGradient>
+    <g id="wm2-cart">
+      <path d="M40 6 H480 C490 6 494 16 504 22 C514 28 516 36 512 46 C516 56 514 64 504 70 C494 76 490 86 480 86 H40 C30 86 26 76 16 70 C6 64 4 56 8 46 C4 36 6 28 16 22 C26 16 30 6 40 6Z" fill="url(#wm2-g)" stroke="url(#wm2-gold)" stroke-width="3"/>
+      <path d="M46 14 H474 C482 14 486 22 494 27 C502 32 503 39 500 46 C503 53 502 60 494 65 C486 70 482 78 474 78 H46 C38 78 34 70 26 65 C18 60 17 53 20 46 C17 39 18 32 26 27 C34 22 38 14 46 14Z" fill="none" stroke="#C9A227" stroke-width="1.2" opacity=".8"/>
+      <path d="M8 46 l-6 -6 l6 -6 M8 46 l-6 6 l6 6 M512 46 l6 -6 l-6 -6 M512 46 l6 6 l-6 6" fill="none" stroke="url(#wm2-gold)" stroke-width="2"/>
+    </g></defs></svg>
+</section>
+
+<div class="wm2-reader" id="wm2-reader" role="dialog" aria-modal="true" aria-label="Lecture du wird">
+  <div class="wm2-top">
+    <button class="wm2-ic" type="button" id="wm2-back" aria-label="Retour">←</button>
+    <div class="wm2-name" id="wm2-name">Al Xafiif</div>
+    <button class="wm2-ic" type="button" id="wm2-sound" aria-label="Son du compteur" aria-pressed="true">🔊</button>
+    <button class="wm2-ic" type="button" id="wm2-theme" aria-label="Changer de thème">◐</button>
+  </div>
+  <div class="wm2-tabs" role="group" aria-label="Affichage">
+    <button class="wm2-tab" type="button" data-mode="ar" aria-pressed="true">Arabe</button>
+    <button class="wm2-tab" type="button" data-mode="tr" aria-pressed="false">Translitération</button>
+    <button class="wm2-tab" type="button" data-mode="fr" aria-pressed="false">Traduction</button>
+  </div>
+  <div class="wm2-stage"><div class="wm2-panel"><p class="wm2-label" id="wm2-label"></p><div class="wm2-text" id="wm2-text" aria-live="polite"></div></div></div>
+  <div class="wm2-bottom">
+    <div class="wm2-dev">
+      <div class="wm2-count" id="wm2-countbox" aria-live="polite"><b id="wm2-c">000</b><i>/</i><span id="wm2-n">1</span></div>
+      <div class="wm2-beads" id="wm2-beads" role="button" tabindex="0" aria-label="Compter">TOUCHER<br>POUR<br>COMPTER</div>
     </div>
-  </section>
-  <div style="background:#0B3D2E;color:#d9c98a;text-align:center;padding:18px 16px;border-top:2px solid #C9A227">Wird Mahfoz - Le Wird Béni Mouride - Vert / Doré / Argenté</div>
-  <button id="wird-top" type="button" aria-label="Remonter en haut" style="position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;border:2px solid #e8d48a;background:#C9A227;color:#0B3D2E;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:999;display:none">↑</button>
-  <script>(function(){var b=document.getElementById('wird-top'); if(!b) return; window.addEventListener('scroll',function(){b.style.display=window.scrollY>300?'block':'none';},{passive:true}); b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+    <p class="wm2-hint" id="wm2-hint"></p>
+    <div class="wm2-row">
+      <div class="wm2-step" id="wm2-step"></div>
+      <div class="wm2-nav"><button class="wm2-go ghost" type="button" id="wm2-prev">Précédent</button><button class="wm2-go" type="button" id="wm2-next">Suivant</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/mahfoz2-data.js?v=3"></script>
+<script>
+(function(){
+  var W=window.WIRD||{}, R=document.getElementById('wm2-reader'), txt=document.getElementById('wm2-text'),
+      lab=document.getElementById('wm2-label'), cEl=document.getElementById('wm2-c'), nEl=document.getElementById('wm2-n'),
+      stepEl=document.getElementById('wm2-step'), beads=document.getElementById('wm2-beads'),
+      next=document.getElementById('wm2-next'), prev=document.getElementById('wm2-prev'), cbox=document.getElementById('wm2-countbox'), hint=document.getElementById('wm2-hint');
+  var cur=null, i=0, count=0, mode='ar', sound=true, ctx=null, shift=0;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  if(store('wm2-theme')==='parch')R.classList.add('parch');
+  if(store('wm2-sound')==='0'){sound=false;document.getElementById('wm2-sound').textContent='🔈';}
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function fmt(s){return esc(s).replace(/⟦([^⟧]*)⟧/g,'<span class="opt">$1</span>');}
+  // 0 = ouverture, 1..n = étapes, n+1 = clôture
+  function item(){var n=cur.steps.length; if(i===0)return {label:'Avant de commencer le wird, on récite l’invocation suivante :',d:cur.open,count:0};
+    if(i>n)return {label:'À la fin de la récitation du wird, on récite l’invocation suivante :',d:cur.close,count:0};
+    var s=cur.steps[i-1];return {label:'Étape '+i,d:{ar:s.ar,tr:s.tr,fr:s.fr},count:s.count};}
+  function render(){
+    var it=item(), n=cur.steps.length, parts=[].concat(it.d[mode]);
+    lab.textContent=it.label;
+    txt.innerHTML=parts.map(function(p){return '<p class="'+(mode==='ar'?'wm2-ar':mode)+'"'+(mode==='ar'?' lang="ar" dir="rtl"':'')+'>'+fmt(p)+'</p>';}).join('');
+    var counted=it.count>0;
+    document.querySelector('.wm2-dev').style.display=counted?'':'none';
+    nEl.textContent=it.count; count=0; var sv=(store('wm2-cnt-'+cur.key)||'').split(':'); if(+sv[0]===i)count=Math.min(+sv[1]||0,it.count); cEl.textContent=pad(count);
+    stepEl.innerHTML=(i>=1&&i<=n)?(String(i).padStart(2,'0')+'<i>/</i>'+n):'';
+    prev.style.visibility=i===0?'hidden':'visible';
+    next.textContent=i===0?'Passer et commencer':(i===n?'Terminer':(i>n?'Passer':'Suivant'));
+    lab.style.textTransform=(i===0||i>n)?'none':'';lab.style.letterSpacing=(i===0||i>n)?'normal':'';lab.style.fontSize=(i===0||i>n)?'1rem':'';
+    document.querySelector('.wm2-stage').scrollTop=0;
+    store('wm2-pos-'+cur.key,String(i)); lock();
+  }
+  function layoutBeads(){}
+  function click(){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.09);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.1);}catch(e){}}
+  function pad(v){return String(v).padStart(3,'0');}
+  function lock(){var it=item(), locked=it.count>0&&count<it.count; next.disabled=locked;
+    hint.textContent=locked?('Encore '+(it.count-count)+' pour passer à la suite'):(it.count>0?'Compte terminé':'');}
+  function tap(){var it=item(); if(!it.count)return; if(count>=it.count){go(1);return;}
+    count++; cEl.textContent=pad(count); click(); if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
+    beads.classList.add('press'); setTimeout(function(){beads.classList.remove('press');},90);
+    store('wm2-cnt-'+cur.key,i+':'+count); lock();
+    if(count>=it.count){cbox.classList.remove('wm2-done');void cbox.offsetWidth;cbox.classList.add('wm2-done');if(navigator.vibrate)try{navigator.vibrate([30,60,30]);}catch(e){}}}
+  function go(d){var n=cur.steps.length; if(d>0&&next.disabled)return; if(i>n&&d>0){close();return;} i=Math.max(0,Math.min(n+1,i+d)); render();}
+  function open(key){cur=W[key]; if(!cur)return; cur.key=key; document.getElementById('wm2-name').textContent=cur.title;
+    var p=parseInt(store('wm2-pos-'+key)||'0',10); i=(p>0&&p<=cur.steps.length)?p:0;
+    R.classList.add('on'); document.documentElement.style.overflow='hidden'; layoutBeads(); render();
+    try{history.pushState({wm2:key},'','#'+key);}catch(e){}}
+  function close(){R.classList.remove('on'); document.documentElement.style.overflow='';
+    if(location.hash){try{history.pushState('',document.title,location.pathname);}catch(e){}}}
+  document.querySelectorAll('[data-wird]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.wird);});});
+  document.getElementById('wm2-back').addEventListener('click',close);
+  window.addEventListener('popstate',function(){if(R.classList.contains('on')&&location.hash.slice(1)!==cur.key)R.classList.remove('on'),document.documentElement.style.overflow='';});
+  next.addEventListener('click',function(){go(1);}); prev.addEventListener('click',function(){go(-1);});
+  beads.addEventListener('click',tap);
+  beads.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tap();}});
+  document.querySelectorAll('.wm2-tab').forEach(function(t){t.addEventListener('click',function(){mode=t.dataset.mode;
+    document.querySelectorAll('.wm2-tab').forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false');});render();});});
+  document.getElementById('wm2-theme').addEventListener('click',function(){R.classList.toggle('parch');store('wm2-theme',R.classList.contains('parch')?'parch':'nuit');});
+  document.getElementById('wm2-sound').addEventListener('click',function(){sound=!sound;this.textContent=sound?'🔊':'🔈';this.setAttribute('aria-pressed',sound);store('wm2-sound',sound?'1':'0');});
+  window.addEventListener('resize',function(){if(R.classList.contains('on'))layoutBeads();});
+  document.addEventListener('keydown',function(e){if(!R.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(-1);else if(e.key==='ArrowLeft')go(1);});
+  var hk=location.hash.slice(1);if(W[hk])open(hk);
+})();
+</script>
 </main>
+
 </body>
 </html>
