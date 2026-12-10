@@ -67,7 +67,7 @@ def hreflang(page):
     return '\n  '.join(tags)
 
 def decorate(res,cur,page):
-    res=res.replace('site.js?v=biblio115','site.js?v=i18n1')
+    res=res.replace('site.js?v=biblio115','site.js?v=i18n2')
     res=re.sub(r'\s*<style id="lang-sw">.*?</style>','',res,flags=re.S)
     res=re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">','',res)
     res=re.sub(r'<nav class="lang-sw".*?</nav>','',res,flags=re.S)

@@ -1109,7 +1109,7 @@
     audio.src = track.url;
     audio.setAttribute('aria-label', T('Écouter ', 'Listen to ', 'استمع إلى ', 'Ascolta ') + track.title);
     title.textContent = track.title;
-    label.textContent = new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', ar: 'ar', it: 'it-IT' }[LANG] || 'fr-FR', {
+    label.textContent = new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', ar: 'ar-u-nu-latn', it: 'it-IT' }[LANG] || 'fr-FR', {
       weekday: 'long', day: 'numeric', month: 'long'
     }).format(now);
   }
