@@ -81,7 +81,33 @@
       .catch(() => []);
   }
 
+  const arabicDigits = number =>
+    String(number).replace(/\d/g, d => String.fromCharCode(0x0660 + Number(d)));
+
   function renderVerses(texts) {
+    // Sans traduction : texte continu comme dans un mushaf, le numéro du verset
+    // puis la suite sur la même ligne.
+    active = null;
+    ayahs.classList.toggle('q-mushaf', !showTranslation);
+    if (!showTranslation) {
+      const spans = texts.map((text, index) => {
+        const verseEl = document.createElement('span');
+        verseEl.className = 'q-ayah';
+        verseEl.dataset.ayah = String(index + 1);
+        const body = document.createElement('span');
+        body.className = 'q-ayah-text';
+        body.lang = 'ar';
+        body.textContent = text;
+        const number = document.createElement('span');
+        number.className = 'q-ayah-num';
+        number.textContent = arabicDigits(index + 1);
+        number.setAttribute('aria-label', `Verset ${index + 1}`);
+        verseEl.append(body, '\u00A0', number, ' ');
+        return verseEl;
+      });
+      ayahs.replaceChildren(...spans);
+      return;
+    }
     const rows = texts.map((text, index) => {
       const row = document.createElement('article');
       row.className = 'q-ayah';

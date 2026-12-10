@@ -63,6 +63,14 @@
     .q-wrap>.lead{color:#3f5d4e}
     body.q-mg .q-ayah-text,body.q-mg .q-title-ar{font-family:'ScheherazadeMg','Scheherazade New','Noto Naskh Arabic',serif}
     body.q-sahel .q-ayah-text,body.q-sahel .q-title-ar{font-family:'HarmattanQ','Noto Naskh Arabic',serif}
+    /* Texte continu (sans traduction) : les versets s'enchaînent sur la même ligne. */
+    #qAyahs.q-mushaf{direction:rtl;text-align:justify;text-align-last:right;padding:6px 8px;font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:calc(2.1rem * var(--q-font-scale,1));line-height:2.25;color:#0b0b0b}
+    #qAyahs.q-mushaf .q-ayah{display:inline;padding:0;margin:0;border:0;border-radius:6px;background:none;box-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+    #qAyahs.q-mushaf .q-ayah.active{background:rgba(227,197,101,.38)}
+    #qAyahs.q-mushaf .q-ayah-text{display:inline;font:inherit;line-height:inherit;color:inherit}
+    #qAyahs.q-mushaf .q-ayah-num{display:inline-flex;vertical-align:middle;min-width:1.5em;height:1.5em;margin:0 .15em;font-size:.55em;line-height:1;font-family:"Amiri","Noto Naskh Arabic",serif}
+    body.q-mg #qAyahs.q-mushaf{font-family:'ScheherazadeMg','Scheherazade New','Noto Naskh Arabic',serif}
+    body.q-sahel #qAyahs.q-mushaf{font-family:'HarmattanQ','Noto Naskh Arabic',serif}
     @media (max-width:640px){.q-ayah-text{font-size:calc(2rem * var(--q-font-scale, 1));line-height:2.05}.q-title-ar{font-size:2.9rem}}
   </style>
 </head>
@@ -463,7 +471,7 @@
   </div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/coran-v1.js?v=sudais" defer></script>
+<script src="assets/js/coran-v1.js?v=mushaf1" defer></script>
 <script>
 /* Trois écritures : Naskh (défaut), maghribi (Scheherazade) et Sahel (Harmattan). Fa avec un point dessous et qaf avec un point dessus pour les deux dernières. Affichage seulement, le texte d'origine est conservé. */
 (function(){
