@@ -970,6 +970,53 @@
   </div>
 </footer>
 
+<!-- Partage des Nafilas (WhatsApp, statuts…) : un bouton par fiche ou par nuit. -->
+<style>
+.share-nafila{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:9px 16px;border:1px solid var(--gold,#C99A2E);border-radius:999px;background:rgba(201,154,46,.16);color:var(--gold-light,#F2D27A);font:inherit;font-weight:700;cursor:pointer}
+.share-nafila:hover{background:rgba(201,154,46,.3)}
+.share-nafila svg{width:18px;height:18px;fill:currentColor}
+</style>
+<script>
+(function(){
+  var page = location.pathname.split('/').pop() || 'nafila-du-jour.html';
+  var site = 'https://www.diiwaanu-xassida-yi.com/';
+  function clean(t){return (t||'').replace(/\s+\n/g,'\n').replace(/[ \t]+/g,' ').trim();}
+  function textOf(article){
+    var out=[];
+    var h=article.querySelector('h2'); var k=article.querySelector('.kicker');
+    if(article.classList.contains('night')){
+      out.push('🌙 Nafila du Ramadan — '+clean(h&&h.textContent));
+      if(k) out.push(clean(k.textContent));
+      out.push('');
+      article.querySelectorAll('.block li').forEach(function(li){out.push('• '+clean(li.textContent));});
+      var r=article.querySelector('.block.reward p'); if(r){out.push('');out.push(clean(r.textContent));}
+    } else {
+      out.push('🌙 Nafila du jour — '+clean(h&&h.textContent));
+      out.push('');
+      var d=article.querySelector('details[open]')||article.querySelector('details');
+      (d?d.querySelectorAll('p'):[]).forEach(function(p){out.push(clean(p.textContent));});
+    }
+    out.push('');out.push('— Diiwaanu Xassida Yi');
+    out.push(site+page+(article.id?'#'+article.id:''));
+    return out.join('\n');
+  }
+  function share(article,btn){
+    var text=textOf(article);
+    if(navigator.share){navigator.share({text:text}).catch(function(){});return;}
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+  }
+  var icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></svg>';
+  document.querySelectorAll('article.entry[id], article.night[id]').forEach(function(a){
+    var b=document.createElement('button');
+    b.type='button';b.className='share-nafila';
+    b.innerHTML=icon+'<span>Partager</span>';
+    b.addEventListener('click',function(){share(a,b);});
+    var anchor=a.querySelector('.night-title')||a.querySelector('h2');
+    if(anchor) anchor.insertAdjacentElement('afterend',b); else a.appendChild(b);
+  });
+})();
+</script>
+
 </body>
 </html>
 
