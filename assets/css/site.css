@@ -3556,3 +3556,91 @@ input[type="search"]::placeholder {
 /* Titres secondaires gardant la taille d’un grand titre (un seul h1 par page). */
 #qTitle, .page-hero-title { font-size: 2em; margin: .67em 0; }
 #qTitle { color: #0B3D2E; }
+
+/* ==========================================================================
+   AFFICHAGE MOBILE (décembre 2026) — règles ajoutées à la fin, sans rien
+   remplacer. Les règles globales ne rétrécissent rien sur ordinateur ;
+   tout le reste ne s'applique que sur les petits écrans.
+   ========================================================================== */
+
+/* Aucun défilement horizontal parasite, même si un élément dépasse un jour. */
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* Les médias ne dépassent jamais de leur colonne (les iframes gardent leur hauteur). */
+img, video, canvas { max-width: 100%; height: auto; }
+iframe, table, audio { max-width: 100%; }
+pre, code { overflow-x: auto; }
+
+/* 1024px : tablettes, rien ne change encore pour la mise en page. */
+@media (max-width: 1024px) {
+  /* Les lecteurs audio intégrés occupent toute la largeur disponible. */
+  audio { width: 100%; }
+}
+
+/* 720px : grands téléphones et petites tablettes. */
+@media (max-width: 720px) {
+  /* Titres : taille qui s'adapte à l'écran au lieu d'une taille fixe. */
+  h1, [class] h1, h1[class] { font-size: clamp(1.5rem, 6vw, 2.5rem); line-height: 1.2; }
+  h2, [class] h2, h2[class] { font-size: clamp(1.2rem, 5vw, 1.9rem); line-height: 1.25; }
+
+  /* Corps de texte lisible : jamais moins de 16px (évite aussi le zoom automatique d'iOS). */
+  html body .portrait-caption, html body .fatwa-filters, html body .rajaz-filters, html body .playlist-tags,
+  html body .playlist-artist, html body .q-note, html body .khassida-jour-date, html body .q-status,
+  html body .wm2-when, html body .fatwa-filters p, html body .rajaz-filters p,
+  html body .page-accueil .portrait-caption { font-size: 1rem; }
+  input, select, textarea { font-size: 16px; }
+
+  /* Paragraphes longs aérés ; l'arabe a besoin de plus d'espace entre les lignes. */
+  main p { line-height: 1.6; }
+  main p[lang="ar"], main p[dir="rtl"], main .arabic, html[lang="ar"] main p { line-height: 1.9; }
+
+  /* Longs titres arabes ou wolof : retour à la ligne au lieu d'être coupés. */
+  .book-arabic { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+  h1, h2, h3, .book-title, .playlist-title, .card h3 { overflow-wrap: break-word; }
+
+  /* Tableaux larges : ils défilent dans leur propre cadre, sans faire déborder la page. */
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Captures de l'application : deux colonnes au plus. */
+  #apercus .phone-strip, .shots.twin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Zones tactiles d'au moins 44px : liens du pied de page. */
+  .foot-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  /* Bouton de lecture de la bibliothèque. */
+  html body .read { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+  html body .book-row .read, html body .book-row .read:has(.pdf-num) { min-width: 44px; min-height: 44px; }
+  /* Liens du bandeau INFOS : zone de toucher agrandie sans grossir le bandeau. */
+  .ticker-link { padding-block: 13px; padding-inline: 2px; }
+  /* Liens dans les textes et les notes : zone de toucher agrandie sans décaler les lignes. */
+  main p a, main small a, .privacy a, .note-links a, .conf-note a, .q-note a, .zoom-hint a { padding-block: 14px; }
+  /* Liens de liste : un peu d'espace vertical, sans changer leur couleur. */
+  main li > a:only-child, footer li > a:only-child { display: inline-block; padding-block: 12px; }
+  /* Rubriques dépliables, boutons et menus déroulants. */
+  details > summary { min-height: 44px; padding-top: 10px; padding-bottom: 10px; box-sizing: border-box; }
+  button, select, html body .tg { min-height: 44px; height: auto; }
+  .wm2-pdf a, nav > a { display: inline-flex; align-items: center; min-height: 44px; }
+  input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
+}
+
+/* 640px : téléphones. Toute grille passe en une seule colonne. */
+@media (max-width: 640px) {
+  /* Barre du haut : le titre du site et le bouton ☰ ; les langues passent à la ligne. */
+  .site-nav { flex-wrap: wrap; row-gap: 6px; }
+  .brand > span:last-child { white-space: nowrap; font-size: clamp(.85rem, 4vw, 1rem); }
+  .site-nav .header-xam { order: 9; }
+  .site-nav .lang-sw { order: 10; flex: 1 1 auto; justify-content: flex-end; gap: 6px; margin: 0; }
+  .site-nav .lang-sw a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: .85rem; }
+
+  /* Grilles à plusieurs colonnes de contenu : une colonne. */
+  .features, .card-grid, .rubrique-grid, .lang-hub, .faq-list { grid-template-columns: 1fr; }
+
+  /* Menu ☰ : jamais plus large que l'écran, entrées espacées pour le doigt. */
+  .menu-panel { max-width: 100vw; box-sizing: border-box; }
+  .menu-panel nav a { display: flex; align-items: center; min-height: 44px; }
+}
+
+/* 420px : petits téléphones. Captures de l'application sur une seule colonne. */
+@media (max-width: 420px) {
+  #apercus .phone-strip, .shots.twin { grid-template-columns: 1fr; }
+}
