@@ -32,6 +32,19 @@
     .xg-speech span{display:block;font-size:.85rem;margin:2px 0 8px}
     .xg-speech audio{width:100%}
     .xg-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:700;flex-wrap:wrap}
+    .c313-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:190px;margin:0 0 14px;border-radius:18px;border:2px solid #d6b260;overflow:hidden;text-decoration:none;background:linear-gradient(rgba(6,30,20,.65),rgba(6,30,20,.65)),url(assets/prayer_background.jpg) center/cover;box-shadow:0 7px 14px rgba(0,0,0,.45)}
+    .c313-big{font-size:3rem;font-weight:800;color:#f6ce6e;line-height:1}
+    .c313-t{font-family:Georgia,serif;font-size:1.35rem;color:#f6efdc}
+    .c313-s{font-size:.85rem;color:#e6d6a0}
+    .c313-btn{margin-top:8px;background:#d6b260;color:#281c05;font-weight:800;font-size:.85rem;padding:5px 16px;border-radius:14px}
+    .c313-search{width:100%;padding:10px 16px;border-radius:24px;border:2px solid #d6b260;background:#143224;color:#f6efdc;margin:6px 0 12px;font-size:1rem}
+    .c313-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+    .c313,.c313 a{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .c313{padding:8px 12px;border-radius:14px;background:#143224;border:1px solid rgba(150,125,60,.6);color:#f6efdc}
+    .c313-bio{background:#fbf3e2;border:2px solid #d6b260}
+    .c313-bio strong{color:#3a260e}
+    .c313 small{display:block;color:#8c5f0a;font-weight:600}
+    .c313-num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#32200a;background:radial-gradient(circle at 35% 30%,#fff0be,#e2bc5c 55%,#9a6a18)}
   </style>
   <script src="assets/js/site.js?v=biblio115" defer></script>
 </head>
@@ -195,6 +208,12 @@
     <section class="index-box" id="galerie">
       <h2>Les 35 chapitres</h2>
       <p class="xg-help">Touchez un portrait pour lire son chapitre.</p>
+      <a class="c313-card" href="#les-313">
+        <span class="c313-big">313</span>
+        <span class="c313-t">Les Cheikhs de Serigne Touba</span>
+        <span class="c313-s">210 noms parmi les 313</span>
+        <span class="c313-btn">Ouvrir la liste</span>
+      </a>
       <div class="xg-grid" aria-label="Galerie des chapitres">
         <a class="xg-card" href="#chapitre-1">
           <img src="assets/xam_yoonwi/portraits/p01.jpg" alt="Bienvenue" loading="lazy">
@@ -343,7 +362,7 @@
         </a>
         <a class="xg-card" href="#chapitre-30">
           <img src="assets/xam_yoonwi/portraits/32.jpg" alt="Serigne Mame Mor Diarra Mbacké" loading="lazy">
-          <span class="xg-num">30</span>
+          <span class="xg-num">30</span><span class="xg-tag">Illustration</span>
           <span class="xg-cap"><strong>Serigne Mame Mor Diarra Mbacké</strong><small>Borom Sam · 1850 – 1921</small></span>
         </a>
         <a class="xg-card" href="#chapitre-31">
@@ -363,7 +382,7 @@
         </a>
         <a class="xg-card" href="#chapitre-34">
           <img src="assets/xam_yoonwi/portraits/36.jpg" alt="Serigne Mandoumbé Khabaan Mbacké" loading="lazy">
-          <span class="xg-num">34</span><span class="xg-tag">Illustration</span>
+          <span class="xg-num">34</span>
           <span class="xg-cap"><strong>Serigne Mandoumbé Khabaan Mbacké</strong><small>Le fidèle compagnon · 1875 – 1933</small></span>
         </a>
         <a class="xg-card" href="#chapitre-35">
@@ -373,6 +392,225 @@
         </a>
       </div>
     </section>
+    <section class="index-box" id="les-313">
+      <h2>Les 313 — Les Cheikhs de Serigne Touba</h2>
+      <p class="xg-help">210 noms parmi les 313, d’après la liste fournie par l’auteur.</p>
+      <input class="c313-search" type="search" placeholder="Chercher un nom, un village…" aria-label="Chercher un cheikh"
+             oninput="var q=this.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');document.querySelectorAll('#les-313 li').forEach(function(li){li.style.display=li.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(q)>-1?'':'none'})">
+      <ol class="c313-list">
+        <li class="c313"><span class="c313-num">01</span><span><strong>Cheikh Adama Guéye</strong></span></li>
+        <li class="c313 c313-bio"><a href="#chapitre-32"><span class="c313-num">02</span><span><strong>Cheikh Ibrahima Sarr Ndiagne</strong><small>Lire sa biographie ›</small></span></a></li>
+        <li class="c313 c313-bio"><a href="#chapitre-33"><span class="c313-num">03</span><span><strong>Cheikh Massamba Diop Sam</strong><small>Lire sa biographie ›</small></span></a></li>
+        <li class="c313 c313-bio"><a href="#chapitre-28"><span class="c313-num">04</span><span><strong>Cheikh Abdou Rahmane Lö Ndame</strong><small>Lire sa biographie ›</small></span></a></li>
+        <li class="c313"><span class="c313-num">05</span><span><strong>Cheikh Modou Gaye Diamôye</strong></span></li>
+        <li class="c313"><span class="c313-num">06</span><span><strong>Serigne Darou Assane Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">07</span><span><strong>Cheikh Modou Fâdiama Niang</strong></span></li>
+        <li class="c313"><span class="c313-num">08</span><span><strong>Cheikh Mor Ndiaye Tagâr</strong></span></li>
+        <li class="c313"><span class="c313-num">09</span><span><strong>Cheikh Mababou Guéye</strong></span></li>
+        <li class="c313 c313-bio"><a href="#chapitre-23"><span class="c313-num">10</span><span><strong>Cheikh Ibrahima Fall Lampou</strong><small>Lire sa biographie ›</small></span></a></li>
+        <li class="c313"><span class="c313-num">11</span><span><strong>Cheikh Modou Lamine Gaye Firdawsi</strong></span></li>
+        <li class="c313"><span class="c313-num">12</span><span><strong>Cheikh Adama Sall Ndangou</strong></span></li>
+        <li class="c313"><span class="c313-num">13</span><span><strong>Cheikh Mor Absa Lô Diourbel</strong></span></li>
+        <li class="c313"><span class="c313-num">14</span><span><strong>Cheikh Aliou Touré</strong></span></li>
+        <li class="c313"><span class="c313-num">15</span><span><strong>Cheikh Modou Diaw Pakha</strong></span></li>
+        <li class="c313"><span class="c313-num">16</span><span><strong>Cheikh Bara Gaye Faty Mbodj</strong></span></li>
+        <li class="c313"><span class="c313-num">17</span><span><strong>Cheikh Bara Gaye Khary Fall</strong></span></li>
+        <li class="c313"><span class="c313-num">18</span><span><strong>Cheikh Mayacine Oumy Dieng</strong></span></li>
+        <li class="c313"><span class="c313-num">19</span><span><strong>Cheikh Siré Lô Sanna</strong></span></li>
+        <li class="c313"><span class="c313-num">20</span><span><strong>Cheikh Mafary Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">21</span><span><strong>Cheikh Makhtar Mbaye Kérré</strong></span></li>
+        <li class="c313"><span class="c313-num">22</span><span><strong>Serigne Baïty Ndongo Dior Amar</strong></span></li>
+        <li class="c313"><span class="c313-num">23</span><span><strong>Cheikh Pathé Dior Amar</strong></span></li>
+        <li class="c313"><span class="c313-num">24</span><span><strong>Cheikh Ibrahima Dior Amar</strong></span></li>
+        <li class="c313"><span class="c313-num">25</span><span><strong>Cheikh Diéry Wadane Sougou</strong></span></li>
+        <li class="c313"><span class="c313-num">26</span><span><strong>Cheikh Mansour Diaw</strong></span></li>
+        <li class="c313"><span class="c313-num">27</span><span><strong>Cheikh Âmar Samb Thiambéne</strong></span></li>
+        <li class="c313"><span class="c313-num">28</span><span><strong>Cheikh Mor Kaïré</strong></span></li>
+        <li class="c313 c313-bio"><a href="#chapitre-31"><span class="c313-num">29</span><span><strong>Cheikh Makhtar Binta Lô Soura</strong><small>Lire sa biographie ›</small></span></a></li>
+        <li class="c313"><span class="c313-num">30</span><span><strong>Serigne Thioumboulène Mor Yacine Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">31</span><span><strong>Serigne Nguick Cheikh Modou Absa Fall</strong></span></li>
+        <li class="c313"><span class="c313-num">32</span><span><strong>Cheikh Mor Fâllô Séye Lampou Ndiambour</strong></span></li>
+        <li class="c313"><span class="c313-num">33</span><span><strong>Cheikh Issa Diéne</strong></span></li>
+        <li class="c313"><span class="c313-num">34</span><span><strong>Cheikh Aliou Diouf Lambaye</strong></span></li>
+        <li class="c313"><span class="c313-num">35</span><span><strong>Cheikh Babcar Ndiaye Thiargane</strong></span></li>
+        <li class="c313"><span class="c313-num">36</span><span><strong>Cheikh Bamba Léba Cissé</strong></span></li>
+        <li class="c313"><span class="c313-num">37</span><span><strong>Cheikh Aliou Seck Wanâr</strong></span></li>
+        <li class="c313"><span class="c313-num">38</span><span><strong>Cheikh Moussa Daramé</strong></span></li>
+        <li class="c313"><span class="c313-num">39</span><span><strong>Cheikh Mahmoud Mbéguéré</strong></span></li>
+        <li class="c313"><span class="c313-num">40</span><span><strong>Cheikh Omar Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">41</span><span><strong>Cheikh Balla Fâly Dieng</strong></span></li>
+        <li class="c313"><span class="c313-num">42</span><span><strong>Cheikh Abdou Lahi Diané</strong></span></li>
+        <li class="c313"><span class="c313-num">43</span><span><strong>Cheikh Amsatou Diakhaté</strong></span></li>
+        <li class="c313"><span class="c313-num">44</span><span><strong>Cheikh Babacar Diakhaté</strong></span></li>
+        <li class="c313"><span class="c313-num">45</span><span><strong>Cheikh Madiba Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">46</span><span><strong>Cheikh Ibrahima Diop Almashariyou</strong></span></li>
+        <li class="c313"><span class="c313-num">47</span><span><strong>Cheikh Ababacar Sarr Diourbel</strong></span></li>
+        <li class="c313"><span class="c313-num">48</span><span><strong>Cheikh Mor Cissé Moumack</strong></span></li>
+        <li class="c313"><span class="c313-num">49</span><span><strong>Cheikh Modou Lô Dagana</strong></span></li>
+        <li class="c313"><span class="c313-num">50</span><span><strong>Cheikh Allé Arame Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">51</span><span><strong>Cheikh Modou Lamine Diop Dagana</strong></span></li>
+        <li class="c313"><span class="c313-num">52</span><span><strong>Cheikh Mor Khary Sy</strong></span></li>
+        <li class="c313"><span class="c313-num">53</span><span><strong>Cheikh Malick Bassine Sy</strong></span></li>
+        <li class="c313"><span class="c313-num">54</span><span><strong>Cheikh Moussa Kâ</strong></span></li>
+        <li class="c313"><span class="c313-num">55</span><span><strong>Cheikh Abdou Karim Touré</strong></span></li>
+        <li class="c313"><span class="c313-num">56</span><span><strong>Cheikh Moussa Séye Thièye Thièye</strong></span></li>
+        <li class="c313"><span class="c313-num">57</span><span><strong>Cheikh Malamine Ndiaye Khewar</strong></span></li>
+        <li class="c313"><span class="c313-num">58</span><span><strong>Cheikh Mor Dia Layabé</strong></span></li>
+        <li class="c313"><span class="c313-num">59</span><span><strong>Cheikh Albâba Dia</strong></span></li>
+        <li class="c313"><span class="c313-num">60</span><span><strong>Cheikh Moustapha Dia</strong></span></li>
+        <li class="c313"><span class="c313-num">61</span><span><strong>Cheikh Souleymane Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">62</span><span><strong>Cheikh Saliou Fall Darou Khafour</strong></span></li>
+        <li class="c313"><span class="c313-num">63</span><span><strong>Cheikh Amsatou Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">64</span><span><strong>Cheikh Ibrahima Lô Ngabou</strong></span></li>
+        <li class="c313"><span class="c313-num">65</span><span><strong>Cheikh Modou Lô Issa</strong></span></li>
+        <li class="c313"><span class="c313-num">66</span><span><strong>Cheikh Mor Samb Kamit</strong></span></li>
+        <li class="c313"><span class="c313-num">67</span><span><strong>Cheikh Massamba Fall Baol</strong></span></li>
+        <li class="c313"><span class="c313-num">68</span><span><strong>Cheikh Omar Guéye</strong></span></li>
+        <li class="c313"><span class="c313-num">69</span><span><strong>Cheikh Modou Anta Lô Bathie</strong></span></li>
+        <li class="c313"><span class="c313-num">70</span><span><strong>Cheikh Moussa Ndoye Lampou Cadior</strong></span></li>
+        <li class="c313"><span class="c313-num">71</span><span><strong>Cheikh Gora Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">72</span><span><strong>Cheikh Massamba Khary Wade</strong></span></li>
+        <li class="c313"><span class="c313-num">73</span><span><strong>Cheikh Madiakhaté Lô Ndame Gôtt</strong></span></li>
+        <li class="c313"><span class="c313-num">74</span><span><strong>Cheikh Mor Penda Touré</strong></span></li>
+        <li class="c313"><span class="c313-num">75</span><span><strong>Chiekh Mor Kane Ndiopamme</strong></span></li>
+        <li class="c313"><span class="c313-num">76</span><span><strong>Cheikh Mor Warkha Kane</strong></span></li>
+        <li class="c313"><span class="c313-num">77</span><span><strong>Cheikh Mabandji Ndiaye Khoudia Balla</strong></span></li>
+        <li class="c313"><span class="c313-num">78</span><span><strong>Cheikh Magnaw Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">79</span><span><strong>Cheikh Mor Binta Touré - Touré Fass</strong></span></li>
+        <li class="c313"><span class="c313-num">80</span><span><strong>Cheikh Mor Fâ Demba Kane</strong></span></li>
+        <li class="c313"><span class="c313-num">81</span><span><strong>Cheikh Mor Coumba Kane</strong></span></li>
+        <li class="c313"><span class="c313-num">82</span><span><strong>Cheikh Modou Djiguël</strong></span></li>
+        <li class="c313"><span class="c313-num">83</span><span><strong>Cheikh Modou Makhtar Mbaye Longhonr</strong></span></li>
+        <li class="c313"><span class="c313-num">84</span><span><strong>Cheikh Gora Bakhoum</strong></span></li>
+        <li class="c313"><span class="c313-num">85</span><span><strong>Cheikh Mâ Niang Diourbel</strong></span></li>
+        <li class="c313"><span class="c313-num">86</span><span><strong>Cheikh Abdoulahi Ndiaye Khassim</strong></span></li>
+        <li class="c313"><span class="c313-num">87</span><span><strong>Cheikh Marouba Guéye</strong></span></li>
+        <li class="c313"><span class="c313-num">88</span><span><strong>Cheikh Dame Issa Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">89</span><span><strong>Cheikh Diabel Séye Darou Séye</strong></span></li>
+        <li class="c313"><span class="c313-num">90</span><span><strong>Cheikh Môry Gaye</strong></span></li>
+        <li class="c313"><span class="c313-num">91</span><span><strong>Cheikh Manâr Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">92</span><span><strong>Cheikh Mor Seck Ridial</strong></span></li>
+        <li class="c313"><span class="c313-num">93</span><span><strong>Cheikh Souleymane Diagne Danki</strong></span></li>
+        <li class="c313"><span class="c313-num">94</span><span><strong>Cheikh Ndiassé Cissé</strong></span></li>
+        <li class="c313"><span class="c313-num">95</span><span><strong>Cheikh Alséye Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">96</span><span><strong>Cheikh Bara Sarr Khombol</strong></span></li>
+        <li class="c313"><span class="c313-num">97</span><span><strong>Cheikh Affé Niang</strong></span></li>
+        <li class="c313"><span class="c313-num">98</span><span><strong>Cheikh Babacar Fall Ndôuf</strong></span></li>
+        <li class="c313"><span class="c313-num">99</span><span><strong>Cheikh Abdoulahi Gaye</strong></span></li>
+        <li class="c313"><span class="c313-num">100</span><span><strong>Cheikh Gora Badiane</strong></span></li>
+        <li class="c313"><span class="c313-num">101</span><span><strong>Cheikh Modou Fall Absa Keur Matar</strong></span></li>
+        <li class="c313"><span class="c313-num">102</span><span><strong>Cheikh Ibrahima Niane Thiallaga</strong></span></li>
+        <li class="c313"><span class="c313-num">103</span><span><strong>Cheikh Elhadji Niane Thiallaga</strong></span></li>
+        <li class="c313"><span class="c313-num">104</span><span><strong>Cheikh Mor Alima Guéye</strong></span></li>
+        <li class="c313"><span class="c313-num">105</span><span><strong>Cheikh Moussa Alima Guéye</strong></span></li>
+        <li class="c313"><span class="c313-num">106</span><span><strong>Cheikh Mbaye Ndiaye Golby</strong></span></li>
+        <li class="c313"><span class="c313-num">107</span><span><strong>Cheikh Makhtar Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">108</span><span><strong>Cheikh Madieumbou Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">109</span><span><strong>Cheikh Mor Lô Sokhna Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">110</span><span><strong>Cheikh Malick Asta Guèye</strong></span></li>
+        <li class="c313"><span class="c313-num">111</span><span><strong>Cheikh Mbacké Diouf</strong></span></li>
+        <li class="c313"><span class="c313-num">112</span><span><strong>Cheikh Modou Kane Sine</strong></span></li>
+        <li class="c313"><span class="c313-num">113</span><span><strong>Cheikh Ibrahima Ndiaye Gouye Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">114</span><span><strong>Cheikh Balla Badiane</strong></span></li>
+        <li class="c313"><span class="c313-num">115</span><span><strong>Cheikh Modou Déme Diourbel</strong></span></li>
+        <li class="c313"><span class="c313-num">116</span><span><strong>Cheikh Demba Ngaty Kane</strong></span></li>
+        <li class="c313"><span class="c313-num">117</span><span><strong>Cheikh Modou Galo Sow</strong></span></li>
+        <li class="c313"><span class="c313-num">118</span><span><strong>Cheikh Malick Ndiaye Lantinôr</strong></span></li>
+        <li class="c313"><span class="c313-num">119</span><span><strong>Cheikh Allé Khar Ndiaye Mbari</strong></span></li>
+        <li class="c313"><span class="c313-num">120</span><span><strong>Cheikh Mapaté Sylla Diwâne</strong></span></li>
+        <li class="c313"><span class="c313-num">121</span><span><strong>Cheikh Massamba Astou Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">122</span><span><strong>Cheikh Mor Dior Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">123</span><span><strong>Cheikh Samba Diop Khary Dame</strong></span></li>
+        <li class="c313"><span class="c313-num">124</span><span><strong>Cheikh Massamba Khary Syll Mérina</strong></span></li>
+        <li class="c313"><span class="c313-num">125</span><span><strong>Cheikh Mor Anta Ayib Lô Keur Ndiouga</strong></span></li>
+        <li class="c313"><span class="c313-num">126</span><span><strong>Cheikh Kallé Séye Souffiyou</strong></span></li>
+        <li class="c313"><span class="c313-num">127</span><span><strong>Cheikh Mbaye Ndiaye Mbouma</strong></span></li>
+        <li class="c313"><span class="c313-num">128</span><span><strong>Cheikh Mâloum Diaw Kaolack</strong></span></li>
+        <li class="c313"><span class="c313-num">129</span><span><strong>Cheikh Omar Fall Touba Fall</strong></span></li>
+        <li class="c313"><span class="c313-num">130</span><span><strong>Cheikh Tafsir Boubou Sylla Thila Wounté</strong></span></li>
+        <li class="c313"><span class="c313-num">131</span><span><strong>Cheikh Birahime Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">132</span><span><strong>Cheikh Yéri Diakhaté Khelcom</strong></span></li>
+        <li class="c313"><span class="c313-num">133</span><span><strong>Cheikh Bamba Syll Taïba</strong></span></li>
+        <li class="c313"><span class="c313-num">134</span><span><strong>Cheikh Abdou Binta Niane</strong></span></li>
+        <li class="c313"><span class="c313-num">135</span><span><strong>Cheikh Ibrahima Niane Kébémer</strong></span></li>
+        <li class="c313"><span class="c313-num">136</span><span><strong>Cheikh Mayacine Ballé Dieng</strong></span></li>
+        <li class="c313"><span class="c313-num">137</span><span><strong>Cheikh Baba Guéye Bacoura</strong></span></li>
+        <li class="c313"><span class="c313-num">138</span><span><strong>Serigne Chekhou Niang Khoulé</strong></span></li>
+        <li class="c313"><span class="c313-num">139</span><span><strong>Cheikh Omar Ndack Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">140</span><span><strong>Cheikh Modou Lo Mbéry</strong></span></li>
+        <li class="c313"><span class="c313-num">141</span><span><strong>Cheikh Mor Mbaye Cissé Moumack</strong></span></li>
+        <li class="c313"><span class="c313-num">142</span><span><strong>Cheikh Mor Mbakhé Gaye Dioloff</strong></span></li>
+        <li class="c313"><span class="c313-num">143</span><span><strong>Cheikh Masylla Ndack Ndialap</strong></span></li>
+        <li class="c313"><span class="c313-num">144</span><span><strong>Cheikh Modou Sow Bâ</strong></span></li>
+        <li class="c313"><span class="c313-num">145</span><span><strong>Cheikh Sâdié Mbaye</strong></span></li>
+        <li class="c313"><span class="c313-num">146</span><span><strong>Cheikh Samba Diarra Mbaye</strong></span></li>
+        <li class="c313"><span class="c313-num">147</span><span><strong>Cheikh Mor Diouf Diatty</strong></span></li>
+        <li class="c313"><span class="c313-num">148</span><span><strong>Cheikh Boubou Mbaye Ndianaté</strong></span></li>
+        <li class="c313"><span class="c313-num">149</span><span><strong>Cheikh Modou Awa Cissé</strong></span></li>
+        <li class="c313"><span class="c313-num">150</span><span><strong>Cheikh Mapaté Mbaye Taïba Mbaye</strong></span></li>
+        <li class="c313"><span class="c313-num">151</span><span><strong>Cheikh Massaër Syll</strong></span></li>
+        <li class="c313"><span class="c313-num">152</span><span><strong>Cheikh Mor Asta Syll</strong></span></li>
+        <li class="c313"><span class="c313-num">153</span><span><strong>Cheikh Serigne Syll Touré Ndoulo</strong></span></li>
+        <li class="c313"><span class="c313-num">154</span><span><strong>Cheikh Abdou Rahmane Diakhaté</strong></span></li>
+        <li class="c313"><span class="c313-num">155</span><span><strong>Cheikh Goumba Asta Amar Gadyel</strong></span></li>
+        <li class="c313"><span class="c313-num">156</span><span><strong>Cheikh Bara Niang Touba Guédé</strong></span></li>
+        <li class="c313"><span class="c313-num">157</span><span><strong>Cheikh Khawssou Kane</strong></span></li>
+        <li class="c313"><span class="c313-num">158</span><span><strong>Cheikh Dame Dior Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">159</span><span><strong>Cheikh Moustaf Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">160</span><span><strong>Cheikh Layfou Sylla</strong></span></li>
+        <li class="c313"><span class="c313-num">161</span><span><strong>Cheikh Modou Sylla Niankhène</strong></span></li>
+        <li class="c313"><span class="c313-num">162</span><span><strong>Cheikh Mor Sylla Yolma</strong></span></li>
+        <li class="c313"><span class="c313-num">163</span><span><strong>Cheikh Mor Yacine Sylla Thillawéne</strong></span></li>
+        <li class="c313"><span class="c313-num">164</span><span><strong>Cheikh Kallé Séye Menuisier</strong></span></li>
+        <li class="c313"><span class="c313-num">165</span><span><strong>Cheikh Kallé Séye Sadikh</strong></span></li>
+        <li class="c313"><span class="c313-num">166</span><span><strong>Cheikh Maba Awa Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">167</span><span><strong>Cheikh Mor Khourédia Cissé</strong></span></li>
+        <li class="c313"><span class="c313-num">168</span><span><strong>Cheikh Balla Thiané Daramé</strong></span></li>
+        <li class="c313"><span class="c313-num">169</span><span><strong>Serigne Cheikh Diop Dagana</strong></span></li>
+        <li class="c313"><span class="c313-num">170</span><span><strong>Cheikh Mor Ngoné Fall</strong></span></li>
+        <li class="c313"><span class="c313-num">171</span><span><strong>Cheikh Mor Khary Gadiaga</strong></span></li>
+        <li class="c313"><span class="c313-num">172</span><span><strong>Serigne Madina Mor Mabéye</strong></span></li>
+        <li class="c313"><span class="c313-num">173</span><span><strong>Cheikh Ibrahima Kébé Nguiro</strong></span></li>
+        <li class="c313"><span class="c313-num">174</span><span><strong>Cheikh Mor Guéye Cissé Darou Cissé</strong></span></li>
+        <li class="c313"><span class="c313-num">175</span><span><strong>Cheikh Mor Diodio Fall Tawa</strong></span></li>
+        <li class="c313"><span class="c313-num">176</span><span><strong>Cheikh Sahind Lo Keur Cherif Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">177</span><span><strong>Cheikh Masylla Fall Baïty</strong></span></li>
+        <li class="c313"><span class="c313-num">178</span><span><strong>Cheikh Macoumba Diakhaté</strong></span></li>
+        <li class="c313"><span class="c313-num">179</span><span><strong>Elhadji Mor Faty Touré</strong></span></li>
+        <li class="c313"><span class="c313-num">180</span><span><strong>Elhadji Modou Ndiaye Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">181</span><span><strong>Elhadji Ibrahima Dia</strong></span></li>
+        <li class="c313"><span class="c313-num">182</span><span><strong>Cheikh Mor Penda Lô</strong></span></li>
+        <li class="c313"><span class="c313-num">183</span><span><strong>Cheikh Omar Diop Koba</strong></span></li>
+        <li class="c313"><span class="c313-num">184</span><span><strong>Cheikh Moustapha Kane Darou Kane</strong></span></li>
+        <li class="c313"><span class="c313-num">185</span><span><strong>Cheikh Massamba Guéye</strong></span></li>
+        <li class="c313"><span class="c313-num">186</span><span><strong>Cheikh Mayacine Diop Taïf Diop</strong></span></li>
+        <li class="c313"><span class="c313-num">187</span><span><strong>Cheikh Banda Sow</strong></span></li>
+        <li class="c313"><span class="c313-num">188</span><span><strong>Cheikh Daouda Diop Diatmi</strong></span></li>
+        <li class="c313"><span class="c313-num">189</span><span><strong>Cheikh Alamine Niang</strong></span></li>
+        <li class="c313"><span class="c313-num">190</span><span><strong>Serigne Cheikh Kâ</strong></span></li>
+        <li class="c313"><span class="c313-num">191</span><span><strong>Cheikh Mbaye Seck Missira</strong></span></li>
+        <li class="c313"><span class="c313-num">192</span><span><strong>Cheikh Mor Dia Darou Ndiar</strong></span></li>
+        <li class="c313"><span class="c313-num">193</span><span><strong>Cheikh Mbaye Diaw Thioumpou</strong></span></li>
+        <li class="c313"><span class="c313-num">194</span><span><strong>Cheikh Modou Guéye Laba</strong></span></li>
+        <li class="c313"><span class="c313-num">195</span><span><strong>Cheikh Mor Awa Ndiaye</strong></span></li>
+        <li class="c313"><span class="c313-num">196</span><span><strong>Cheikh Gôr Mack Diaw – Ndiéngue Diaw</strong></span></li>
+        <li class="c313"><span class="c313-num">197</span><span><strong>Cheikh Mor Ndiaye Harène</strong></span></li>
+        <li class="c313"><span class="c313-num">198</span><span><strong>Cheikh Modou Sall Goyâr</strong></span></li>
+        <li class="c313"><span class="c313-num">199</span><span><strong>Cheikh Elhadji Harafang Cissé</strong></span></li>
+        <li class="c313"><span class="c313-num">200</span><span><strong>Cheikh Aliou Sall Khonâkh</strong></span></li>
+        <li class="c313"><span class="c313-num">201</span><span><strong>Cheikh Malick Mbaba Guéye</strong></span></li>
+        <li class="c313"><span class="c313-num">202</span><span><strong>Cheikh Ibra Yacine Fall</strong></span></li>
+        <li class="c313"><span class="c313-num">203</span><span><strong>Cheikh Ibrahima Mbéngue</strong></span></li>
+        <li class="c313"><span class="c313-num">204</span><span><strong>Cheikh Mafal Mbaye</strong></span></li>
+        <li class="c313"><span class="c313-num">205</span><span><strong>Cheikh Ahmdou Sakhir Mbaye Louga</strong></span></li>
+        <li class="c313"><span class="c313-num">206</span><span><strong>Cheikh Malick Khouma Ngalick</strong></span></li>
+        <li class="c313"><span class="c313-num">207</span><span><strong>Cheikh Mor Coumba Diagne</strong></span></li>
+        <li class="c313"><span class="c313-num">208</span><span><strong>Cheikh Youssoupha Mbow</strong></span></li>
+        <li class="c313"><span class="c313-num">209</span><span><strong>Cheikh Abdou Lahi Faye</strong></span></li>
+        <li class="c313"><span class="c313-num">210</span><span><strong>Cheikh Mbaye Sarr Ngueune Sarr</strong></span></li>
+      </ol>
+    </section>
+
       <article class="chapter" id="chapitre-1">
         <div class="chapter-head">
           <figure class="chapter-portrait">
@@ -1281,13 +1519,14 @@
       <article class="chapter" id="chapitre-30">
         <div class="chapter-head">
           <figure class="chapter-portrait">
-            <img src="assets/xam_yoonwi/portraits/32.jpg" alt="Portrait : Serigne Mame Mor Diarra Mbacké"
+            <img src="assets/xam_yoonwi/portraits/32.jpg" alt="Illustration : Serigne Mame Mor Diarra Mbacké"
                  width="146" height="146" loading="lazy">
           </figure>
           <div>
             <span class="kicker">FAMILLE &amp; DISCIPLES</span>
             <h2>Serigne Mame Mor Diarra Mbacké</h2>
             <p class="subtitle">Borom Sam · 1850 – 1921</p>
+            <p class="xg-ill">Image d’illustration</p>
             <span class="chapter-num">Chapitre 30</span>
           </div>
         </div>
@@ -1447,14 +1686,13 @@
       <article class="chapter" id="chapitre-34">
         <div class="chapter-head">
           <figure class="chapter-portrait">
-            <img src="assets/xam_yoonwi/portraits/36.jpg" alt="Illustration : Serigne Mandoumbé Khabaan Mbacké"
+            <img src="assets/xam_yoonwi/portraits/36.jpg" alt="Portrait : Serigne Mandoumbé Khabaan Mbacké"
                  width="146" height="146" loading="lazy">
           </figure>
           <div>
             <span class="kicker">FAMILLE &amp; DISCIPLES</span>
             <h2>Serigne Mandoumbé Khabaan Mbacké</h2>
             <p class="subtitle">Le fidèle compagnon · 1875 – 1933</p>
-            <p class="xg-ill">Image d’illustration</p>
             <span class="chapter-num">Chapitre 34</span>
           </div>
         </div>
